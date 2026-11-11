@@ -26,24 +26,31 @@ export async function POST(request: NextRequest) {
     const token = request.cookies.get(SESSION_COOKIE)?.value;
     const db = database();
     let account = getAccount(token);
-    if (action === "register" || action === "login") {
+    if (action === "register" || action === "login" || action === "resetPassword") {
       const email = text(body.email, "email address", 254).toLowerCase();
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new AccountError("Please enter a valid email address.");
-      if (typeof body.password !== "string" || body.password.length < 8 || body.password.length > 128) throw new AccountError("Use a password of 8–128 characters.");
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new AccountError("Vui lòng nhập địa chỉ email hợp lệ.");
+      if (typeof body.password !== "string" || body.password.length < 8 || body.password.length > 128) throw new AccountError("Mật khẩu phải từ 8–128 ký tự.");
       rateLimit(email);
       const existing = db.prepare("SELECT * FROM accounts WHERE email = ?").get(email) as AccountRow | undefined;
       if (action === "register") {
         const name = text(body.name, "name", 80);
-        if (existing) throw new AccountError("An account already exists. Please sign in.", 409);
+        if (existing) throw new AccountError("Email này đã được đăng ký. Vui lòng chuyển sang Đăng nhập.", 409);
         const salt = randomBytes(16).toString("hex");
         const password = (await passwordHash(body.password, salt)).toString("hex");
         const id = randomUUID();
         try { db.prepare("INSERT INTO accounts (id, name, email, salt, password_hash) VALUES (?, ?, ?, ?, ?)").run(id, name, email, salt, password); }
-        catch { throw new AccountError("Unable to create this account. Try signing in.", 409); }
+        catch { throw new AccountError("Không thể tạo tài khoản lúc này. Vui lòng thử lại.", 409); }
         account = db.prepare("SELECT * FROM accounts WHERE id = ?").get(id) as AccountRow;
-      } else {
-        if (!(await checkPassword(body.password, existing))) throw new AccountError("Email or password is incorrect.", 401);
-        account = existing!;
+      } else if (action === "login") {
+        if (!existing) throw new AccountError("Tài khoản chưa tồn tại. Vui lòng chuyển sang Đăng ký.", 404);
+        if (!(await checkPassword(body.password, existing))) throw new AccountError("Mật khẩu không chính xác. Vui lòng kiểm tra lại hoặc chọn Quên mật khẩu.", 401);
+        account = existing;
+      } else if (action === "resetPassword") {
+        if (!existing) throw new AccountError("Không tìm thấy tài khoản với email này. Vui lòng kiểm tra lại hoặc Đăng ký mới.", 404);
+        const salt = randomBytes(16).toString("hex");
+        const password = (await passwordHash(body.password, salt)).toString("hex");
+        db.prepare("UPDATE accounts SET salt = ?, password_hash = ? WHERE id = ?").run(salt, password, existing.id);
+        account = db.prepare("SELECT * FROM accounts WHERE id = ?").get(existing.id) as AccountRow;
       }
       db.prepare("DELETE FROM auth_attempts WHERE key = ?").run(hash(email));
       if (token) db.prepare("DELETE FROM sessions WHERE token_hash = ?").run(hash(token));
