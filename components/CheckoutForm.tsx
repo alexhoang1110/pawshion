@@ -33,7 +33,7 @@ export default function CheckoutForm() {
       <div style={{ margin: "24px 0", padding: "20px", background: "#FFFBEB", borderRadius: "16px", border: "2px solid #1e1e1e" }}>
         <h3 style={{ margin: "0 0 12px", fontSize: "16px", fontWeight: "bold" }}>📦 Order Tracking Status</h3>
         <div style={{ display: "flex", flexDirection: "column", gap: "10px", fontSize: "14px" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: "10px", color: "#00A77F", fontWeight: "bold" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "10px", color: "#1e1e1e", fontWeight: "bold" }}>
             <span>✓</span> <span>1. Order Placed · Payment: {paymentMethod === "cod" ? "Cash on Delivery (COD)" : paymentMethod === "ewallet" ? "E-Wallet (MoMo/ZaloPay)" : "VietQR Transfer"}</span>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: "10px", color: "#1e1e1e" }}>
@@ -49,8 +49,8 @@ export default function CheckoutForm() {
       </div>
 
       {/* Review Request */}
-      <div style={{ margin: "20px 0", padding: "16px", background: "#e6fcf5", borderRadius: "12px", border: "1px solid #00c896" }}>
-        <p style={{ margin: 0, fontSize: "14px", color: "#087f5b" }}>
+      <div style={{ margin: "20px 0", padding: "16px", background: "rgb(0 200 150 / 12%)", borderRadius: "12px", border: "1px solid #00c896" }}>
+        <p style={{ margin: 0, fontSize: "14px", color: "#1e1e1e" }}>
           📸 <strong>Review &amp; Share Request:</strong> Snap a photo of {value.name} in their new fit when delivered! Tag <strong>@pawshion</strong> or leave a review to receive <strong>50,000 VND</strong> off your next order.
         </p>
       </div>
@@ -61,6 +61,7 @@ export default function CheckoutForm() {
   );
 
   if (!items.length) return <div className={styles.notice}>Your cart is empty. <Link href="/shop">Explore the shop →</Link></div>;
+  if (items.some(item => !item.size)) return <div className={styles.notice}>Please <Link href="/cart">choose a size for every item in your cart</Link> before sending your order.</div>;
 
   return (
     <form className={`${styles.card} ${styles.form}`} onSubmit={async event => {
@@ -81,7 +82,7 @@ export default function CheckoutForm() {
           } 
         });
         setOrderId(result.orderId!);
-        try { items.forEach(item => setCartQuantity(item.productId, 0)); } catch { /* cleared */ }
+        try { items.forEach(item => setCartQuantity(item.productId, item.size, 0)); } catch { /* cleared */ }
       } catch (error) { 
         setError(error instanceof Error ? error.message : "Unable to send your order. Please try again."); 
       } finally { 
@@ -115,7 +116,7 @@ export default function CheckoutForm() {
 
       <h2>Payment Method</h2>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "12px", margin: "8px 0 16px" }}>
-        <label style={{ display: "flex", alignItems: "center", gap: "10px", padding: "12px", border: paymentMethod === "cod" ? "2px solid #00c896" : "2px solid #1e1e1e20", borderRadius: "12px", background: paymentMethod === "cod" ? "#e6fcf5" : "#fff", cursor: "pointer" }}>
+        <label style={{ display: "flex", alignItems: "center", gap: "10px", padding: "12px", border: paymentMethod === "cod" ? "2px solid #00c896" : "2px solid #1e1e1e20", borderRadius: "12px", background: paymentMethod === "cod" ? "rgb(0 200 150 / 12%)" : "#FFFBEF", cursor: "pointer" }}>
           <input type="radio" name="payment" value="cod" checked={paymentMethod === "cod"} onChange={() => setPaymentMethod("cod")} />
           <div>
             <strong style={{ display: "block", fontSize: "14px" }}>💵 Cash on Delivery (COD)</strong>
@@ -123,7 +124,7 @@ export default function CheckoutForm() {
           </div>
         </label>
 
-        <label style={{ display: "flex", alignItems: "center", gap: "10px", padding: "12px", border: paymentMethod === "ewallet" ? "2px solid #00c896" : "2px solid #1e1e1e20", borderRadius: "12px", background: paymentMethod === "ewallet" ? "#e6fcf5" : "#fff", cursor: "pointer" }}>
+        <label style={{ display: "flex", alignItems: "center", gap: "10px", padding: "12px", border: paymentMethod === "ewallet" ? "2px solid #00c896" : "2px solid #1e1e1e20", borderRadius: "12px", background: paymentMethod === "ewallet" ? "rgb(0 200 150 / 12%)" : "#FFFBEF", cursor: "pointer" }}>
           <input type="radio" name="payment" value="ewallet" checked={paymentMethod === "ewallet"} onChange={() => setPaymentMethod("ewallet")} />
           <div>
             <strong style={{ display: "block", fontSize: "14px" }}>📱 E-Wallet (MoMo / ZaloPay)</strong>
@@ -131,7 +132,7 @@ export default function CheckoutForm() {
           </div>
         </label>
 
-        <label style={{ display: "flex", alignItems: "center", gap: "10px", padding: "12px", border: paymentMethod === "transfer" ? "2px solid #00c896" : "2px solid #1e1e1e20", borderRadius: "12px", background: paymentMethod === "transfer" ? "#e6fcf5" : "#fff", cursor: "pointer" }}>
+        <label style={{ display: "flex", alignItems: "center", gap: "10px", padding: "12px", border: paymentMethod === "transfer" ? "2px solid #00c896" : "2px solid #1e1e1e20", borderRadius: "12px", background: paymentMethod === "transfer" ? "rgb(0 200 150 / 12%)" : "#FFFBEF", cursor: "pointer" }}>
           <input type="radio" name="payment" value="transfer" checked={paymentMethod === "transfer"} onChange={() => setPaymentMethod("transfer")} />
           <div>
             <strong style={{ display: "block", fontSize: "14px" }}>🏦 VietQR Bank Transfer</strong>
@@ -144,8 +145,8 @@ export default function CheckoutForm() {
         {items.map(item => { 
           const product = products.find(p => p.id === item.productId)!; 
           return (
-            <p key={item.productId}>
-              <span>{item.quantity} × {product.name}</span>
+            <p key={`${item.productId}-${item.size}`}>
+              <span>{item.quantity} × {product.name} · Size {item.size}</span>
               <strong>{formatPrice(effectivePrice(product) * item.quantity)}</strong>
             </p>
           ); 

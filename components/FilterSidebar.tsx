@@ -30,7 +30,7 @@ export default function FilterSidebar({ filters, onChange, onClear }: Props) {
     <aside className="w-full lg:w-[22%] flex-shrink-0 flex flex-col gap-8">
       <div className="flex items-center justify-between border-b border-[#1e1e1e]/10 pb-3">
         <h2 className="font-[family-name:var(--font-pangolin)] text-xl font-bold">Filter Options</h2>
-        <button type="button" onClick={onClear} className="text-xs underline text-[#1e1e1e]/60 hover:text-[#00A77F]">Clear All</button>
+        <button type="button" onClick={onClear} className="text-xs underline text-[#1e1e1e]/60 hover:text-[#1e1e1e]">Clear All</button>
       </div>
       <fieldset>
         <legend className="font-bold mb-4">Shop by pet</legend>

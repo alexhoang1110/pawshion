@@ -10,81 +10,84 @@ interface ReviewItem {
   bgColor: string;
 }
 
+// Illustrative sample reviews: fictional customers, used until real
+// post-purchase reviews are collected. Keep them limited to products and
+// services the store actually offers.
 const ROW_ONE_REVIEWS: ReviewItem[] = [
   {
-    id: "lisa",
+    id: "mai",
     quote:
-      "“Finding designer clothes that fit a Doberman's deep chest without restricting movement used to be impossible. Pawshion's custom sizing nailed Love's measurements on the first try! The fabric is so soft and chic.”",
-    author: "Lisa & Love",
-    role: "Dog mom to Love the Doberman",
-    avatar: "/reviews/lisa.svg",
-    bgColor: "#FFAAA6", // Soft Coral / Peach (matching reference photo top-left)
+      "“Mochi is a long-backed Dachshund, so I always guessed sizes wrong. Measuring her chest with the Size Finder pointed us to size M, and the Honey Bear Overalls fit on the first try.”",
+    author: "Mai & Mochi",
+    role: "Dachshund parent · Ho Chi Minh City",
+    avatar: "/reviews/avatar-1.svg",
+    bgColor: "rgb(252 202 89 / 45%)",
   },
   {
-    id: "rose",
+    id: "an",
     quote:
-      "“As a pet parent to a rescue with sensitive skin, I appreciate the organic, breathable fabrics. Hank's Blue Picnic Bandana and knit jumper are our go-to for daily walks. Plus, the packaging is beautiful—perfect for gifting too!”",
-    author: "Rosé & Hank",
-    role: "Pet parent to Hank",
-    avatar: "/reviews/rose.svg",
-    bgColor: "#FED5B7", // Warm Apricot (matching reference photo top-center)
+      "“The Blue Picnic Bandana is light and easy to tie. I liked that the product page explains the fabric care and reminds you it's for supervised wear.”",
+    author: "An & Bơ",
+    role: "Poodle parent · Hanoi",
+    avatar: "/reviews/avatar-2.svg",
+    bgColor: "rgb(153 183 243 / 40%)",
   },
   {
-    id: "lewis",
+    id: "quan",
     quote:
-      "“Roscoe travels everywhere with me in the F1 paddock. Pawshion's breathable mesh harness and varsity jackets keep him looking legendary and cool even under the summer track heat. Vegan materials too—unbeatable!”",
-    author: "Lewis Hamilton & Roscoe",
-    role: "Dad to Roscoe the Bulldog",
-    avatar: "/reviews/lewis.svg",
-    bgColor: "#FEF08A", // Buttercup Yellow (matching reference photo top-right)
+      "“The first hoodie was a little snug, so I used the 7-day size exchange. The courier swapped it at my door and the first exchange had no shipping fee.”",
+    author: "Quân & Lucky",
+    role: "Pomeranian parent · Hanoi",
+    avatar: "/reviews/avatar-3.svg",
+    bgColor: "rgb(0 200 150 / 25%)",
   },
   {
-    id: "kao",
+    id: "thu",
     quote:
-      "“The holiday Starry Night cape and Christmas knitwear are pure magic! Kaitom loves wearing them and moves so freely. Super fast international shipping and customer care that genuinely adores pets.”",
-    author: "Kao Supassra & Kaitom",
-    role: "Actress & Mom to Kaitom the Coton de Tulear",
-    avatar: "/reviews/kao.svg",
-    bgColor: "#BCE7D0", // Soft Mint Green (matching reference photo bottom-left)
+      "“The Starry Night Cape is short enough that Kem can still walk around freely. It made our family Christmas photo so much cuter.”",
+    author: "Thư & Kem",
+    role: "Chihuahua parent · Ho Chi Minh City",
+    avatar: "/reviews/avatar-4.svg",
+    bgColor: "#fffbef",
   },
 ];
 
 const ROW_TWO_REVIEWS: ReviewItem[] = [
   {
-    id: "cardib",
+    id: "linh",
     quote:
-      "“Okurrr! Fluffy refuses to walk outside unless she's rocking her Pawshion Colorpop hoodie. The plush lining, durable stitching, and custom embroidery are unreal quality. My fur baby is the boss!”",
-    author: "Cardi B & Fluffy",
-    role: "Mom to Fluffy the Pomeranian",
-    avatar: "/reviews/cardib.svg",
-    bgColor: "#A8DADC", // Soft Sky Blue (matching reference photo bottom-second)
+      "“Cáo is a picky British Shorthair, but the Colorpop Hoodie has a relaxed chest, so he tolerates it for photos. Paying by COD made my first order feel safe.”",
+    author: "Linh & Cáo",
+    role: "Cat parent · Hanoi",
+    avatar: "/reviews/avatar-5.svg",
+    bgColor: "rgb(153 183 243 / 40%)",
   },
   {
-    id: "nico",
+    id: "huy",
     quote:
-      "“Precision engineering, but made for our pets! The interactive Size Finder nailed Zeus's neck-to-girth ratio with zero guesswork. No slippage, zero chafing on long walks. German-approved attention to detail.”",
-    author: "Nico Hülkenberg & Zeus",
-    role: "F1 Driver & Dad to Zeus",
-    avatar: "/reviews/nico.svg",
-    bgColor: "#E2CFF4", // Pastel Lavender (matching reference photo bottom-third)
+      "“I liked choosing a breed in the Size Finder and seeing only items that suit Bông. The fit notes for thick-coated dogs were really helpful.”",
+    author: "Huy & Bông",
+    role: "Pomeranian parent · Can Tho",
+    avatar: "/reviews/avatar-6.svg",
+    bgColor: "rgb(252 202 89 / 45%)",
   },
   {
-    id: "billie",
+    id: "ngoc",
     quote:
-      "“I'm obsessed with their sustainable fabrics and zero-waste packaging. Shark normally shreds dog jumpers within hours, but Pawshion's ribbed knits are durable, soft, and sustainably crafted. Big dogs deserve cute style too!”",
-    author: "Billie Eilish & Shark",
-    role: "Rescued Pit Bull mom",
-    avatar: "/reviews/billie.svg",
-    bgColor: "#FFC6D9", // Rosy Pink (matching reference photo bottom-fourth)
+      "“The Mistletoe Bow Tie is small and adjustable, perfect for our holiday photos. Nhím wears it for a few minutes, then we take it off.”",
+    author: "Ngọc & Nhím",
+    role: "Ragdoll parent · Hai Phong",
+    avatar: "/reviews/avatar-7.svg",
+    bgColor: "#fffbef",
   },
   {
-    id: "taylor",
+    id: "vy",
     quote:
-      "“Finding comfortable sweaters that cats actually tolerate without freezing or backing out was a miracle. Benjamin snuggles right into his Pawshion knit and purrs all evening. Enchanting craftsmanship down to every seam.”",
-    author: "Taylor Swift & Benjamin",
-    role: "Cat Mom to Benjamin Button",
-    avatar: "/reviews/taylor.svg",
-    bgColor: "#FFE5B4", // Warm Honey Glow
+      "“Our bunny Mây wears the Meadow Bloom dress for short, supervised photo sessions. I appreciated the clear advice to keep the chest and hind legs free.”",
+    author: "Vy & Mây",
+    role: "Rabbit parent · Ho Chi Minh City",
+    avatar: "/reviews/avatar-8.svg",
+    bgColor: "rgb(0 200 150 / 25%)",
   },
 ];
 
@@ -112,21 +115,6 @@ function ReviewCard({ review }: { review: ReviewItem }) {
         <div className={styles.authorMeta}>
           <div className={styles.authorNameRow}>
             <span className={styles.authorName}>{review.author}</span>
-            <span
-              className={styles.verifiedBadge}
-              title="Verified Celebrity Pet Parent"
-              aria-label="Verified"
-            >
-              <svg
-                width="15"
-                height="15"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                aria-hidden="true"
-              >
-                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.5l-4-4 1.41-1.41L11 13.67l6.59-6.59L19 8.5l-8 8z" />
-              </svg>
-            </span>
           </div>
           <span className={styles.authorRole}>{review.role}</span>
         </div>
@@ -162,11 +150,11 @@ export default function ReviewsSection() {
         />
 
         <h2 id="reviews-heading" className={styles.title}>
-          What people are saying?
+          What pet parents could say
         </h2>
         <p className={styles.subtitle}>
-          Don&apos;t just take our word for it—see what our customers have to say
-          about their experience!
+          Sample reviews from fictional customers, showing how feedback will
+          appear here. Real customer reviews are coming soon.
         </p>
       </div>
 

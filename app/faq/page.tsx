@@ -10,11 +10,11 @@ export const metadata = {
 const faqs = [
   {
     q: "How does Pawshion guarantee the right fit for my pet?",
-    a: "Unlike generic pet clothes that only use simple S/M/L charts, Pawshion uses breed-specific anatomical patterns. Dogs with broad chests (like Frenchies or Corgis) and slender cats have completely different silhouettes. You can also use our interactive Size Finder to get an exact match based on weight and chest girth.",
+    a: "Each product only comes in the sizes that suit the breeds it is made for. Pieces for small dogs and cats come in S and M, pieces for larger dogs in L and XL, and rabbit dresses in XS and S. Every product page has its own size chart, and our Size Finder suggests a size from your pet's chest, neck or weight, or from their breed when no measurements are given.",
   },
   {
     q: "Are the fabrics safe for sensitive skin and frequent movement?",
-    a: "Yes! Every Pawshion piece is crafted from premium hypoallergenic organic cotton, modal, or breathable fleece. All tags are printed on the exterior or made ultra-soft to prevent chafing, and our cuts allow 100% natural movement during walks and potty breaks.",
+    a: "We choose soft, breathable fabrics and list the material and care information on every product page. Our shapes leave room for natural movement. If your pet has sensitive skin, start with short supervised wear and remove the item if you see any discomfort.",
   },
   {
     q: "How long does shipping take within Vietnam?",
@@ -22,15 +22,15 @@ const faqs = [
   },
   {
     q: "What is your Return & Size Exchange policy?",
-    a: "We offer a 7-day hassle-free size exchange guarantee! If your outfit feels too snug or loose, just contact us or initiate an exchange. As long as the garment is unwashed and in original condition, we'll swap it for the perfect size.",
+    a: "We offer a 7-day size exchange. If your outfit feels too snug or loose, contact us within 7 days of delivery. As long as the garment is unwashed and in original condition, we'll swap it for the right size. If you used our Size Finder, your first size exchange ships free.",
   },
   {
     q: "Which payment options can I use?",
-    a: "We support Cash on Delivery (COD) nationwide so you can inspect your package first. We also support E-wallets (MoMo, ZaloPay, VNPAY) and direct VietQR bank transfers for seamless checkout.",
+    a: "We support Cash on Delivery (COD) nationwide so you can inspect your package first. We also support e-wallets (MoMo, ZaloPay) and direct VietQR bank transfers for seamless checkout.",
   },
   {
     q: "How do I care for and wash Pawshion clothes?",
-    a: "We recommend gentle machine wash with cold water inside a mesh laundry bag, or gentle hand washing. Lay flat or hang in shade to dry to preserve vibrant colors and knit elasticity.",
+    a: "Gently hand wash in cool water, then lay flat or hang in the shade to air dry. This keeps colors bright and knits soft. Each product page lists its own care instructions.",
   },
 ];
 
@@ -46,7 +46,7 @@ export default function FAQPage() {
         </nav>
 
         <header className="mb-12">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#00A77F] bg-[#00c896]/15 px-3 py-1 rounded-full border border-[#00c896]/30">
+          <span className="text-xs font-bold uppercase tracking-widest text-[#1e1e1e] bg-[#00c896]/15 px-3 py-1 rounded-full border border-[#00c896]/30">
             Got Questions?
           </span>
           <h1 className="font-[family-name:var(--font-pangolin)] text-4xl md:text-5xl font-bold mt-3 mb-4">
@@ -61,7 +61,7 @@ export default function FAQPage() {
           {faqs.map((faq, idx) => (
             <div
               key={idx}
-              className="bg-white border-2 border-[#1e1e1e] rounded-2xl p-6 shadow-[4px_4px_0px_#1e1e1e]"
+              className="bg-[#FFFBEF] border-2 border-[#1e1e1e] rounded-2xl p-6 shadow-[4px_4px_0px_#1e1e1e]"
             >
               <h2 className="font-[family-name:var(--font-pangolin)] text-xl font-bold text-[#1e1e1e] mb-2">
                 {faq.q}

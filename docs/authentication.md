@@ -24,6 +24,19 @@ message and the support email. It never changes a password or claims an email wa
 An unknown email receives the same accepted response as a known email when sending
 is configured. Never return reset tokens from the account API or log reset emails.
 
+## Order cancellation emails
+
+Customers can cancel their own orders from Account → Order History until the order
+ships (status `Awaiting confirmation` or `Processing`). The confirmation email uses the
+same `RESEND_API_KEY` and `PAWSHION_EMAIL_FROM` settings. E-wallet orders get refund
+details (full amount, same e-wallet, within the window in `data/order-policy.ts`); bank
+transfers get conditional refund wording; COD orders state that nothing was charged.
+
+The cancellation is saved even if the email cannot be sent. The outcome (`sent`,
+`failed` or `unconfigured`) is stored in `order_cancellations.email_status` so the team
+can follow up, and the customer is told the email was not sent. Run
+`node scripts/check-order-cancellation.mjs` after `npm run build` to verify the flow.
+
 ## Database and Vercel
 
 Set `DATABASE_URL` to a managed PostgreSQL connection string in Vercel's Production

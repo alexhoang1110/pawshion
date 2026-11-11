@@ -27,6 +27,8 @@ export interface Product {
   care: string;
   badge?: string;
   collection?: "christmas";
+  /** Pieces worn on the head as well as the neck use the head-piece size chart. */
+  sizeProfile?: "head-piece";
   frameColor: string;
 }
 
@@ -77,8 +79,9 @@ export function matchesPetSelection(product: Product, petTypes: PetType[], breed
   });
 }
 
-const smallDogs = ["Pomeranian", "Poodle", "Corgi", "Dachshund", "Chihuahua"];
-const largeDogs = ["Golden Retriever", "Labrador Retriever", "Siberian Husky", "Border Collie", "Doberman", "Beagle"];
+// Small dogs and cats wear sizes S–M; larger dogs wear L–XL (see data/sizes.ts).
+const smallDogs = ["Pomeranian", "Poodle", "Dachshund", "Chihuahua"];
+const largeDogs = ["Corgi", "Golden Retriever", "Labrador Retriever", "Siberian Husky", "Border Collie", "Doberman", "Beagle"];
 const cats = PET_OPTIONS.Cat.map(({ value }) => value);
 const smallPets = [...smallDogs, ...cats];
 const clothingFit = "Measure the neck, chest and back before choosing a size. Breed and weight are guides only; long-backed, deep-chested and thick-coated pets need all three measurements checked.";
@@ -87,7 +90,7 @@ const accessoryFit = "Measure the neck and leave a comfortable gap. Fashion acce
 const accessoryCare = "Hand wash gently in cool water and air dry. Check the ties and fastening before each wear; remove for sleeping or unsupervised time.";
 const rabbitFit = "Measure chest and body length. Use only for brief, supervised dress-up moments; do not use clothing to pull, lift or restrain a rabbit.";
 
-type CatalogEntry = Pick<Product, "id" | "name" | "description" | "price" | "category" | "petType" | "supportedBreeds" | "image" | "modelImage"> & Partial<Pick<Product, "compatiblePetTypes" | "fit" | "care" | "badge" | "collection">>;
+type CatalogEntry = Pick<Product, "id" | "name" | "description" | "price" | "category" | "petType" | "supportedBreeds" | "image" | "modelImage"> & Partial<Pick<Product, "compatiblePetTypes" | "fit" | "care" | "badge" | "collection" | "sizeProfile">>;
 function entry(product: CatalogEntry): Product {
   if (!product.image || !product.modelImage || product.image === product.modelImage) {
     throw new Error(`${product.name} needs separate product-only and on-pet photos.`);
@@ -309,6 +312,7 @@ export const products: Product[] = [
     "supportedBreeds": smallPets,
     "image": "/products/sailor-set-product.png",
     "modelImage": "/home-cat-transparent.png",
+    "sizeProfile": "head-piece",
     "fit": "Measure the neck and head before choosing a size. Keep the collar loose and the hat clear of eyes and ears. Use only for brief, supervised photo moments and remove if your pet seems uncomfortable."
   }),
   entry({

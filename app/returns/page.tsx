@@ -1,6 +1,7 @@
 import cta from "../../components/Cta.module.css";
 import Link from "next/link";
 import ShopNavbar from "../../components/ShopNavbar";
+import { REFUND_WINDOW } from "../../data/order-policy";
 
 export const metadata = {
   title: "Return & Exchange Policy · Pawshion",
@@ -19,7 +20,7 @@ export default function ReturnsPage() {
         </nav>
 
         <header className="mb-12">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#00A77F] bg-[#00c896]/15 px-3 py-1 rounded-full border border-[#00c896]/30">
+          <span className="text-xs font-bold uppercase tracking-widest text-[#1e1e1e] bg-[#00c896]/15 px-3 py-1 rounded-full border border-[#00c896]/30">
             Worry-Free Sizing
           </span>
           <h1 className="font-[family-name:var(--font-pangolin)] text-4xl md:text-5xl font-bold mt-3 mb-4">
@@ -39,7 +40,7 @@ export default function ReturnsPage() {
           </p>
         </div>
 
-        <section className="bg-white border-2 border-[#1e1e1e] rounded-2xl p-8 shadow-[5px_5px_0_#1e1e1e] mb-10 space-y-6">
+        <section className="bg-[#FFFBEF] border-2 border-[#1e1e1e] rounded-2xl p-8 shadow-[5px_5px_0_#1e1e1e] mb-10 space-y-6">
           <h2 className="font-[family-name:var(--font-pangolin)] text-2xl font-bold">
             Exchange &amp; Return Guidelines
           </h2>
@@ -66,7 +67,7 @@ export default function ReturnsPage() {
           </div>
         </section>
 
-        <section className="bg-white border-2 border-[#1e1e1e] rounded-2xl p-8 shadow-[5px_5px_0_#1e1e1e] mb-12">
+        <section className="bg-[#FFFBEF] border-2 border-[#1e1e1e] rounded-2xl p-8 shadow-[5px_5px_0_#1e1e1e] mb-12">
           <h2 className="font-[family-name:var(--font-pangolin)] text-2xl font-bold mb-4">
             How to Request an Exchange
           </h2>
@@ -75,6 +76,21 @@ export default function ReturnsPage() {
             <li>Send a message to <strong>hello@pawshion.com</strong> or DM us on Instagram <strong>@pawshion</strong> with your Order ID.</li>
             <li>Our team will recommend the ideal replacement size and schedule dispatch within 24 hours.</li>
           </ol>
+        </section>
+
+        <section id="cancellations" className="bg-[#FFFBEF] border-2 border-[#1e1e1e] rounded-2xl p-8 shadow-[5px_5px_0_#1e1e1e] mb-12 space-y-4 scroll-mt-8">
+          <h2 className="font-[family-name:var(--font-pangolin)] text-2xl font-bold">
+            Cancelling an Order
+          </h2>
+          <p className="text-sm md:text-base text-[#1e1e1e]/80">
+            You can cancel an order yourself from <Link href="/account" className="underline">Your Account → Order History</Link> until it ships. Once an order is out for delivery, please use the exchange and return steps above instead.
+          </p>
+          <ul className="list-disc list-inside space-y-2 text-sm md:text-base text-[#1e1e1e]/80">
+            <li>We email a cancellation confirmation to the address registered on your account.</li>
+            <li><strong>Paid by e-wallet:</strong> the full amount is refunded to the same e-wallet within {REFUND_WINDOW}.</li>
+            <li><strong>VietQR bank transfer:</strong> if your transfer has reached us, it is refunded to the same bank account within {REFUND_WINDOW}.</li>
+            <li><strong>Cash on Delivery:</strong> no payment is taken, so there is nothing to refund.</li>
+          </ul>
         </section>
 
         <div className="flex flex-wrap justify-center gap-4">

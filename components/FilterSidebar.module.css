@@ -6,7 +6,7 @@
 .petGroup {
   border: 1px solid rgb(30 30 30 / 14%);
   border-radius: 14px;
-  background: rgb(255 255 255 / 45%);
+  background: rgb(255 251 239 / 45%);
 }
 
 .petSummary {
@@ -38,7 +38,7 @@
 }
 
 .petSummary:focus-visible {
-  outline: 2px solid #00a77f;
+  outline: 2px solid #1e1e1e;
   outline-offset: 3px;
   border-radius: 14px;
 }
@@ -46,7 +46,7 @@
 .selectionCount {
   border-radius: 20px;
   padding: 2px 8px;
-  background: #d8e5ff;
+  background: rgb(153 183 243 / 30%);
   font-size: 11px;
 }
 
@@ -69,5 +69,5 @@
 .option input {
   flex-shrink: 0;
   margin-top: 3px;
-  accent-color: #00a77f;
+  accent-color: #00c896;
 }

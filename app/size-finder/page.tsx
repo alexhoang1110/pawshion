@@ -19,7 +19,7 @@ export default function SizeFinderPage() {
           <p>Tell us a little about your companion. We&apos;ll find Pawshion pieces for their breed, their shape, and their everyday adventures.</p>
           <div className={styles.steps} aria-label="How it works">
             <span><b>1</b> Tell us about your pet</span>
-            <span><b>2</b> Meet their matches</span>
+            <span><b>2</b> Meet their matches and sizes</span>
           </div>
         </header>
         <SizeFinderForm />

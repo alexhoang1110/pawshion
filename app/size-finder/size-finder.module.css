@@ -19,7 +19,7 @@
 
 .eyebrow {
   display: inline-block;
-  color: #008864;
+  color: #1e1e1e;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -67,7 +67,7 @@
 }
 
 .steps > span:last-child b {
-  background: #d8e5ff;
+  background: rgb(153 183 243 / 30%);
 }
 
 .form {
@@ -76,7 +76,7 @@
   padding: clamp(24px, 4vw, 48px);
   border: 1px solid rgb(30 30 30 / 12%);
   border-radius: 28px;
-  background: #fff;
+  background: #fffbef;
   box-shadow: 0 8px 0 rgb(153 183 243 / 16%);
 }
 
@@ -135,7 +135,7 @@
   padding: 12px 14px;
   border: 1px solid rgb(30 30 30 / 25%);
   border-radius: 12px;
-  background: #fffefa;
+  background: #fffbef;
   color: #1e1e1e;
   font: inherit;
   font-size: 14px;
@@ -146,19 +146,19 @@
 }
 
 .field select:disabled {
-  background: #f4f4f0;
-  color: #777;
+  background: rgb(30 30 30 / 5%);
+  color: rgb(30 30 30 / 55%);
   cursor: not-allowed;
 }
 
 .field input:focus-visible,
 .field select:focus-visible {
-  outline: 2px solid #00a77f;
+  outline: 2px solid #1e1e1e;
   outline-offset: 3px;
 }
 
 .field input::placeholder {
-  color: #8c8c85;
+  color: rgb(30 30 30 / 55%);
 }
 
 .field small {
@@ -216,7 +216,7 @@
 
 .error {
   margin-top: 18px;
-  color: #a32c28;
+  color: #1e1e1e;
   font-size: 14px;
 }
 
@@ -247,7 +247,7 @@
 .profileTags span {
   padding: 6px 12px;
   border-radius: 24px;
-  background: #dce8ff;
+  background: rgb(153 183 243 / 30%);
   font-size: 12px;
 }
 
@@ -256,7 +256,7 @@
   padding: 22px 26px;
   border: 1px solid rgb(30 30 30 / 10%);
   border-radius: 20px;
-  background: #fff;
+  background: #fffbef;
 }
 
 .fitNotes h3 {
@@ -274,7 +274,7 @@
 
 .fitNotes > p {
   margin-top: 10px;
-  color: #64706b;
+  color: rgb(30 30 30 / 72%);
   font-size: 12px;
 }
 
@@ -288,7 +288,7 @@
   padding: 40px;
   border: 1px dashed rgb(30 30 30 / 25%);
   border-radius: 24px;
-  background: rgb(255 255 255 / 60%);
+  background: rgb(255 251 239 / 60%);
   text-align: center;
 }
 
@@ -344,3 +344,62 @@
 
 .submit { composes: primary from "../../components/Cta.module.css"; width: 100%; margin-top: 30px; }
 .reset { composes: secondary from "../../components/Cta.module.css"; flex-shrink: 0; }
+
+/* Suggested size summary — same table treatment as the store size charts. */
+.sizeSummary {
+  max-width: 100%;
+  margin-bottom: 32px;
+  overflow-x: auto;
+}
+
+.sizeSummary table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fffbef;
+  font-size: 14px;
+}
+
+.sizeSummary caption {
+  padding-bottom: 10px;
+  text-align: left;
+  font-family: var(--font-pangolin), cursive;
+  font-size: 24px;
+}
+
+.sizeSummary thead {
+  background: #fcca59;
+}
+
+.sizeSummary th,
+.sizeSummary td {
+  padding: 12px 14px;
+  border-bottom: 1px solid rgb(30 30 30 / 13%);
+  text-align: left;
+  vertical-align: top;
+}
+
+.sizeSummary tbody th {
+  font-weight: 700;
+}
+
+.sizeSummary tbody th a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.sizeCell {
+  font-family: var(--font-pangolin), cursive;
+  font-size: 20px;
+  white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+  .sizeSummary table {
+    font-size: 12px;
+  }
+
+  .sizeSummary th,
+  .sizeSummary td {
+    padding: 10px 7px;
+  }
+}

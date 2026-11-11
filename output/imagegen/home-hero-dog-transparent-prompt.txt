@@ -1,6 +1,0 @@
-Mode: built-in image_gen
-Use case: background-extraction
-Edit target: public/home-hero-lightblue.png
-Output: public/home-hero-dog-transparent.png
-
-Remove only the light blue background and make it truly transparent. Preserve the dog exactly, including all fur, green and white checkered sweater, white shirt, pawshion badge text, pose, scale and current pixel position. Keep the original square canvas and framing, including the existing head crop at the top and body crop at the bottom. Do not recenter, resize, zoom, fill in missing dog parts, or change the subject. Fine clean fur edges without blue fringe. Output transparent PNG.

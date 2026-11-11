@@ -15,18 +15,18 @@
   line-height: 1.4;
   text-align: center;
   text-decoration: none;
-  box-shadow: 4px 4px 0 #00000026;
+  box-shadow: 4px 4px 0 #1e1e1e26;
   cursor: pointer;
   transition: transform 160ms, box-shadow 160ms;
 }
 
 .primary {
   background: #00c896;
-  color: #fff;
+  color: #fffbef;
 }
 
 .secondary {
-  background: #fff;
+  background: #fffbef;
   color: #00c896;
 }
 
@@ -35,7 +35,7 @@
 a:hover > .secondary,
 a:focus-visible > .secondary {
   transform: translate(2px, 2px);
-  box-shadow: 2px 2px 0 #00000026;
+  box-shadow: 2px 2px 0 #1e1e1e26;
 }
 
 .primary:focus-visible,

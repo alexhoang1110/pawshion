@@ -203,7 +203,7 @@ export default function About() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {/* Card 1 */}
             <div className="bg-[#FCCA59] border-2 border-[#1e1e1e] rounded-3xl p-8 flex flex-col items-center text-center shadow-[4px_4px_0_#1e1e1e] transform hover:-translate-y-2 transition-transform duration-300 rotate-[-1deg]">
-              <div className="w-16 h-16 bg-white border-2 border-[#1e1e1e] rounded-full flex items-center justify-center mb-6 text-3xl shadow-sm">
+              <div className="w-16 h-16 bg-[#FFFBEF] border-2 border-[#1e1e1e] rounded-full flex items-center justify-center mb-6 text-3xl shadow-sm">
                 🌿
               </div>
               <h3 className="font-bold text-xl mb-3">Comfort Comes First</h3>
@@ -212,7 +212,7 @@ export default function About() {
 
             {/* Card 2 */}
             <div className="bg-[#99B7F3] border-2 border-[#1e1e1e] rounded-3xl p-8 flex flex-col items-center text-center shadow-[4px_4px_0_#1e1e1e] transform hover:-translate-y-2 transition-transform duration-300 rotate-[1deg]">
-              <div className="w-16 h-16 bg-[#BDE0FE] border-2 border-[#1e1e1e] rounded-full flex items-center justify-center mb-6 text-3xl shadow-sm">
+              <div className="w-16 h-16 bg-[rgb(153_183_243_/_30%)] border-2 border-[#1e1e1e] rounded-full flex items-center justify-center mb-6 text-3xl shadow-sm">
                 📏
               </div>
               <h3 className="font-bold text-xl mb-3">A Better Fit</h3>
@@ -221,7 +221,7 @@ export default function About() {
 
             {/* Card 3 */}
             <div className="bg-[#FCCA59] border-2 border-[#1e1e1e] rounded-3xl p-8 flex flex-col items-center text-center shadow-[4px_4px_0_#1e1e1e] transform hover:-translate-y-2 transition-transform duration-300 rotate-[-1deg]">
-              <div className="w-16 h-16 bg-white border-2 border-[#1e1e1e] rounded-full flex items-center justify-center mb-6 text-3xl shadow-sm">
+              <div className="w-16 h-16 bg-[#FFFBEF] border-2 border-[#1e1e1e] rounded-full flex items-center justify-center mb-6 text-3xl shadow-sm">
                 🎁
               </div>
               <h3 className="font-bold text-xl mb-3">Style to Share</h3>
@@ -235,7 +235,7 @@ export default function About() {
       <section className={`${styles.ctaSection} relative z-10 px-8 md:px-16 max-w-6xl mx-auto w-full`}>
         <div className="bg-[#00c896] rounded-[3rem] p-12 md:p-20 text-center relative overflow-hidden shadow-lg">
           <div className="relative z-10">
-            <h2 className="font-[family-name:var(--font-pangolin)] text-4xl md:text-5xl text-white mb-8">
+            <h2 className="font-[family-name:var(--font-pangolin)] text-4xl md:text-5xl text-[#FFFBEF] mb-8">
               Want to find the perfect outfit for your Boss?
             </h2>
             <Link className={cta.secondary} href="/size-finder">

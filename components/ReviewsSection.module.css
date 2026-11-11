@@ -16,8 +16,8 @@
 }
 
 .title {
-  font-family: var(--font-baloo2), sans-serif;
-  font-weight: 800;
+  font-family: var(--font-pangolin), cursive;
+  font-weight: 400;
   font-size: clamp(2.25rem, 4.5vw, 3.5rem);
   color: #1e1e1e;
   line-height: 1.15;
@@ -27,7 +27,7 @@
 
 .subtitle {
   font-size: clamp(1rem, 1.6vw, 1.15rem);
-  color: rgba(30, 30, 30, 0.75);
+  color: rgb(30 30 30 / 75%);
   font-weight: 500;
   max-width: 620px;
   margin: 0 auto;
@@ -142,14 +142,14 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 4px 18px rgb(30 30 30 / 4%);
   transition: transform 0.28s cubic-bezier(0.2, 0, 0.2, 1), box-shadow 0.28s ease;
   cursor: default;
 }
 
 .card:hover {
   transform: translateY(-5px) scale(1.015);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.09);
+  box-shadow: 0 12px 28px rgb(30 30 30 / 9%);
 }
 
 .quoteText {
@@ -179,9 +179,9 @@
   flex-shrink: 0;
   border-radius: 50%;
   overflow: hidden;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-  border: 2px solid rgba(255, 255, 255, 0.95);
-  background-color: #fff;
+  box-shadow: 0 2px 8px rgb(30 30 30 / 8%);
+  border: 2px solid rgb(255 251 239 / 95%);
+  background-color: #fffbef;
 }
 
 .avatarImage {
@@ -214,14 +214,14 @@
 }
 
 .verifiedBadge {
-  color: #2b74dd;
+  color: #99b7f3;
   flex-shrink: 0;
   display: inline-flex;
 }
 
 .authorRole {
   font-size: 13px;
-  color: rgba(30, 30, 30, 0.72);
+  color: rgb(30 30 30 / 72%);
   font-weight: 500;
   line-height: 1.35;
   margin-top: 2px;

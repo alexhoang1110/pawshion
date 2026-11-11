@@ -5,7 +5,7 @@ export default function GruntValueProps() {
     {
       badge: "01 · What We Offer",
       title: "Vibrant, Safe Pet Fashion",
-      desc: "Tailored apparel designed specifically for pets' active anatomy. Hypoallergenic, stretchable, and snag-free.",
+      desc: "Tailored apparel designed specifically for pets' active anatomy. Soft, breathable fabrics with clear material and care information.",
       icon: "✨",
       actionText: "Browse Collection",
       href: "/shop",
@@ -32,7 +32,7 @@ export default function GruntValueProps() {
     <section className="px-6 md:px-14 py-16 bg-[#FFFBEB] border-t border-[#1e1e1e]/10" aria-label="Why Pawshion">
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-12">
-          <span className="text-xs font-bold tracking-widest uppercase text-[#00A77F] bg-[#00c896]/15 px-3 py-1 rounded-full border border-[#00c896]/30">
+          <span className="text-xs font-bold tracking-widest uppercase text-[#1e1e1e] bg-[#00c896]/15 px-3 py-1 rounded-full border border-[#00c896]/30">
             The Pawshion Promise
           </span>
           <h2 className="font-[family-name:var(--font-pangolin)] text-3xl md:text-4xl font-bold text-[#1e1e1e] mt-3">
@@ -47,7 +47,7 @@ export default function GruntValueProps() {
           {steps.map((item, idx) => (
             <div
               key={idx}
-              className="bg-white border-2 border-[#1e1e1e] rounded-2xl p-6 shadow-[5px_5px_0px_#1e1e1e] hover:-translate-y-1 hover:shadow-[7px_7px_0px_#1e1e1e] transition-all flex flex-col justify-between"
+              className="bg-[#FFFBEF] border-2 border-[#1e1e1e] rounded-2xl p-6 shadow-[5px_5px_0px_#1e1e1e] hover:-translate-y-1 hover:shadow-[7px_7px_0px_#1e1e1e] transition-all flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between mb-4">
@@ -67,7 +67,7 @@ export default function GruntValueProps() {
               <div className="mt-6 pt-4 border-t border-[#1e1e1e]/10">
                 <Link
                   href={item.href}
-                  className="inline-flex items-center text-sm font-bold text-[#00A77F] hover:text-[#008f6b] hover:underline"
+                  className="inline-flex items-center text-sm font-bold text-[#1e1e1e] hover:text-[#1e1e1e] hover:underline"
                 >
                   {item.actionText}
                 </Link>

@@ -7,6 +7,7 @@ import {
   FINDER_ANIMALS, FINDER_BREEDS, fitNotes, isFinderAnimal,
   isValidPetSelection, recommendProducts, type PetProfile,
 } from "../data/size-finder";
+import { recommendSize } from "../data/sizes";
 import styles from "../app/size-finder/size-finder.module.css";
 
 type Draft = Record<"animal" | "breed" | "name" | "weight" | "neck" | "chest" | "back", string>;
@@ -22,7 +23,13 @@ export default function SizeFinderForm() {
   const [profile, setProfile] = useState<PetProfile | null>(null);
   const [error, setError] = useState("");
   const resultHeading = useRef<HTMLHeadingElement>(null);
-  const matches = profile ? recommendProducts(profile) : [];
+  // Pieces with a size that fits come first, then pieces that need measuring.
+  const matches = profile
+    ? recommendProducts(profile)
+        .map((product) => ({ product, advice: recommendSize(product, profile) }))
+        .sort((a, b) => Number(a.advice.status !== "fit") - Number(b.advice.status !== "fit"))
+    : [];
+  const fitting = matches.filter(({ advice }) => advice.status === "fit");
   const breeds = isFinderAnimal(draft.animal) ? FINDER_BREEDS[draft.animal] : [];
 
   function update(field: keyof Draft, value: string) {
@@ -119,7 +126,7 @@ export default function SizeFinderForm() {
             <div>
               <span className={styles.eyebrow}>A wardrobe with them in mind</span>
               <h2 ref={resultHeading} tabIndex={-1} id="matches-heading">{profile.name ? `${profile.name}'s matches` : "Your pet's matches"}</h2>
-              <p role="status">{matches.length ? `${matches.length} ${matches.length === 1 ? "piece" : "pieces"} matched to your ${profile.breed} ${profile.animal.toLowerCase()}.` : `No fashion pieces for ${profile.breed} ${profile.animal.toLowerCase()} just yet.`}</p>
+              <p role="status">{matches.length ? `${matches.length} ${matches.length === 1 ? "piece" : "pieces"} matched to your ${profile.breed} ${profile.animal.toLowerCase()}, ${fitting.length} with a suggested size.` : `No fashion pieces for ${profile.breed} ${profile.animal.toLowerCase()} just yet.`}</p>
             </div>
             <button className={styles.reset} type="button" onClick={() => { setDraft(EMPTY); setProfile(null); setError(""); document.getElementById("pet-type")?.focus(); }}>Start over</button>
           </div>
@@ -135,9 +142,26 @@ export default function SizeFinderForm() {
               <aside className={styles.fitNotes} aria-label="Fit guidance">
                 <h3>Comfort comes first</h3>
                 <ul>{fitNotes(profile).map((note) => <li key={note}>{note}</li>)}</ul>
-                <p>These are breed-based product matches, not a confirmed garment size.</p>
+                <p>{profile.chest || profile.neck || profile.weight ? "Suggested sizes use your measurements first, then weight." : "Suggested sizes are based on the breed. Add a chest or neck measurement for a more accurate size."} Our team confirms the fit before delivery.</p>
               </aside>
-              <div className={styles.productGrid}>{matches.map((product) => <ProductCard product={product} key={product.id} />)}</div>
+              {fitting.length > 0 && (
+                <div className={styles.sizeSummary}>
+                  <table>
+                    <caption>Suggested sizes for {profile.name || `your ${profile.breed}`}</caption>
+                    <thead><tr><th scope="col">Product</th><th scope="col">Size</th><th scope="col">Why</th></tr></thead>
+                    <tbody>
+                      {fitting.map(({ product, advice }) => advice.status === "fit" && (
+                        <tr key={product.id}>
+                          <th scope="row"><Link href={`/shop/${product.id}?size=${advice.size}`}>{product.name.replace(/^Pawshion /, "")}</Link></th>
+                          <td className={styles.sizeCell}>{advice.size}</td>
+                          <td>{advice.reason}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+              <div className={styles.productGrid}>{matches.map(({ product, advice }) => <ProductCard product={product} advice={advice} key={product.id} />)}</div>
             </>
           ) : (
             <div className={styles.empty}>

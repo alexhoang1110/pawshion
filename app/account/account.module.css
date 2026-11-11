@@ -2,39 +2,39 @@
 .main { max-width: 1240px; padding: 30px 32px 80px; margin: auto; }
 .hero { text-align: center; max-width: 800px; margin: 24px auto 40px; }
 .hero h1 { font-family: var(--font-pangolin), cursive; font-size: clamp(38px, 5.4vw, 66px); line-height: 1.15; margin: 14px 0; overflow-wrap: anywhere; }
-.hero > p:last-child { font-size: 18px; color: #666; }
-.eyebrow { color: #008966; letter-spacing: .12em; text-transform: uppercase; font-size: 12px; font-weight: 700; }
-.card, .authCard, .plan { background: white; border: 1px solid #22222214; border-radius: 24px; padding: 30px; margin-bottom: 28px; }
-.authCard { max-width: 520px; margin: 0 auto 40px; box-shadow: 7px 8px 0 #a6c7ed40; }
+.hero > p:last-child { font-size: 18px; color: rgb(30 30 30 / 65%); }
+.eyebrow { color: #1e1e1e; letter-spacing: .12em; text-transform: uppercase; font-size: 12px; font-weight: 700; }
+.card, .authCard, .plan { background: #fffbef; border: 1px solid #1e1e1e14; border-radius: 24px; padding: 30px; margin-bottom: 28px; }
+.authCard { max-width: 520px; margin: 0 auto 40px; box-shadow: 7px 8px 0 #99b7f340; }
 .card h2, .authCard h2, .plan h2, .recommendations h2 { font-family: var(--font-pangolin), cursive; font-size: 30px; margin-bottom: 12px; }
 .form { display: grid; gap: 18px; }
 .form h3 { font-size: 22px; font-weight: 700; }
 .form label { display: block; font-weight: 600; min-width: 0; }
-.form input, .form select { display: block; width: 100%; min-width: 0; min-height: 48px; margin-top: 6px; background: white; color: #222; border: 1px solid #bbb; border-radius: 10px; padding: 10px 12px; font: inherit; }
-.form select:disabled { background: #f3f3f3; }
-.form label small { color: #666; font-weight: 400; }
-.form input:focus-visible, .form select:focus-visible, .tabs button:focus-visible { outline: 3px solid #8db7e8; outline-offset: 3px; }
+.form input, .form select { display: block; width: 100%; min-width: 0; min-height: 48px; margin-top: 6px; background: #fffbef; color: #1e1e1e; border: 1px solid rgb(30 30 30 / 35%); border-radius: 10px; padding: 10px 12px; font: inherit; }
+.form select:disabled { background: rgb(30 30 30 / 5%); }
+.form label small { color: rgb(30 30 30 / 65%); font-weight: 400; }
+.form input:focus-visible, .form select:focus-visible, .tabs button:focus-visible { outline: 3px solid #99b7f3; outline-offset: 3px; }
 .twoColumns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-.tabs { display: flex; border-bottom: 1px solid #ddd; margin-bottom: 24px; }
+.tabs { display: flex; border-bottom: 1px solid rgb(30 30 30 / 15%); margin-bottom: 24px; }
 .tabs button { flex: 1; padding: 12px; background: none; border: none; border-bottom: 3px solid transparent; font: inherit; cursor: pointer; }
-.tabs button[aria-pressed=true] { color: #008966; border-color: #00a77f; font-weight: 700; }
-.muted { color: #666; font-size: 14px; margin-top: 12px; }
-.notice { background: #e9f6f1; color: #215649; padding: 16px 20px; border-radius: 14px; margin: 16px 0; }
-.error { background: #ffeded; color: #a22; padding: 16px 20px; border-radius: 14px; margin: 16px 0; }
+.tabs button[aria-pressed=true] { color: #1e1e1e; border-color: #00c896; font-weight: 700; }
+.muted { color: rgb(30 30 30 / 65%); font-size: 14px; margin-top: 12px; }
+.notice { background: rgb(0 200 150 / 12%); color: #1e1e1e; padding: 16px 20px; border-radius: 14px; margin: 16px 0; }
+.error { background: rgb(252 202 89 / 22%); color: #1e1e1e; padding: 16px 20px; border-radius: 14px; margin: 16px 0; }
 .accountStrip { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 28px; flex-wrap: wrap; }
 .accountStrip > div { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; overflow-wrap: anywhere; min-width: 0; }
-.badge { display: inline-block; border-radius: 999px; padding: 5px 12px; background: #e5f3ee; color: #215649; font-size: 12px; font-weight: 700; }
+.badge { display: inline-block; border-radius: 999px; padding: 5px 12px; background: rgb(0 200 150 / 12%); color: #1e1e1e; font-size: 12px; font-weight: 700; }
 .sectionHeading { display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; margin-bottom: 18px; }
 .orderList a { text-decoration: underline; }
 .textButton { composes: secondary from "../../components/Cta.module.css"; }
 .petList { display: grid; gap: 12px; margin-bottom: 24px; }
-.petCard { display: flex; gap: 18px; align-items: center; background: #f3f7fd; border-radius: 16px; padding: 18px; flex-wrap: wrap; }
-.petInitial { flex-shrink: 0; display: grid; place-items: center; background: #c6dbf7; border-radius: 50%; width: 56px; height: 56px; font-family: var(--font-pangolin), cursive; font-size: 30px; }
+.petCard { display: flex; gap: 18px; align-items: center; background: rgb(153 183 243 / 15%); border-radius: 16px; padding: 18px; flex-wrap: wrap; }
+.petInitial { flex-shrink: 0; display: grid; place-items: center; background: rgb(153 183 243 / 30%); border-radius: 50%; width: 56px; height: 56px; font-family: var(--font-pangolin), cursive; font-size: 30px; }
 .petCard h3 { font-size: 22px; font-weight: 700; overflow-wrap: anywhere; }
-.petCard p { color: #666; font-size: 14px; }
+.petCard p { color: rgb(30 30 30 / 65%); font-size: 14px; }
 .petActions { margin-left: auto; display: grid; gap: 12px; }
 .measurements { padding: 12px 0; }
-.measurements summary { cursor: pointer; color: #555; margin-bottom: 12px; }
+.measurements summary { cursor: pointer; color: rgb(30 30 30 / 72%); margin-bottom: 12px; }
 .recommendations { padding: 26px 0 34px; }
 .productGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 24px; }
 .plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; scroll-margin-top: 24px; }
@@ -42,22 +42,22 @@
 .plan h2 { margin-top: 16px; }
 .plan ul { list-style: disc; padding-left: 20px; display: grid; gap: 12px; margin: 24px 0; flex: 1; }
 .plan > .primary, .plan > .secondary { width: 100%; margin-top: 24px; }
-.gold { background: #fff2c8; border-color: #e9cb6e; box-shadow: 6px 6px 0 #99b7f340; }
-.gold .badge { background: #efcf78; color: #554213; }
+.gold { background: rgb(252 202 89 / 22%); border-color: #fcca59; box-shadow: 6px 6px 0 #99b7f340; }
+.gold .badge { background: #fcca59; color: #1e1e1e; }
 .price { font-size: 36px; font-weight: 700; }
 .price small { font-size: 16px; font-weight: 400; }
 .calendar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 24px; }
-.calendar article { background: #f8f5eb; border: 1px dashed #d7bf77; border-radius: 16px; padding: 22px; }
+.calendar article { background: rgb(252 202 89 / 22%); border: 1px dashed #fcca59; border-radius: 16px; padding: 22px; }
 .calendar h3 { font-family: var(--font-pangolin), cursive; font-size: 24px; margin-top: 8px; }
 .calendar strong, .calendar small { display: block; margin-top: 8px; }
-.calendar small { color: #666; }
-.gift { font-size: 30px; color: #5b90ca; }
+.calendar small { color: rgb(30 30 30 / 65%); }
+.gift { font-size: 30px; color: #99b7f3; }
 .orderList { list-style: none; padding: 0; }
-.orderList li { display: flex; justify-content: space-between; gap: 20px; padding: 20px 0; border-bottom: 1px solid #ddd; }
-.orderList p { color: #666; font-size: 14px; }
+.orderList li { display: flex; justify-content: space-between; gap: 20px; padding: 20px 0; border-bottom: 1px solid rgb(30 30 30 / 15%); }
+.orderList p { color: rgb(30 30 30 / 65%); font-size: 14px; }
 
 .orderCard {
-  background: #ffffff;
+  background: #fffbef;
   border: 2px solid #1e1e1e18;
   border-radius: 18px;
   padding: 22px;
@@ -65,8 +65,8 @@
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 .orderCard:hover {
-  border-color: #00a77f60;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+  border-color: #00c89660;
+  box-shadow: 0 4px 16px rgb(30 30 30 / 5%);
 }
 .orderHeader {
   display: flex;
@@ -91,8 +91,8 @@
   border-radius: 999px;
   font-size: 12px;
   font-weight: 700;
-  background: #e6fcf5;
-  color: #087f5b;
+  background: rgb(0 200 150 / 12%);
+  color: #1e1e1e;
   border: 1px solid #00c89650;
 }
 .paymentStatusBadge {
@@ -103,13 +103,13 @@
   border-radius: 999px;
   font-size: 12px;
   font-weight: 700;
-  background: #fff4e6;
-  color: #d9480f;
-  border: 1px solid #ffa94d60;
+  background: rgb(252 202 89 / 22%);
+  color: #1e1e1e;
+  border: 1px solid #fcca5960;
 }
 .paymentStatusPaid {
-  background: #e6fcf5;
-  color: #087f5b;
+  background: rgb(0 200 150 / 12%);
+  color: #1e1e1e;
   border-color: #00c89650;
 }
 .orderLines {
@@ -124,11 +124,11 @@
   font-size: 14px;
 }
 .orderMeta {
-  background: #f8faf9;
+  background: #fffbef;
   border-radius: 12px;
   padding: 12px 16px;
   font-size: 13px;
-  color: #555;
+  color: rgb(30 30 30 / 72%);
   margin: 12px 0 16px;
   display: flex;
   flex-direction: column;
@@ -144,7 +144,7 @@
   border-top: 1px solid #1e1e1e12;
 }
 .checkout { max-width: 800px; }
-.checkoutSummary { padding: 20px; background: #f3f7fd; border-radius: 16px; }
+.checkoutSummary { padding: 20px; background: rgb(153 183 243 / 15%); border-radius: 16px; }
 .checkoutSummary p { display: flex; justify-content: space-between; gap: 12px; margin: 8px 0; }
 @media (max-width: 767px) {
   .main { padding: 20px 20px 56px; }
@@ -158,3 +158,16 @@
 
 .primary { composes: primary from "../../components/Cta.module.css"; }
 .secondary { composes: secondary from "../../components/Cta.module.css"; }
+
+/* Order cancellation — brand palette only (Ink, Cream, Yellow highlight, Mint success). */
+.cancelRow { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 16px 0 0; font-size: 13px; color: rgb(30 30 30 / 65%); }
+.cancelButton { padding: 8px 18px; border: 2px solid #1e1e1e; border-radius: 999px; background: #fffbef; color: #1e1e1e; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+.cancelButton:hover { background: rgb(252 202 89 / 35%); }
+.cancelButton:focus-visible { outline: 3px solid #1e1e1e; outline-offset: 3px; }
+.cancelPanel { margin: 16px 0 0; padding: 20px; border: 2px solid #1e1e1e; border-radius: 16px; background: rgb(252 202 89 / 22%); }
+.cancelPanel h3 { margin-bottom: 8px; font-family: var(--font-pangolin), cursive; font-size: 22px; }
+.cancelPanel p { margin-top: 6px; font-size: 14px; line-height: 1.6; }
+.cancelPanel a { text-decoration: underline; }
+.cancelActions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+.cancelled { margin: 16px 0 0; padding: 16px 20px; border-radius: 14px; background: rgb(153 183 243 / 20%); font-size: 14px; line-height: 1.6; }
+.cancelled p + p { margin-top: 4px; }

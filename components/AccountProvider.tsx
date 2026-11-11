@@ -3,7 +3,8 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import type { AccountData } from "../data/account";
 
-type Result = { account?: AccountData | null; orderId?: string; message?: string };
+type Cancellation = { orderId: string; emailStatus: "sent" | "unconfigured" | "failed"; refundStatus: string; paymentState: "paid" | "unverified" | "unpaid" };
+type Result = { account?: AccountData | null; orderId?: string; message?: string; cancellation?: Cancellation };
 type AccountContextValue = { account: AccountData | null; loading: boolean; unavailable: boolean; action: (body: Record<string, unknown>) => Promise<Result> };
 const AccountContext = createContext<AccountContextValue | null>(null);
 

@@ -1,5 +1,0 @@
-2026/11/10-22:52:55.422 3bcc Creating DB D:\pawshion\output\account-browser-profile\Default\EdgeCoupons/coupons_data.db since it was missing.
-2026/11/10-22:52:55.465 3bcc Reusing MANIFEST D:\pawshion\output\account-browser-profile\Default\EdgeCoupons/coupons_data.db/MANIFEST-000001
-2026/11/10-22:52:56.150 4410 Level-0 table #5: started
-2026/11/10-22:52:56.155 4410 Level-0 table #5: 683273 bytes OK
-2026/11/10-22:52:56.158 4410 Delete type=0 #3

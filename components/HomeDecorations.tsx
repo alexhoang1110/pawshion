@@ -38,7 +38,7 @@ export default function HomeDecorations() {
 
         {/* Small fashion and measuring motifs from the draft. */}
         <g transform="translate(156.3 150.4) rotate(-10 65 60)">
-          <path d="M40 8 17 17 0 43 23 61 37 47 37 116 111 116 111 47 124 57 139 31 111 10 92 4C87 28 57 31 51 6Z" fill="#F5C653" />
+          <path d="M40 8 17 17 0 43 23 61 37 47 37 116 111 116 111 47 124 57 139 31 111 10 92 4C87 28 57 31 51 6Z" fill="#fcca59" />
           <path d="m75 36 8 16 18 3-13 13 3 18-16-9-16 9 3-18-13-13 18-3Z" fill="#FFFBEB" />
         </g>
         <path transform="translate(10.6 60.8)" d="m337 15 8 8 12-3-3 13 10 6-12 6-1 13-11-8-12 5 1-14-9-7 12-5Z" fill="#99B7F3" />
@@ -49,11 +49,11 @@ export default function HomeDecorations() {
         </g>
         <path transform="translate(71.6 -27.4)" d="m35 459-3 16 7 5" stroke="#FFFBEB" strokeWidth="3" strokeLinecap="round" />
         <g transform="translate(601.6 512) rotate(8 60 35)">
-          <path d="M5 22v37c0 22 52 25 78 15 21-8 31-7 45 0V47c-19-11-40-5-58 0L47 35Z" fill="#F5C653" />
-          <ellipse cx="38" cy="22" rx="34" ry="22" fill="#D3A440" />
+          <path d="M5 22v37c0 22 52 25 78 15 21-8 31-7 45 0V47c-19-11-40-5-58 0L47 35Z" fill="#fcca59" />
+          <ellipse cx="38" cy="22" rx="34" ry="22" fill="#FCCA59" stroke="#1E1E1E" strokeOpacity="0.35" strokeWidth="1.5" />
           <path d="M60 22c0-19-46-20-47 0-1 15 36 19 37 5 1-10-22-14-23-4 0 4 9 5 11 2" stroke="#FFFBEB" strokeWidth="2.5" strokeLinecap="round" />
-          <path d="M11 46v12m9-8v7m11-5v12m11-10v7m12-7v12m11-13v7m12-11v12m11-16v7m12-9v12m11-10v7m11-5v12" stroke="#936B2E" strokeWidth="2" />
-          <g fill="#936B2E" fontSize="10" fontFamily="sans-serif" textAnchor="middle">
+          <path d="M11 46v12m9-8v7m11-5v12m11-10v7m12-7v12m11-13v7m12-11v12m11-16v7m12-9v12m11-10v7m11-5v12" stroke="#1e1e1e" strokeWidth="2" />
+          <g fill="#1e1e1e" fontSize="10" style={{ fontFamily: "var(--font-baloo2), sans-serif" }} textAnchor="middle">
             <text x="17" y="70">1</text><text x="41" y="74">2</text><text x="66" y="73">3</text><text x="91" y="68">4</text><text x="116" y="70">5</text>
           </g>
           <path d="m128 47 7 5v28l-7-6Z" fill="#99B7F3" />

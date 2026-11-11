@@ -1,5 +1,5 @@
 .banner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px 26px; max-width: 1328px; margin: 28px auto; padding: 24px 32px; border: 1px solid #00c896; border-radius: 6px; background: #99b7f329; color: #1e1e1e; font-family: var(--font-baloo2), sans-serif; }
-.star { font-size: 42px; color: #008363; line-height: 1; }
+.star { font-size: 42px; color: #1e1e1e; line-height: 1; }
 .banner > div { flex: 1; }
 .kicker { font-size: 10px; letter-spacing: .12em; font-weight: 700; text-transform: uppercase; }
 .banner p { font-family: var(--font-pangolin), cursive; font-size: 25px; line-height: 1.3; margin-top: 5px; }

@@ -1,4 +1,4 @@
-export const BLOG_CATEGORIES = ["Guide & Tips", "Style & Trends", "Sustainability", "Gift Guide"] as const;
+export const BLOG_CATEGORIES = ["Fit & Style Guides", "Pet Care & Safety", "Seasonal Trends & Gifting"] as const;
 export type BlogCategory = typeof BLOG_CATEGORIES[number];
 
 export type BlogSection = {
@@ -27,7 +27,7 @@ export type BlogArticle = {
 export const blogArticles: BlogArticle[] = [
   {
     slug: "how-to-measure-your-pet",
-    category: "Guide & Tips",
+    category: "Fit & Style Guides",
     title: "How to Measure Your Pet for the Perfect Fit",
     shortTitle: "A little measuring. A much better fit.",
     excerpt: "Finding the right size for collars, harnesses, and sweaters is key for comfort. Follow our step-by-step guide to ensure a perfect fit and avoid returns!",
@@ -65,7 +65,7 @@ export const blogArticles: BlogArticle[] = [
     cta: { label: "Find their perfect fit", href: "/size-finder" },
   },
   {
-    slug: "transitioning-into-autumn-style", category: "Style & Trends",
+    slug: "transitioning-into-autumn-style", category: "Seasonal Trends & Gifting",
     title: "Seasonal Pawshion: Transitioning into Autumn Style",
     shortTitle: "New season. Same little style icon.",
     excerpt: "The air is crisp! It’s time to blend signature Pawshion styles with essential warmth. Discover our favorite ways to mix and match accessories for the perfect autumn look.",
@@ -93,7 +93,7 @@ export const blogArticles: BlogArticle[] = [
     cta: { label: "Explore the collection", href: "/shop" },
   },
   {
-    slug: "eco-friendly-fabrics-for-sensitive-pets", category: "Sustainability",
+    slug: "eco-friendly-fabrics-for-sensitive-pets", category: "Pet Care & Safety",
     title: "Essential Eco-Friendly Fabrics for Sensitive Pets",
     shortTitle: "Thoughtful fabrics. Softer everyday moments.",
     excerpt: "Our commitment to sustainability starts with fabric selection. Get to know the materials behind thoughtful choices for your pet’s comfort and sensitive skin.",
@@ -123,7 +123,7 @@ export const blogArticles: BlogArticle[] = [
     cta: { label: "Get to know Pawshion", href: "/about" },
   },
   {
-    slug: "gifts-for-modern-pet-parents", category: "Gift Guide",
+    slug: "gifts-for-modern-pet-parents", category: "Seasonal Trends & Gifting",
     title: "Pawshion Picks: Top Gifts for Modern Pet Parents",
     shortTitle: "Good gifts for very good company.",
     excerpt: "Modern pet parenting calls for signature style and everyday comfort. Discover our curated gift ideas for a thoughtful surprise they’ll love.",

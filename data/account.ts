@@ -3,7 +3,8 @@ import type { PetProfile } from "./size-finder";
 export const GOLD_PRICE = 699000;
 export const GOLD_PLAN = "1 year · 1 pet · 3 Secret Paw Boxes";
 export type SavedPet = PetProfile & { id: string; birthday: string };
-export type OrderLine = { productId: string; name: string; quantity: number; price: number };
+/** `size` is absent on orders placed before sizes were introduced. */
+export type OrderLine = { productId: string; name: string; size?: string; quantity: number; price: number };
 export type AccountOrder = {
   id: string;
   petName: string;
@@ -15,6 +16,11 @@ export type AccountOrder = {
   paymentStatus?: string;
   shippingAddress?: string;
   phone?: string;
+  /** True while the customer may still cancel (before the order ships). */
+  cancellable?: boolean;
+  /** Payment taken for this order: "paid", "unverified" (bank transfer) or "unpaid" (COD). */
+  paymentState?: "paid" | "unverified" | "unpaid";
+  cancellation?: { cancelledAt: string; refundStatus: string; refundAmount: number };
 };
 export type BoxEvent = { id: string; occasion: string; date: string; petName: string; status: string };
 export type AccountData = {

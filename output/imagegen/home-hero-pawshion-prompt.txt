@@ -1,6 +1,0 @@
-Mode: built-in image_gen edit
-Source: public/home-hero-enhanced.png
-Saved asset: public/home-hero-pawshion.png (1254 x 1254)
-
-Final prompt:
-Use case: precise-object-edit. Edit target: public/home-hero-enhanced.png, the supplied square dog photo. Change ONLY the orange embroidered lettering inside the teal oval badge on the sweater from "saturduer" to exactly "pawshion" (lowercase, p a w s h i o n). Match the original bold slightly italic rounded orange embroidery, thread texture, perspective, and badge size. Keep the teal oval patch and its stitching unchanged. Preserve all other pixels as closely as possible: same dog, fur, pose, green and white knitted sweater, shirt, background, lighting, colors, image framing and square aspect ratio. No other changes. Preserve the original resolution or higher.

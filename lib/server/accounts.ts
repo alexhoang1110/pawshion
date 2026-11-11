@@ -2,6 +2,7 @@ import { createHash, randomBytes, randomUUID, scrypt, timingSafeEqual } from "no
 import { database } from "./database";
 import type { AccountData, SavedPet } from "../../data/account";
 import { isValidPetSelection } from "../../data/size-finder";
+import { CANCELLABLE_STATUSES, methodOf, paymentInfo } from "../../data/order-policy";
 
 export class AccountError extends Error {
   constructor(message: string, public status = 400) { super(message); }
@@ -90,23 +91,15 @@ export async function accountData(account: AccountRow): Promise<AccountData> {
   const active = !!gold && gold.expires_at > now;
   const rows = (await db.prepare("SELECT secret_boxes.* FROM secret_boxes JOIN gold_memberships ON gold_memberships.id = secret_boxes.membership_id WHERE gold_memberships.account_id = ? ORDER BY due_date").all(account.id)) as { id: string; pet_id: string; occasion: string; due_date: string; status: string }[];
 
+  const cancellations = new Map(((await db.prepare("SELECT order_id, cancelled_at, refund_status, refund_amount FROM order_cancellations WHERE account_id = ?").all(account.id)) as { order_id: string; cancelled_at: string; refund_status: string; refund_amount: number }[]).map(row => [row.order_id, row]));
+
   const orders = orderRows.map(o => {
-    let shippingObj: { address?: string; phone?: string; paymentMethod?: string } = {};
+    let shippingObj: { address?: string; phone?: string } = {};
     try { shippingObj = JSON.parse(o.shipping || "{}"); } catch {}
+    const payment = paymentInfo(methodOf(o.shipping));
+    const cancellation = cancellations.get(o.id);
 
-    const methodKey = shippingObj.paymentMethod || "cod";
-    const paymentMethod = 
-      methodKey === "cod" ? "Cash on Delivery (COD)" :
-      methodKey === "ewallet" ? "E-Wallet (MoMo / ZaloPay)" :
-      methodKey === "transfer" ? "VietQR Bank Transfer" :
-      "Cash on Delivery (COD)";
-
-    const paymentStatus = 
-      methodKey === "cod" ? "Pending collection on delivery" :
-      methodKey === "ewallet" ? "Paid in full" :
-      "Awaiting bank verification";
-
-    const statusLabel = 
+    const statusLabel =
       o.status === "Awaiting confirmation" ? "Awaiting fit & size check" :
       o.status === "Processing" ? "In tailoring & packing" :
       o.status === "Shipping" ? "Out for delivery" :
@@ -119,11 +112,14 @@ export async function accountData(account: AccountRow): Promise<AccountData> {
       total: o.total,
       createdAt: o.created_at,
       status: statusLabel,
-      paymentMethod,
-      paymentStatus,
+      paymentMethod: payment.label,
+      paymentStatus: cancellation ? cancellation.refund_status : payment.status,
+      paymentState: payment.state,
       shippingAddress: shippingObj.address || "Standard shipping address",
       phone: shippingObj.phone || "",
-      lines: JSON.parse(o.lines)
+      lines: JSON.parse(o.lines),
+      cancellable: (CANCELLABLE_STATUSES as readonly string[]).includes(o.status),
+      ...(cancellation ? { cancellation: { cancelledAt: cancellation.cancelled_at, refundStatus: cancellation.refund_status, refundAmount: Number(cancellation.refund_amount) } } : {}),
     };
   });
 

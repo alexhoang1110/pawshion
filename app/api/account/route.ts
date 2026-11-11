@@ -5,6 +5,9 @@ import { AccountError, SESSION_COOKIE, SESSION_AGE, accountData, checkPassword, 
 import { GOLD_PRICE, type OrderLine } from "../../../data/account";
 import { products, effectivePrice } from "../../../data/products";
 import { recommendProducts } from "../../../data/size-finder";
+import { isProductSize } from "../../../data/sizes";
+import { cancelOrder, type CancellationResult } from "../../../lib/server/order-cancellation";
+import { isPaymentMethod } from "../../../data/order-policy";
 import { requestPasswordReset, resetPassword, RESET_MESSAGE } from "../../../lib/server/password-reset";
 
 const json = (value: unknown, status = 200) => NextResponse.json(value, { status, headers: { "Cache-Control": "no-store" } });
@@ -81,6 +84,7 @@ export async function POST(request: NextRequest) {
     if (!account) throw new AccountError("Please sign in first.", 401);
     const owner = account.id;
     let orderId: string | undefined;
+    let cancellation: CancellationResult | undefined;
     if (action === "savePet") (await transaction(async () => (await savePet(owner, petInput(body.pet)))));
     else if (action === "activePet") {
       const petId = text(body.petId, "pet ID", 60);
@@ -96,19 +100,25 @@ export async function POST(request: NextRequest) {
         const address = text(shipping.address, "delivery address", 500);
         const phone = text(shipping.phone, "phone number", 20);
         if (!/^\+?[\d ()-]{8,20}$/.test(phone)) throw new AccountError("Please enter a valid phone number.");
+        const paymentMethod = shipping.paymentMethod ?? "cod";
+        if (!isPaymentMethod(paymentMethod)) throw new AccountError("Please choose a payment method.");
         if (!Array.isArray(body.items) || body.items.length < 1 || body.items.length > 50) throw new AccountError("Please add products to your cart.");
         const compatible = recommendProducts(pet);
-        const ids = new Set<string>();
+        const keys = new Set<string>();
         const lines: OrderLine[] = body.items.map((item: unknown) => {
           const line = object(item); const product = products.find(p => p.id === line.productId);
-          if (!product || !Number.isInteger(line.quantity) || typeof line.quantity !== "number" || line.quantity < 1 || line.quantity > 99 || ids.has(product.id)) throw new AccountError("Please check your cart quantities.");
+          if (!product || !Number.isInteger(line.quantity) || typeof line.quantity !== "number" || line.quantity < 1 || line.quantity > 99) throw new AccountError("Please check your cart quantities.");
+          const size = line.size;
+          if (!isProductSize(product, size)) throw new AccountError(`Please choose an available size for ${product.name}.`);
+          const lineKey = `${product.id}|${size}`;
+          if (keys.has(lineKey)) throw new AccountError("Please check your cart quantities.");
           if (!compatible.some(p => p.id === product.id)) throw new AccountError(`${product.name} is not matched to ${pet.name}. Please check the pet or remove this item.`);
-          ids.add(product.id);
-          return { productId: product.id, name: product.name, quantity: line.quantity, price: effectivePrice(product) };
+          keys.add(lineKey);
+          return { productId: product.id, name: product.name, size, quantity: line.quantity, price: effectivePrice(product) };
         });
         orderId = (await transaction(async () => {
           const saved = (await savePet(owner, pet)); const id = randomUUID();
-          (await db.prepare("INSERT INTO orders (id, account_id, pet_id, pet_name, lines, total, shipping, status, created_at, request_key) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)").run(id, owner, saved.id, saved.name, JSON.stringify(lines), lines.reduce((sum, p) => sum + p.price * p.quantity, 0), JSON.stringify({ address, phone }), "Awaiting confirmation", new Date().toISOString(), key));
+          (await db.prepare("INSERT INTO orders (id, account_id, pet_id, pet_name, lines, total, shipping, status, created_at, request_key) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)").run(id, owner, saved.id, saved.name, JSON.stringify(lines), lines.reduce((sum, p) => sum + p.price * p.quantity, 0), JSON.stringify({ address, phone, paymentMethod }), "Awaiting confirmation", new Date().toISOString(), key));
           return id;
         }));
       }
@@ -121,9 +131,11 @@ export async function POST(request: NextRequest) {
       if (!recommendProducts(pet).length) throw new AccountError("Gold fashion boxes are not available for this pet type yet.");
       if ((await db.prepare("SELECT id FROM gold_memberships WHERE account_id = ? AND expires_at > ?").get(owner, today()))) throw new AccountError("Your Gold plan is already active.");
       (await db.prepare("INSERT INTO gold_requests (account_id, pet_id, price, requested_at) VALUES (?, ?, ?, ?) ON CONFLICT(account_id) DO UPDATE SET pet_id = excluded.pet_id").run(owner, petId, GOLD_PRICE, new Date().toISOString()));
+    } else if (action === "cancelOrder") {
+      cancellation = await cancelOrder(account, text(body.orderId, "order ID", 60));
     } else throw new AccountError("Unknown account action.");
     account = (await db.prepare("SELECT * FROM accounts WHERE id = ?").get(owner)) as AccountRow;
-    return json({ account: (await accountData(account)), ...(orderId ? { orderId } : {}) });
+    return json({ account: (await accountData(account)), ...(orderId ? { orderId } : {}), ...(cancellation ? { cancellation } : {}) });
   } catch (error) {
     if (error instanceof AccountStorageError) return json({ error: error.message }, 503);
     if (error instanceof AccountError) return json({ error: error.message }, error.status);

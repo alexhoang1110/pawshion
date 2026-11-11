@@ -32,7 +32,7 @@ export default function ContactPage() {
         </nav>
 
         <header className="mb-12">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#00A77F] bg-[#00c896]/15 px-3 py-1 rounded-full border border-[#00c896]/30">
+          <span className="text-xs font-bold uppercase tracking-widest text-[#1e1e1e] bg-[#00c896]/15 px-3 py-1 rounded-full border border-[#00c896]/30">
             We&apos;d Love to Hear From You
           </span>
           <h1 className="font-[family-name:var(--font-pangolin)] text-4xl md:text-5xl font-bold mt-3 mb-4">
@@ -46,7 +46,7 @@ export default function ContactPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
           {/* Contact Details */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="bg-white border-2 border-[#1e1e1e] rounded-2xl p-6 shadow-[4px_4px_0_#1e1e1e]">
+            <div className="bg-[#FFFBEF] border-2 border-[#1e1e1e] rounded-2xl p-6 shadow-[4px_4px_0_#1e1e1e]">
               <h2 className="font-[family-name:var(--font-pangolin)] text-2xl font-bold mb-4">
                 Get in Touch
               </h2>
@@ -55,7 +55,7 @@ export default function ContactPage() {
                   <span className="text-xl">💌</span>
                   <div>
                     <strong>Email Support</strong>
-                    <p className="text-[#00A77F] font-semibold">
+                    <p className="text-[#1e1e1e] font-semibold">
                       <a href="mailto:hello@pawshion.com">hello@pawshion.com</a>
                     </p>
                     <small className="text-[#1e1e1e]/50">Reply within 2–4 hours</small>
@@ -66,7 +66,7 @@ export default function ContactPage() {
                   <span className="text-xl">📸</span>
                   <div>
                     <strong>Instagram Direct</strong>
-                    <p className="text-[#00A77F] font-semibold">
+                    <p className="text-[#1e1e1e] font-semibold">
                       <a href="https://instagram.com/pawshion" target="_blank" rel="noopener noreferrer">@pawshion</a>
                     </p>
                     <small className="text-[#1e1e1e]/50">Daily fitting stories &amp; DMs</small>
@@ -77,7 +77,7 @@ export default function ContactPage() {
                   <span className="text-xl">📞</span>
                   <div>
                     <strong>Customer Hotline &amp; Zalo</strong>
-                    <p className="text-[#00A77F] font-semibold">+84 90 123 4567</p>
+                    <p className="text-[#1e1e1e] font-semibold">+84 90 123 4567</p>
                     <small className="text-[#1e1e1e]/50">Mon–Sun · 9:00 AM – 9:00 PM</small>
                   </div>
                 </div>
@@ -102,7 +102,7 @@ export default function ContactPage() {
               </p>
               <Link
                 href="/size-finder"
-                className="inline-block text-xs font-bold text-[#00A77F] underline underline-offset-4"
+                className="inline-block text-xs font-bold text-[#1e1e1e] underline underline-offset-4"
               >
                 Or use our Interactive Size Finder ↗
               </Link>
@@ -111,15 +111,15 @@ export default function ContactPage() {
 
           {/* Contact Form */}
           <div className="lg:col-span-7">
-            <div className="bg-white border-2 border-[#1e1e1e] rounded-2xl p-8 shadow-[5px_5px_0_#1e1e1e]">
+            <div className="bg-[#FFFBEF] border-2 border-[#1e1e1e] rounded-2xl p-8 shadow-[5px_5px_0_#1e1e1e]">
               <h2 className="font-[family-name:var(--font-pangolin)] text-2xl font-bold mb-6">
                 Send Us a Message
               </h2>
 
               {submitted ? (
-                <div className="bg-[#e6fcf5] border-2 border-[#00c896] rounded-xl p-8 text-center" role="status">
+                <div className="bg-[rgb(0_200_150_/_12%)] border-2 border-[#00c896] rounded-xl p-8 text-center" role="status">
                   <span className="text-4xl">🐾</span>
-                  <h3 className="font-[family-name:var(--font-pangolin)] text-2xl font-bold text-[#087f5b] mt-3 mb-2">
+                  <h3 className="font-[family-name:var(--font-pangolin)] text-2xl font-bold text-[#1e1e1e] mt-3 mb-2">
                     Message Received!
                   </h3>
                   <p className="text-sm text-[#1e1e1e]/70 mb-4">

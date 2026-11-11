@@ -23,17 +23,17 @@
   overflow: hidden;
   border: 2px solid rgb(30 30 30 / 14%);
   border-radius: 12px;
-  background: #fff;
+  background: #fffbef;
   cursor: pointer;
 }
 
 .thumbnail:hover,
 .selected {
-  border-color: #00a77f;
+  border-color: #00c896;
 }
 
 .thumbnail:focus-visible {
-  outline: 2px solid #00a77f;
+  outline: 2px solid #1e1e1e;
   outline-offset: 3px;
 }
 

@@ -1,6 +1,6 @@
 .page {
-  --photo-background: radial-gradient(ellipse at 65% 25%, #f1fbff 0%, transparent 58%),
-    linear-gradient(145deg, #d8edf2 0%, #b9dce5 55%, #91bdca 100%);
+  --photo-background: radial-gradient(ellipse at 65% 25%, rgb(153 183 243 / 15%) 0%, transparent 58%),
+    linear-gradient(145deg, rgb(153 183 243 / 15%) 0%, rgb(153 183 243 / 30%) 55%, #99b7f3 100%);
   min-height: 100svh;
   width: 100%;
   background: #fffbeb;

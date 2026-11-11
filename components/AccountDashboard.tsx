@@ -10,6 +10,7 @@ import { GOLD_PLAN, GOLD_PRICE, nextBoxDates, annualEndDate } from "../data/acco
 import { formatPrice } from "../data/products";
 import styles from "../app/account/account.module.css";
 import PasswordResetForm from "./PasswordResetForm";
+import OrderCancellation from "./OrderCancellation";
 
 export function MembershipPlans({ onGold, goldDisabled = false, goldActive = false }: { onGold?: () => void; goldDisabled?: boolean; goldActive?: boolean }) {
   return <section id="membership" className={styles.plans} aria-label="Membership plans">
@@ -137,11 +138,11 @@ export default function AccountDashboard() {
                     <div>
                       <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap", marginBottom: "4px" }}>
                         <strong style={{ fontSize: "16px" }}>Order #{order.id.slice(0, 8).toUpperCase()}</strong>
-                        <span style={{ fontSize: "13px", color: "#666" }}>
+                        <span style={{ fontSize: "13px", color: "rgb(30 30 30 / 65%)" }}>
                           · {new Date(order.createdAt).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}
                         </span>
                       </div>
-                      <p style={{ margin: 0, fontSize: "14px", color: "#444" }}>
+                      <p style={{ margin: 0, fontSize: "14px", color: "rgb(30 30 30 / 72%)" }}>
                         🐾 For: <strong>{order.petName}</strong>
                       </p>
                     </div>
@@ -160,7 +161,7 @@ export default function AccountDashboard() {
                     {order.lines.map((line, idx) => (
                       <div key={idx} className={styles.orderLineItem}>
                         <span>
-                          <strong>{line.quantity}×</strong> {line.name}
+                          <strong>{line.quantity}×</strong> {line.name}{line.size ? ` · Size ${line.size}` : ""}
                         </span>
                         <span>{formatPrice(line.price * line.quantity)}</span>
                       </div>
@@ -178,6 +179,8 @@ export default function AccountDashboard() {
                     )}
                   </div>
 
+                  <OrderCancellation order={order} email={account.email} />
+
                   <div className={styles.orderFooter}>
                     <div>
                       <Link
@@ -189,8 +192,8 @@ export default function AccountDashboard() {
                       </Link>
                     </div>
                     <div style={{ textAlign: "right" }}>
-                      <span style={{ fontSize: "13px", color: "#666", marginRight: "8px" }}>Order Total:</span>
-                      <strong style={{ fontSize: "18px", color: "#00a77f" }}>{formatPrice(order.total)}</strong>
+                      <span style={{ fontSize: "13px", color: "rgb(30 30 30 / 65%)", marginRight: "8px" }}>Order Total:</span>
+                      <strong style={{ fontSize: "18px", color: "#1e1e1e" }}>{formatPrice(order.total)}</strong>
                     </div>
                   </div>
                 </article>
@@ -199,7 +202,7 @@ export default function AccountDashboard() {
           </div>
         ) : (
           <div style={{ textAlign: "center", padding: "32px 16px" }}>
-            <p style={{ fontSize: "16px", color: "#666", marginBottom: "16px" }}>
+            <p style={{ fontSize: "16px", color: "rgb(30 30 30 / 65%)", marginBottom: "16px" }}>
               You haven&apos;t placed an order yet. Treat your furry boss to their first tailored fit!
             </p>
             <Link href="/shop" className={styles.primary}>

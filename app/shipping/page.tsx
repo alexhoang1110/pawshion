@@ -19,7 +19,7 @@ export default function ShippingPage() {
         </nav>
 
         <header className="mb-12">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#00A77F] bg-[#00c896]/15 px-3 py-1 rounded-full border border-[#00c896]/30">
+          <span className="text-xs font-bold uppercase tracking-widest text-[#1e1e1e] bg-[#00c896]/15 px-3 py-1 rounded-full border border-[#00c896]/30">
             Speedy & Safe
           </span>
           <h1 className="font-[family-name:var(--font-pangolin)] text-4xl md:text-5xl font-bold mt-3 mb-4">
@@ -31,7 +31,7 @@ export default function ShippingPage() {
         </header>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
-          <div className="bg-white border-2 border-[#1e1e1e] rounded-2xl p-6 shadow-[4px_4px_0_#1e1e1e]">
+          <div className="bg-[#FFFBEF] border-2 border-[#1e1e1e] rounded-2xl p-6 shadow-[4px_4px_0_#1e1e1e]">
             <div className="text-3xl mb-3">⚡</div>
             <h2 className="font-[family-name:var(--font-pangolin)] text-xl font-bold mb-2">
               Urban Expedited (HCMC & Hanoi)
@@ -39,12 +39,12 @@ export default function ShippingPage() {
             <p className="text-sm text-[#1e1e1e]/70 mb-4">
               <strong>1 – 2 Business Days:</strong> Flat rate 25,000 VND (Free for orders over 500,000 VND). Same-day 4-hour grab delivery available on request.
             </p>
-            <span className="inline-block text-xs font-bold text-[#00A77F] bg-[#00c896]/10 px-2.5 py-1 rounded-full">
+            <span className="inline-block text-xs font-bold text-[#1e1e1e] bg-[#00c896]/10 px-2.5 py-1 rounded-full">
               Same-day available
             </span>
           </div>
 
-          <div className="bg-white border-2 border-[#1e1e1e] rounded-2xl p-6 shadow-[4px_4px_0_#1e1e1e]">
+          <div className="bg-[#FFFBEF] border-2 border-[#1e1e1e] rounded-2xl p-6 shadow-[4px_4px_0_#1e1e1e]">
             <div className="text-3xl mb-3">🚚</div>
             <h2 className="font-[family-name:var(--font-pangolin)] text-xl font-bold mb-2">
               All Other Provinces
@@ -52,13 +52,13 @@ export default function ShippingPage() {
             <p className="text-sm text-[#1e1e1e]/70 mb-4">
               <strong>2 – 4 Business Days:</strong> Flat rate 35,000 VND via reliable express couriers (ViettelPost / GHN) with SMS tracking updates.
             </p>
-            <span className="inline-block text-xs font-bold text-[#00A77F] bg-[#00c896]/10 px-2.5 py-1 rounded-full">
+            <span className="inline-block text-xs font-bold text-[#1e1e1e] bg-[#00c896]/10 px-2.5 py-1 rounded-full">
               Real-time SMS updates
             </span>
           </div>
         </div>
 
-        <section className="bg-white border-2 border-[#1e1e1e] rounded-2xl p-8 shadow-[5px_5px_0_#1e1e1e] mb-12 space-y-6">
+        <section className="bg-[#FFFBEF] border-2 border-[#1e1e1e] rounded-2xl p-8 shadow-[5px_5px_0_#1e1e1e] mb-12 space-y-6">
           <h2 className="font-[family-name:var(--font-pangolin)] text-2xl font-bold">
             Key Shipping Standards
           </h2>

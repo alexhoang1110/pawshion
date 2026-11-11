@@ -40,7 +40,7 @@ export default async function BlogArticlePage({ params }: Props) {
           <p>{article.excerpt}</p>
           <div className={styles.articleByline}><span>Words by the Pawshion team</span><span aria-hidden="true">✳</span><span>{blogReadTime(article)}</span></div>
         </header>
-        <figure className={styles.articleBanner}><Image src={article.image} alt={article.imageAlt} width={article.category === "Gift Guide" ? 1705 : 1676} height={624} sizes="(max-width: 800px) 90vw, 1200px" quality={90} preload /><figcaption>{article.shortTitle}</figcaption></figure>
+        <figure className={styles.articleBanner}><Image src={article.image} alt={article.imageAlt} width={article.slug === "gifts-for-modern-pet-parents" ? 1705 : 1676} height={624} sizes="(max-width: 800px) 90vw, 1200px" quality={90} preload /><figcaption>{article.shortTitle}</figcaption></figure>
         <div className={styles.articleColumns}>
           <nav className={styles.contents} aria-label="In this article"><h2>In this story</h2><ol>{article.sections.map(section => <li key={section.id}><a href={`#${section.id}`}>{section.title}</a></li>)}</ol><Link href="/blog">← Back to the journal</Link></nav>
           <div className={styles.articleBody}>
@@ -50,10 +50,10 @@ export default async function BlogArticlePage({ params }: Props) {
               {section.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
               {section.note && <aside className={styles.articleNote}><strong>A little fit tip</strong><p>{section.note}</p></aside>}
               {section.sizeChart && <table className={styles.sizeTable}><caption className={styles.kicker}>General weight guide · always check garment measurements</caption><thead><tr><th scope="col">Size</th><th scope="col">Weight guide</th><th scope="col">Examples from the guide</th></tr></thead><tbody>
-                <tr><th scope="row">S</th><td>Under 3 kg</td><td>Toy Poodle, kittens, Chihuahua, small Pomeranian</td></tr>
-                <tr><th scope="row">M</th><td>3–5 kg</td><td>Poodle, small Schnauzer, adult cats</td></tr>
-                <tr><th scope="row">L</th><td>5–8 kg</td><td>Small Corgi, Pug, Terrier</td></tr>
-                <tr><th scope="row">XL</th><td>Over 8 kg</td><td>Larger Corgi, larger dogs</td></tr>
+                <tr><th scope="row">S</th><td>1.5–4 kg</td><td>Chihuahua, Pomeranian, toy Poodle, Siamese, Munchkin</td></tr>
+                <tr><th scope="row">M</th><td>4–7 kg</td><td>Poodle, miniature Dachshund, most adult cats</td></tr>
+                <tr><th scope="row">L</th><td>7–18 kg</td><td>Corgi, Beagle, Border Collie</td></tr>
+                <tr><th scope="row">XL</th><td>18–40 kg</td><td>Siberian Husky, Golden Retriever, Labrador, Doberman</td></tr>
               </tbody></table>}
               {section.link && <Link href={section.link.href}>{section.link.label} <span aria-hidden="true">↗</span></Link>}
             </section>)}

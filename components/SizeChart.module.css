@@ -1,0 +1,87 @@
+/* Brand board: Page #FFFBEB, Cream #FFFBEF, Yellow #FCCA59 (highlights),
+   Blue #99B7F3, Mint #00C896, Ink #1E1E1E. Pangolin for headings, Baloo 2 for UI. */
+.wrapper {
+  max-width: 100%;
+  overflow-x: auto;
+  font-family: var(--font-baloo2), sans-serif;
+  color: #1e1e1e;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fffbef;
+  font-size: 14px;
+}
+
+.caption {
+  padding-bottom: 10px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.table th,
+.table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid rgb(30 30 30 / 13%);
+  text-align: left;
+  vertical-align: top;
+}
+
+.table thead {
+  background: #fcca59;
+}
+
+.table thead th {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.table tbody th {
+  font-family: var(--font-pangolin), cursive;
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.highlight {
+  background: rgb(0 200 150 / 18%);
+}
+
+.highlight th::after {
+  content: " ✓";
+  font-size: 14px;
+}
+
+.note {
+  margin-top: 10px;
+  color: rgb(30 30 30 / 65%);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.compact .table {
+  font-size: 12px;
+}
+
+.compact .table th,
+.compact .table td {
+  padding: 8px 9px;
+}
+
+.compact .table tbody th {
+  font-size: 17px;
+}
+
+@media (max-width: 800px) {
+  .table {
+    font-size: 12px;
+  }
+
+  .table th,
+  .table td {
+    padding: 10px 7px;
+  }
+}

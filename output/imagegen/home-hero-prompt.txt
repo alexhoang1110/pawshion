@@ -1,6 +1,0 @@
-Mode: built-in image_gen edit
-Source: public/download.jpg (736 x 736)
-Saved asset: public/home-hero-enhanced.png (1254 x 1254)
-
-Final prompt:
-Edit target: the provided local Home hero photo public/download.jpg. Increase its resolution to 2048 x 2048 pixels and carefully enhance fine fur and knitted fabric detail, reducing JPEG artifacts. Preserve the exact same dog identity, pose, green and white diamond sweater over white shirt, badge lettering, teal background, colors, lighting, square composition and existing cropped framing. Do not add or remove objects, extend the framing, redesign clothing, or change the scene. This is a faithful high-resolution restoration of the same photograph.

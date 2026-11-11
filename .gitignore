@@ -42,3 +42,6 @@ next-env.d.ts
 
 # Local account, session and order database
 /.data/
+
+# Local browser profiles and debug output
+/output/
