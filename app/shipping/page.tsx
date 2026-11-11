@@ -1,3 +1,4 @@
+import cta from "../../components/Cta.module.css";
 import Link from "next/link";
 import ShopNavbar from "../../components/ShopNavbar";
 
@@ -87,7 +88,7 @@ export default function ShippingPage() {
         <div className="text-center">
           <Link
             href="/shop"
-            className="inline-flex items-center justify-center bg-[#00c896] text-white font-bold text-base px-8 py-3.5 rounded-full border-2 border-[#1e1e1e] shadow-[4px_4px_0_#1e1e1e] hover:translate-x-0.5 hover:translate-y-0.5 transition-all"
+            className={cta.primary}
           >
             Start Shopping for Your Pet →
           </Link>

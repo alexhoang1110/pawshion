@@ -118,24 +118,24 @@ export default function CheckoutForm() {
         <label style={{ display: "flex", alignItems: "center", gap: "10px", padding: "12px", border: paymentMethod === "cod" ? "2px solid #00c896" : "2px solid #1e1e1e20", borderRadius: "12px", background: paymentMethod === "cod" ? "#e6fcf5" : "#fff", cursor: "pointer" }}>
           <input type="radio" name="payment" value="cod" checked={paymentMethod === "cod"} onChange={() => setPaymentMethod("cod")} />
           <div>
-            <strong style={{ display: "block", fontSize: "14px" }}>💵 COD (Thanh toán khi nhận)</strong>
-            <small style={{ color: "#1e1e1e80" }}>Kiểm tra hàng trước khi thanh toán</small>
+            <strong style={{ display: "block", fontSize: "14px" }}>💵 Cash on Delivery (COD)</strong>
+            <small style={{ color: "#1e1e1e80" }}>Check your items before paying</small>
           </div>
         </label>
 
         <label style={{ display: "flex", alignItems: "center", gap: "10px", padding: "12px", border: paymentMethod === "ewallet" ? "2px solid #00c896" : "2px solid #1e1e1e20", borderRadius: "12px", background: paymentMethod === "ewallet" ? "#e6fcf5" : "#fff", cursor: "pointer" }}>
           <input type="radio" name="payment" value="ewallet" checked={paymentMethod === "ewallet"} onChange={() => setPaymentMethod("ewallet")} />
           <div>
-            <strong style={{ display: "block", fontSize: "14px" }}>📱 Ví Điện Tử (MoMo / ZaloPay)</strong>
-            <small style={{ color: "#1e1e1e80" }}>Quét mã QR thanh toán nhanh</small>
+            <strong style={{ display: "block", fontSize: "14px" }}>📱 E-Wallet (MoMo / ZaloPay)</strong>
+            <small style={{ color: "#1e1e1e80" }}>Scan the QR code for quick payment</small>
           </div>
         </label>
 
         <label style={{ display: "flex", alignItems: "center", gap: "10px", padding: "12px", border: paymentMethod === "transfer" ? "2px solid #00c896" : "2px solid #1e1e1e20", borderRadius: "12px", background: paymentMethod === "transfer" ? "#e6fcf5" : "#fff", cursor: "pointer" }}>
           <input type="radio" name="payment" value="transfer" checked={paymentMethod === "transfer"} onChange={() => setPaymentMethod("transfer")} />
           <div>
-            <strong style={{ display: "block", fontSize: "14px" }}>🏦 Chuyển khoản VietQR</strong>
-            <small style={{ color: "#1e1e1e80" }}>Xác nhận tự động 24/7</small>
+            <strong style={{ display: "block", fontSize: "14px" }}>🏦 VietQR Bank Transfer</strong>
+            <small style={{ color: "#1e1e1e80" }}>Automatic confirmation, 24/7</small>
           </div>
         </label>
       </div>

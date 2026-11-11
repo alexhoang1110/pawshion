@@ -34,7 +34,7 @@ export default function AccountDashboard() {
   async function perform(body: Record<string, unknown>, success: string) {
     setBusy(true); setError(""); setMessage("");
     try { await action(body); setMessage(success); return true; }
-    catch (error) { setError(error instanceof Error ? error.message : "Vui lòng thử lại."); return false; }
+    catch (error) { setError(error instanceof Error ? error.message : "Please try again."); return false; }
     finally { setBusy(false); }
   }
   async function authenticate(event: FormEvent<HTMLFormElement>) {
@@ -44,14 +44,14 @@ export default function AccountDashboard() {
     const confirmPassword = fields.get("confirmPassword") as string | null;
 
     if (mode === "forgot" && confirmPassword && password !== confirmPassword) {
-      setError("Mật khẩu xác nhận không trùng khớp. Vui lòng nhập lại.");
+      setError("Passwords do not match. Please try again.");
       return;
     }
 
     const successMsg = 
-      mode === "register" ? "Chào mừng bạn đến với Pawshion! Tài khoản Member miễn phí của bạn đã sẵn sàng." :
-      mode === "login" ? "Chào mừng bạn quay lại! Hồ sơ thú cưng của bạn đã sẵn sàng." :
-      "Đổi mật khẩu thành công! Bạn đã được tự động đăng nhập vào tài khoản.";
+      mode === "register" ? "Welcome to Pawshion! Your free Member account is ready." :
+      mode === "login" ? "Welcome back! Your pet profiles are ready." :
+      "Password updated! You are now signed in.";
 
     await perform({ 
       action: mode === "forgot" ? "resetPassword" : mode, 
@@ -72,33 +72,33 @@ export default function AccountDashboard() {
     {loading ? <p role="status">Loading your account…</p> : !account ? <section className={styles.authCard} id="account-access">
       {continueToCheckout && <p className={styles.notice}>Create an account or sign in to continue to checkout. Your selected items are saved.</p>}
       <div className={styles.tabs}>
-        <button type="button" aria-pressed={mode === "register"} onClick={() => { setMode("register"); setError(""); setMessage(""); }}>Tạo tài khoản</button>
-        <button type="button" aria-pressed={mode === "login"} onClick={() => { setMode("login"); setError(""); setMessage(""); }}>Đăng nhập</button>
-        {mode === "forgot" && <button type="button" aria-pressed={true}>Quên mật khẩu</button>}
+        <button type="button" aria-pressed={mode === "register"} onClick={() => { setMode("register"); setError(""); setMessage(""); }}>Create account</button>
+        <button type="button" aria-pressed={mode === "login"} onClick={() => { setMode("login"); setError(""); setMessage(""); }}>Sign in</button>
+        {mode === "forgot" && <button type="button" aria-pressed={true}>Forgot password</button>}
       </div>
       <form className={styles.form} onSubmit={authenticate} key={mode}>
-        <h2>{mode === "register" ? "Gia nhập gia đình Pawshion" : mode === "login" ? "Rất vui được gặp lại bạn" : "Tạo mật khẩu mới"}</h2>
-        {mode === "forgot" && <p style={{ fontSize: "14px", color: "#666", margin: "0 0 8px" }}>Nhập email tài khoản và đặt mật khẩu mới để tiếp tục mua sắm cho bé cưng.</p>}
-        {mode === "register" && <label>Tên của bạn<input name="name" autoComplete="name" required maxLength={80} placeholder="Ví dụ: Alex Hoang" /></label>}
+        <h2>{mode === "register" ? "Join the Pawshion family" : mode === "login" ? "Good to see you again" : "Create a new password"}</h2>
+        {mode === "forgot" && <p style={{ fontSize: "14px", color: "#666", margin: "0 0 8px" }}>Enter your account email and set a new password to keep shopping for your pet.</p>}
+        {mode === "register" && <label>Your name<input name="name" autoComplete="name" required maxLength={80} placeholder="e.g. Alex Hoang" /></label>}
         <label>Email<input name="email" type="email" autoComplete="email" required maxLength={254} placeholder="you@example.com" /></label>
-        <label>{mode === "forgot" ? "Mật khẩu mới" : "Mật khẩu"}<input name="password" type="password" autoComplete={mode === "register" ? "new-password" : mode === "forgot" ? "new-password" : "current-password"} required minLength={8} maxLength={128} placeholder="Tối thiểu 8 ký tự" /><small>Tối thiểu 8 ký tự.</small></label>
-        {mode === "forgot" && <label>Xác nhận mật khẩu mới<input name="confirmPassword" type="password" autoComplete="new-password" required minLength={8} maxLength={128} placeholder="Nhập lại mật khẩu mới" /></label>}
+        <label>{mode === "forgot" ? "New password" : "Password"}<input name="password" type="password" autoComplete={mode === "register" ? "new-password" : mode === "forgot" ? "new-password" : "current-password"} required minLength={8} maxLength={128} placeholder="At least 8 characters" /><small>At least 8 characters.</small></label>
+        {mode === "forgot" && <label>Confirm new password<input name="confirmPassword" type="password" autoComplete="new-password" required minLength={8} maxLength={128} placeholder="Re-enter your new password" /></label>}
         {mode === "login" && (
           <div style={{ textAlign: "right", marginTop: "-6px" }}>
             <button type="button" className={styles.textButton} style={{ fontSize: "13px", fontWeight: "600", color: "#00a77f" }} onClick={() => { setMode("forgot"); setError(""); setMessage(""); }}>
-              Quên mật khẩu?
+              Forgot password?
             </button>
           </div>
         )}
-        <button className={styles.primary} disabled={busy} type="submit">{busy ? "Đang xử lý…" : mode === "register" ? "Tạo Tài Khoản Member Miễn Phí" : mode === "login" ? "Đăng Nhập" : "Cập Nhật Mật Khẩu & Đăng Nhập"}</button>
+        <button className={styles.primary} disabled={busy} type="submit">{busy ? "Please wait…" : mode === "register" ? "Create Free Member Account" : mode === "login" ? "Sign In" : "Update Password & Sign In"}</button>
         {mode === "forgot" && (
           <div style={{ textAlign: "center", marginTop: "8px" }}>
             <button type="button" className={styles.textButton} style={{ fontSize: "14px" }} onClick={() => { setMode("login"); setError(""); setMessage(""); }}>
-              ← Quay lại Đăng nhập
+              ← Back to sign in
             </button>
           </div>
         )}
-      </form><p className={styles.muted}>Hồ sơ bé cưng có thể thêm ngay bây giờ hoặc tự động lưu lại trong đơn hàng đầu tiên.</p>
+      </form><p className={styles.muted}>Add your pet profile now, or save it automatically with your first order.</p>
     </section> : <>
       <section id="account-access" className={styles.accountStrip}><div><strong>{account.email}</strong><span className={styles.badge}>{account.membership.tier === "gold" ? "Member Gold" : "Member"}</span></div><button className={styles.textButton} type="button" disabled={busy} onClick={() => { void perform({ action: "logout" }, "You have signed out."); setDraft(EMPTY_PET); }}>Sign out</button></section>
       <section id="pets" className={styles.card}><div className={styles.sectionHeading}><div><p className={styles.eyebrow}>Their very own profile</p><h2>Your pets</h2></div><button type="button" className={styles.secondary} onClick={() => setDraft(EMPTY_PET)}>Add another pet</button></div>

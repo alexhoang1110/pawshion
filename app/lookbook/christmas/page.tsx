@@ -21,7 +21,7 @@ export default function ChristmasCollectionPage() {
     <main className={styles.main}>
       <nav className={styles.breadcrumb} aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/lookbook">Lookbook</Link><span>/</span><span>Christmas Collection</span></nav>
       <header className={styles.collectionIntro}>
-        <div className={styles.introCopy}><SeasonalBadge /><p className={styles.eyebrow}>Pawshion / The Christmas collection</p><h1>Christmas,<br />the Pawshion<br /><span>way.</span></h1><p>For the ones who make home feel warmer.<br />Three festive looks. A palette of little joys.<br />And plenty of room to be themselves.</p><div className={styles.introActions}><a className={styles.darkButton} href="#snow-day">Turn the first page ↓</a><a className={styles.textLink} href="#shop-collection">Shop the collection ↗</a></div></div>
+        <div className={styles.introCopy}><SeasonalBadge /><p className={styles.eyebrow}>Pawshion / The Christmas collection</p><h1>Christmas,<br />the Pawshion<br /><span>way.</span></h1><p>For the ones who make home feel warmer.<br />Three festive looks. A palette of little joys.<br />And plenty of room to be themselves.</p><div className={styles.introActions}><a className={styles.darkButton} href="#snow-day">Turn the first page ↓</a><a className={styles.secondaryCta} href="#shop-collection">Shop the collection ↗</a></div></div>
         <div className={styles.introCover}><LookbookCover preload /><span className={styles.introStar} aria-hidden="true">✳</span></div>
       </header>
 

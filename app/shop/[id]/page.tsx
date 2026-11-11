@@ -1,4 +1,5 @@
 import Link from "next/link";
+import cta from "../../../components/Cta.module.css";
 import { notFound } from "next/navigation";
 import ShopNavbar from "../../../components/ShopNavbar";
 import ProductCard from "../../../components/ProductCard";
@@ -36,7 +37,7 @@ export default async function ProductDetail({ params }: { params: Promise<{ id: 
             <div className="mt-8 border-t border-[#1e1e1e]/10 pt-6"><h2 className="font-bold">Suitable For</h2><p className="text-sm text-[#1e1e1e]/60 mt-2">{product.supportedBreeds.join(", ")}</p></div>
             <div className="mt-6"><h2 className="font-bold">Find the Right Fit</h2><p className="text-sm text-[#1e1e1e]/60 mt-2 leading-relaxed">{product.fit}</p></div>
             <div className="mt-6"><h2 className="font-bold">Wear & Care</h2><p className="text-sm text-[#1e1e1e]/60 mt-2 leading-relaxed">{product.care}</p></div>
-            <Link href="/size-finder" className="mt-8 inline-flex items-center justify-center bg-[#00c896] text-white font-bold text-base px-8 py-3.5 rounded-full shadow-[4px_4px_0_rgba(0,0,0,0.15)] hover:shadow-[2px_2px_0_rgba(0,0,0,0.15)] hover:translate-y-[2px] hover:translate-x-[2px] transition-all">Size Finder →</Link>
+            <Link href="/size-finder" className={`${cta.primary} mt-8`}>Size Finder →</Link>
             <p className="text-xs text-[#1e1e1e]/50 mt-5">Comfort and fit come first at Pawshion. Read about our clothing size support on the <Link href="/about" className="underline">About Us</Link> page.</p>
           </div>
         </div>

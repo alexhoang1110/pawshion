@@ -8,7 +8,5 @@
 .form label { display: block; font-weight: 600; }
 .form input { display: block; width: 100%; min-height: 48px; margin-top: 6px; border: 1px solid #aaa; border-radius: 10px; padding: 12px; font: inherit; }
 .optional, .note { color: #666; font-size: 14px; font-weight: 400; }
-.form button { min-height: 50px; border: 0; border-radius: 999px; background: #00a77f; color: white; font: inherit; font-weight: 700; padding: 12px 20px; cursor: pointer; }
-.form button:hover { background: #008966; }
-.form input:focus-visible, .form button:focus-visible { outline: 3px solid #8db7e8; outline-offset: 3px; }
+.form input:focus-visible { outline: 3px solid #8db7e8; outline-offset: 3px; }
 .note a { text-decoration: underline; overflow-wrap: anywhere; }

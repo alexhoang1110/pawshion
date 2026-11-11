@@ -66,26 +66,6 @@
   box-shadow: 0 0 0 3px rgba(0, 200, 150, 0.2);
 }
 
-.button {
-  background: #00c896;
-  color: #ffffff;
-  font-family: var(--font-baloo2), sans-serif;
-  font-weight: 700;
-  font-size: 16px;
-  padding: 14px 28px;
-  border: 2px solid #1e1e1e;
-  border-radius: 999px;
-  box-shadow: 3px 3px 0 #1e1e1e;
-  cursor: pointer;
-  transition: transform 0.15s, box-shadow 0.15s;
-  white-space: nowrap;
-}
-
-.button:hover {
-  transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0 #1e1e1e;
-}
-
 .successMessage {
   background: #e6fcf5;
   border: 2px solid #00c896;
@@ -97,3 +77,5 @@
   font-size: 15px;
 }
 
+
+.button { composes: primary from "./Cta.module.css"; white-space: nowrap; }

@@ -143,7 +143,7 @@ export default function SizeFinderForm() {
             <div className={styles.empty}>
               <h3>A little wardrobe is still in the works.</h3>
               <p>We&apos;re still adding fashion pieces for this pet. Explore the collection or try another pet profile.</p>
-              <Link href="/shop">Explore the collection <span aria-hidden="true">→</span></Link>
+              <Link className={styles.browse} href="/shop">Explore the collection <span aria-hidden="true">→</span></Link>
             </div>
           )}
         </section>

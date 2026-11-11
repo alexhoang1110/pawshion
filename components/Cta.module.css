@@ -1,0 +1,58 @@
+/* Shared with the homepage so every call to action follows the same style. */
+.primary,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  max-width: 100%;
+  padding: 14px 24px;
+  border: 0;
+  border-radius: 999px;
+  font-family: var(--font-baloo2), sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: 4px 4px 0 #00000026;
+  cursor: pointer;
+  transition: transform 160ms, box-shadow 160ms;
+}
+
+.primary {
+  background: #00c896;
+  color: #fff;
+}
+
+.secondary {
+  background: #fff;
+  color: #00c896;
+}
+
+.primary:not(:disabled):hover,
+.secondary:not(:disabled):hover,
+a:hover > .secondary,
+a:focus-visible > .secondary {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 #00000026;
+}
+
+.primary:focus-visible,
+.secondary:focus-visible {
+  outline: 2px solid #1e1e1e;
+  outline-offset: 5px;
+}
+
+.primary:disabled,
+.secondary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primary,
+  .secondary {
+    transition: none;
+  }
+}

@@ -28,25 +28,25 @@ export async function POST(request: NextRequest) {
     let account = getAccount(token);
     if (action === "register" || action === "login" || action === "resetPassword") {
       const email = text(body.email, "email address", 254).toLowerCase();
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new AccountError("Vui lòng nhập địa chỉ email hợp lệ.");
-      if (typeof body.password !== "string" || body.password.length < 8 || body.password.length > 128) throw new AccountError("Mật khẩu phải từ 8–128 ký tự.");
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new AccountError("Please enter a valid email address.");
+      if (typeof body.password !== "string" || body.password.length < 8 || body.password.length > 128) throw new AccountError("Password must be between 8 and 128 characters.");
       rateLimit(email);
       const existing = db.prepare("SELECT * FROM accounts WHERE email = ?").get(email) as AccountRow | undefined;
       if (action === "register") {
         const name = text(body.name, "name", 80);
-        if (existing) throw new AccountError("Email này đã được đăng ký. Vui lòng chuyển sang Đăng nhập.", 409);
+        if (existing) throw new AccountError("This email is already registered. Please sign in.", 409);
         const salt = randomBytes(16).toString("hex");
         const password = (await passwordHash(body.password, salt)).toString("hex");
         const id = randomUUID();
         try { db.prepare("INSERT INTO accounts (id, name, email, salt, password_hash) VALUES (?, ?, ?, ?, ?)").run(id, name, email, salt, password); }
-        catch { throw new AccountError("Không thể tạo tài khoản lúc này. Vui lòng thử lại.", 409); }
+        catch { throw new AccountError("Unable to create an account right now. Please try again.", 409); }
         account = db.prepare("SELECT * FROM accounts WHERE id = ?").get(id) as AccountRow;
       } else if (action === "login") {
-        if (!existing) throw new AccountError("Tài khoản chưa tồn tại. Vui lòng chuyển sang Đăng ký.", 404);
-        if (!(await checkPassword(body.password, existing))) throw new AccountError("Mật khẩu không chính xác. Vui lòng kiểm tra lại hoặc chọn Quên mật khẩu.", 401);
+        if (!existing) throw new AccountError("This account does not exist. Please create an account.", 404);
+        if (!(await checkPassword(body.password, existing))) throw new AccountError("Incorrect password. Please try again or select Forgot password.", 401);
         account = existing;
       } else if (action === "resetPassword") {
-        if (!existing) throw new AccountError("Không tìm thấy tài khoản với email này. Vui lòng kiểm tra lại hoặc Đăng ký mới.", 404);
+        if (!existing) throw new AccountError("No account found with this email. Please check it or create an account.", 404);
         const salt = randomBytes(16).toString("hex");
         const password = (await passwordHash(body.password, salt)).toString("hex");
         db.prepare("UPDATE accounts SET salt = ?, password_hash = ? WHERE id = ?").run(salt, password, existing.id);

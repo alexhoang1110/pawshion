@@ -1,5 +1,7 @@
 "use client";
 
+import cta from "../../components/Cta.module.css";
+
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import ShopNavbar from "../../components/ShopNavbar";
@@ -213,7 +215,7 @@ export default function ContactPage() {
 
                   <button
                     type="submit"
-                    className="w-full bg-[#00c896] text-white font-bold py-3.5 rounded-full border-2 border-[#1e1e1e] shadow-[4px_4px_0_#1e1e1e] hover:translate-x-0.5 hover:translate-y-0.5 transition-all text-base mt-2"
+                    className={`${cta.primary} w-full mt-2`}
                   >
                     Send Message to Pawshion 🐾
                   </button>

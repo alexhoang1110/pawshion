@@ -1,3 +1,4 @@
+import cta from "../../components/Cta.module.css";
 import Link from "next/link";
 import Image from "next/image";
 import { AboutArtwork, AboutImageFilters, AboutMeasuringTape } from "../../components/AboutDecorations";
@@ -237,7 +238,7 @@ export default function About() {
             <h2 className="font-[family-name:var(--font-pangolin)] text-4xl md:text-5xl text-white mb-8">
               Want to find the perfect outfit for your Boss?
             </h2>
-            <Link className="inline-block bg-white text-[#00C896] font-bold text-lg px-8 py-4 rounded-full shadow-[4px_4px_0_rgba(0,0,0,0.15)] hover:shadow-[2px_2px_0_rgba(0,0,0,0.15)] hover:translate-y-[2px] hover:translate-x-[2px] transition-all" href="/size-finder">
+            <Link className={cta.secondary} href="/size-finder">
               Try Size Finder Now
             </Link>
           </div>

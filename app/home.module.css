@@ -149,41 +149,8 @@
   margin-top: 18px;
 }
 
-.primaryCta,
-.secondaryCta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 14px 24px;
-  border-radius: 999px;
-  font-size: 16px;
-  font-weight: 700;
-  line-height: 1.4;
-  box-shadow: 4px 4px 0 #00000026;
-  transition: transform 160ms, box-shadow 160ms;
-}
-
-.primaryCta {
-  background: #00c896;
-  color: #fff;
-}
-
-.secondaryCta {
-  background: #fff;
-  color: #00c896;
-}
-
-.primaryCta:hover,
-.secondaryCta:hover {
-  transform: translate(2px, 2px);
-  box-shadow: 2px 2px 0 #00000026;
-}
-
-.primaryCta:focus-visible,
-.secondaryCta:focus-visible {
-  outline: 2px solid #1e1e1e;
-  outline-offset: 5px;
-}
+.primaryCta { composes: primary from "../components/Cta.module.css"; }
+.secondaryCta { composes: secondary from "../components/Cta.module.css"; }
 
 .feature {
   position: relative;

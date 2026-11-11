@@ -72,7 +72,7 @@ export default function BlogJournal() {
           <div className={styles.spotlightVisual}><span className={styles.spotlightSticker}>Softer moments.<br />Thoughtful choices.</span><Image src={spotlight.image} alt={spotlight.imageAlt} width={1676} height={624} sizes="(max-width: 800px) 95vw, 57vw" quality={90} /><p>The thoughtful wardrobe edit <span aria-hidden="true">✳</span> Sustainability</p></div>
         </section>
 
-        <section className={styles.fitCta} aria-labelledby="fit-title"><Image src="/blue beige paw.png" alt="" width={84} height={84} /><div><p className={styles.kicker}>From a good read to a great fit</p><h2 id="fit-title">Ready for their next favourite?</h2><p>A little know-how. A look that feels like them.</p></div><div className={styles.ctaLinks}><Link className={styles.darkButton} href="/shop">Shop Pawshion ↗</Link><Link className={styles.textLink} href="/size-finder">Find the perfect fit →</Link></div></section>
+        <section className={styles.fitCta} aria-labelledby="fit-title"><Image src="/blue beige paw.png" alt="" width={84} height={84} /><div><p className={styles.kicker}>From a good read to a great fit</p><h2 id="fit-title">Ready for their next favourite?</h2><p>A little know-how. A look that feels like them.</p></div><div className={styles.ctaLinks}><Link className={styles.darkButton} href="/shop">Shop Pawshion ↗</Link><Link className={styles.secondaryCta} href="/size-finder">Find the perfect fit →</Link></div></section>
       </main>
     </div>
   </div>;

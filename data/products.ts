@@ -356,7 +356,7 @@ export const products: Product[] = [
 ];
 
 export const effectivePrice = (p: Product) => p.discountPrice ?? p.price;
-export const formatPrice = (p: number) => new Intl.NumberFormat("vi-VN", { style: "currency", currency: "VND", maximumFractionDigits: 0 }).format(p);
+export const formatPrice = (p: number) => new Intl.NumberFormat("en-US", { style: "currency", currency: "VND", maximumFractionDigits: 0 }).format(p);
 export const PRICE_STEP = 5000;
 export const MAX_PRICE = Math.ceil(Math.max(...products.map(effectivePrice)) / PRICE_STEP) * PRICE_STEP;
 export const productPetLabel = (p: Product) => (p.compatiblePetTypes ?? [p.petType]).join(" & ");

@@ -207,36 +207,6 @@
   font-size: 13px;
 }
 
-.submit {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  width: 100%;
-  min-height: 54px;
-  margin-top: 30px;
-  padding: 12px 24px;
-  border: 0;
-  border-radius: 40px;
-  background: #00c896;
-  color: #12382f;
-  font-size: 16px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background 150ms ease;
-}
-
-.submit:hover {
-  background: #00b386;
-}
-
-.submit:focus-visible,
-.reset:focus-visible,
-.empty a:focus-visible {
-  outline: 2px solid #008864;
-  outline-offset: 4px;
-}
-
 .formNote {
   margin-top: 14px;
   color: rgb(30 30 30 / 55%);
@@ -265,16 +235,6 @@
   margin-top: 8px;
   color: rgb(30 30 30 / 65%);
   font-size: 14px;
-}
-
-.reset {
-  flex-shrink: 0;
-  padding: 10px 16px;
-  border: 1px solid rgb(30 30 30 / 25%);
-  border-radius: 30px;
-  background: transparent;
-  font-size: 13px;
-  cursor: pointer;
 }
 
 .profileTags {
@@ -345,11 +305,7 @@
   line-height: 1.6;
 }
 
-.empty a {
-  color: #008864;
-  font-size: 14px;
-  font-weight: 700;
-}
+.browse { composes: primary from "../../components/Cta.module.css"; }
 
 @media (max-width: 767px) {
   .main {
@@ -385,3 +341,6 @@
     grid-template-columns: 1fr;
   }
 }
+
+.submit { composes: primary from "../../components/Cta.module.css"; width: 100%; margin-top: 30px; }
+.reset { composes: secondary from "../../components/Cta.module.css"; flex-shrink: 0; }

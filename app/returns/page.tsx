@@ -1,3 +1,4 @@
+import cta from "../../components/Cta.module.css";
 import Link from "next/link";
 import ShopNavbar from "../../components/ShopNavbar";
 
@@ -79,13 +80,13 @@ export default function ReturnsPage() {
         <div className="flex flex-wrap justify-center gap-4">
           <Link
             href="/contact"
-            className="bg-[#00c896] text-white font-bold px-8 py-3 rounded-full border-2 border-[#1e1e1e] shadow-[4px_4px_0_#1e1e1e] hover:translate-x-0.5 hover:translate-y-0.5"
+            className={cta.primary}
           >
             Request Exchange Now →
           </Link>
           <Link
             href="/size-finder"
-            className="bg-white text-[#1e1e1e] font-bold px-8 py-3 rounded-full border-2 border-[#1e1e1e] shadow-[4px_4px_0_#1e1e1e] hover:translate-x-0.5 hover:translate-y-0.5"
+            className={cta.secondary}
           >
             Check Size Finder
           </Link>

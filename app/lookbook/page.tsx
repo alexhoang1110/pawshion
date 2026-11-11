@@ -29,7 +29,7 @@ export default function LookbookPage() {
         return <Link href={`${CHRISTMAS_HREF}#${look.id}`} className={styles.previewCard} key={look.id}><div className={styles.previewPhoto}><Image src={product.modelImage} alt={product.name + " worn by a pet"} fill sizes="(max-width: 600px) 90vw, 30vw" /></div><div><span className={styles.eyebrow}>Look {look.number}</span><h3>{look.shortName}</h3><span className={styles.smallArrow} aria-hidden="true">↗</span></div></Link>;
       })}</div></section>
 
-      <section className={styles.closing}><span className={styles.eyebrow}>Everyday looks, too</span><h2>There’s a little Pawshion<br />for every kind of day.</h2><div><Link className={styles.darkButton} href="/shop">Explore the whole wardrobe ↗</Link><Link className={styles.textLink} href="/size-finder">Find their fit →</Link></div></section>
+      <section className={styles.closing}><span className={styles.eyebrow}>Everyday looks, too</span><h2>There’s a little Pawshion<br />for every kind of day.</h2><div><Link className={styles.darkButton} href="/shop">Explore the whole wardrobe ↗</Link><Link className={styles.secondaryCta} href="/size-finder">Find their fit →</Link></div></section>
     </main>
   </div>;
 }
