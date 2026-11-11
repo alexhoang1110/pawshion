@@ -96,21 +96,21 @@ export async function accountData(account: AccountRow): Promise<AccountData> {
 
     const methodKey = shippingObj.paymentMethod || "cod";
     const paymentMethod = 
-      methodKey === "cod" ? "Thanh toán khi nhận hàng (COD)" :
-      methodKey === "ewallet" ? "Ví điện tử (MoMo / ZaloPay)" :
-      methodKey === "transfer" ? "Chuyển khoản VietQR" :
-      "Thanh toán khi nhận hàng (COD)";
+      methodKey === "cod" ? "Cash on Delivery (COD)" :
+      methodKey === "ewallet" ? "E-Wallet (MoMo / ZaloPay)" :
+      methodKey === "transfer" ? "VietQR Bank Transfer" :
+      "Cash on Delivery (COD)";
 
     const paymentStatus = 
-      methodKey === "cod" ? "Chờ thu tiền khi giao hàng" :
-      methodKey === "ewallet" ? "Đã thanh toán" :
-      "Chờ kiểm tra giao dịch";
+      methodKey === "cod" ? "Pending collection on delivery" :
+      methodKey === "ewallet" ? "Paid in full" :
+      "Awaiting bank verification";
 
     const statusLabel = 
-      o.status === "Awaiting confirmation" ? "Chờ xác nhận số đo" :
-      o.status === "Processing" ? "Đang chuẩn bị hàng" :
-      o.status === "Shipping" ? "Đang giao hàng" :
-      o.status === "Delivered" ? "Đã giao thành công" :
+      o.status === "Awaiting confirmation" ? "Awaiting fit & size check" :
+      o.status === "Processing" ? "In tailoring & packing" :
+      o.status === "Shipping" ? "Out for delivery" :
+      o.status === "Delivered" ? "Delivered" :
       o.status;
 
     return {
@@ -121,7 +121,7 @@ export async function accountData(account: AccountRow): Promise<AccountData> {
       status: statusLabel,
       paymentMethod,
       paymentStatus,
-      shippingAddress: shippingObj.address || "Địa chỉ mặc định",
+      shippingAddress: shippingObj.address || "Standard shipping address",
       phone: shippingObj.phone || "",
       lines: JSON.parse(o.lines)
     };

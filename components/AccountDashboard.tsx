@@ -89,7 +89,7 @@ export default function AccountDashboard() {
         {mode !== "forgot" && <label>Password<input name="password" type="password" autoComplete={mode === "register" ? "new-password" : "current-password"} required minLength={8} maxLength={128} placeholder="At least 8 characters" /><small>At least 8 characters.</small></label>}
         {mode === "login" && (
           <div style={{ textAlign: "right", marginTop: "-6px" }}>
-            <button type="button" className={styles.textButton} style={{ fontSize: "13px", fontWeight: "600", color: "#00a77f" }} onClick={() => { setMode("forgot"); setError(""); setMessage(""); }}>
+            <button type="button" className={styles.textButton} onClick={() => { setMode("forgot"); setError(""); setMessage(""); }}>
               Forgot password?
             </button>
           </div>
@@ -97,7 +97,7 @@ export default function AccountDashboard() {
         <button className={styles.primary} disabled={busy} type="submit">{busy ? "Please wait…" : mode === "register" ? "Create Free Member Account" : mode === "login" ? "Sign In" : "Send Reset Link"}</button>
         {mode === "forgot" && (
           <div style={{ textAlign: "center", marginTop: "8px" }}>
-            <button type="button" className={styles.textButton} style={{ fontSize: "14px" }} onClick={() => { setMode("login"); setError(""); setMessage(""); }}>
+            <button type="button" className={styles.textButton} onClick={() => { setMode("login"); setError(""); setMessage(""); }}>
               ← Back to sign in
             </button>
           </div>
@@ -119,30 +119,30 @@ export default function AccountDashboard() {
       <section className={styles.card}>
         <div className={styles.sectionHeading}>
           <div>
-            <p className={styles.eyebrow}>Lịch sử mua sắm</p>
-            <h2>Đơn hàng của bạn ({account.orders.length})</h2>
+            <p className={styles.eyebrow}>Order History</p>
+            <h2>Your Orders ({account.orders.length})</h2>
           </div>
-          <Link href="/shop" className={styles.secondary} style={{ fontSize: "14px", minHeight: "40px", padding: "8px 18px" }}>
-            Tiếp tục mua sắm →
+          <Link href="/shop" className={styles.secondary}>
+            Continue Shopping →
           </Link>
         </div>
 
         {account.orders.length ? (
           <div>
             {account.orders.map((order) => {
-              const isPaid = order.paymentStatus?.includes("Đã thanh toán");
+              const isPaid = order.paymentStatus?.includes("Paid");
               return (
                 <article key={order.id} className={styles.orderCard}>
                   <div className={styles.orderHeader}>
                     <div>
                       <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap", marginBottom: "4px" }}>
-                        <strong style={{ fontSize: "16px" }}>Đơn hàng #{order.id.slice(0, 8).toUpperCase()}</strong>
+                        <strong style={{ fontSize: "16px" }}>Order #{order.id.slice(0, 8).toUpperCase()}</strong>
                         <span style={{ fontSize: "13px", color: "#666" }}>
-                          · {new Date(order.createdAt).toLocaleDateString("vi-VN", { year: "numeric", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}
+                          · {new Date(order.createdAt).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}
                         </span>
                       </div>
                       <p style={{ margin: 0, fontSize: "14px", color: "#444" }}>
-                        🐾 Dành cho bé: <strong>{order.petName}</strong>
+                        🐾 For: <strong>{order.petName}</strong>
                       </p>
                     </div>
 
@@ -151,7 +151,7 @@ export default function AccountDashboard() {
                         📦 {order.status}
                       </span>
                       <span className={`${styles.paymentStatusBadge} ${isPaid ? styles.paymentStatusPaid : ""}`}>
-                        💳 {order.paymentStatus || "Chờ thanh toán"}
+                        💳 {order.paymentStatus || "Awaiting payment"}
                       </span>
                     </div>
                   </div>
@@ -169,11 +169,11 @@ export default function AccountDashboard() {
 
                   <div className={styles.orderMeta}>
                     <div>
-                      <strong>Hình thức thanh toán:</strong> {order.paymentMethod || "COD (Thanh toán khi nhận hàng)"}
+                      <strong>Payment Method:</strong> {order.paymentMethod || "Cash on Delivery (COD)"}
                     </div>
                     {order.shippingAddress && (
                       <div>
-                        <strong>Địa chỉ giao hàng:</strong> {order.shippingAddress} {order.phone ? `· SĐT: ${order.phone}` : ""}
+                        <strong>Delivery Address:</strong> {order.shippingAddress} {order.phone ? `· Phone: ${order.phone}` : ""}
                       </div>
                     )}
                   </div>
@@ -185,11 +185,11 @@ export default function AccountDashboard() {
                         className={styles.textButton}
                         style={{ fontSize: "13px" }}
                       >
-                        Hỗ trợ hoặc đổi size cho đơn này ↗
+                        Exchange size or request support for this order ↗
                       </Link>
                     </div>
                     <div style={{ textAlign: "right" }}>
-                      <span style={{ fontSize: "13px", color: "#666", marginRight: "8px" }}>Tổng thanh toán:</span>
+                      <span style={{ fontSize: "13px", color: "#666", marginRight: "8px" }}>Order Total:</span>
                       <strong style={{ fontSize: "18px", color: "#00a77f" }}>{formatPrice(order.total)}</strong>
                     </div>
                   </div>
@@ -200,10 +200,10 @@ export default function AccountDashboard() {
         ) : (
           <div style={{ textAlign: "center", padding: "32px 16px" }}>
             <p style={{ fontSize: "16px", color: "#666", marginBottom: "16px" }}>
-              Bạn chưa có đơn hàng nào. Hãy chọn bộ outfit vừa vặn đầu tiên cho bé nhé!
+              You haven&apos;t placed an order yet. Treat your furry boss to their first tailored fit!
             </p>
             <Link href="/shop" className={styles.primary}>
-              Khám phá cửa hàng Pawshion →
+              Explore the Pawshion Shop →
             </Link>
           </div>
         )}

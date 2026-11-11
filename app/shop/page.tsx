@@ -31,7 +31,7 @@ export default function Shop() {
     if (sortBy === "price-asc") return filtered.sort((a, b) => effectivePrice(a) - effectivePrice(b));
     if (sortBy === "price-desc") return filtered.sort((a, b) => effectivePrice(b) - effectivePrice(a));
     if (sortBy === "rating") return filtered.sort((a, b) => b.rating - a.rating);
-    if (sortBy === "name") return filtered.sort((a, b) => a.name.localeCompare(b.name, "vi", { numeric: true }));
+    if (sortBy === "name") return filtered.sort((a, b) => a.name.localeCompare(b.name, "en", { numeric: true }));
     return filtered;
   }, [filters, sortBy]);
   const pageCount = Math.ceil(visibleProducts.length / PAGE_SIZE);

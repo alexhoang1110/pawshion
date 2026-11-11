@@ -6,7 +6,7 @@ import styles from "./about.module.css";
 
 export default function About() {
   return (
-    // Đổi overflow-hidden thành overflow-x-hidden để cho phép cuộn trang
+    // Allow vertical scrolling while preventing horizontal overflow.
     <div className="relative min-h-screen w-full bg-[#FFFBEB] overflow-x-hidden flex flex-col text-[#1e1e1e] font-[family-name:var(--font-baloo2)]">
       <AboutImageFilters />
 

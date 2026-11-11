@@ -130,7 +130,7 @@ export default function ContactPage() {
                       setSubmitted(false);
                       setFormData({ name: "", email: "", petName: "", topic: "sizing", message: "" });
                     }}
-                    className="text-xs font-bold text-[#00A77F] underline underline-offset-2"
+                    className={cta.secondary}
                   >
                     Send another note
                   </button>

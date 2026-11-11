@@ -12,19 +12,19 @@ export async function POST(request: NextRequest) {
 
     const body = await request.json().catch(() => null);
     if (!body || typeof body.email !== "string") {
-      return NextResponse.json({ error: "Vui lòng nhập địa chỉ email hợp lệ." }, { status: 400 });
+      return NextResponse.json({ error: "Please enter a valid email address." }, { status: 400 });
     }
 
     const email = body.email.trim().toLowerCase();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      return NextResponse.json({ error: "Định dạng email không hợp lệ. Vui lòng kiểm tra lại." }, { status: 400 });
+      return NextResponse.json({ error: "Invalid email format. Please check and try again." }, { status: 400 });
     }
 
     const db = database();
     const token = request.cookies.get(SESSION_COOKIE)?.value;
     const account = await getAccount(token);
 
-    // 1. Giới hạn mỗi account chỉ được điền email nhận 1 lần
+    // 1. Limit each account to one welcome discount claim
     if (account) {
       const existingAccount = (await db.prepare(
         "SELECT id FROM newsletter_subscribers WHERE account_id = ? OR email = ?"
@@ -32,25 +32,25 @@ export async function POST(request: NextRequest) {
 
       if (existingAccount) {
         return NextResponse.json(
-          { error: "Tài khoản của bạn đã nhận mã giảm giá 10% trước đó (mỗi tài khoản chỉ được nhận 1 lần)." },
+          { error: "Your account has already claimed the 10% welcome offer (limit 1 per account)." },
           { status: 400 }
         );
       }
     }
 
-    // 2. Kiểm tra nếu email bị trùng trong database
+    // 2. Check if email already registered in newsletter subscribers
     const existingEmail = (await db.prepare(
       "SELECT id FROM newsletter_subscribers WHERE email = ?"
     ).get(email)) as { id: string } | undefined;
 
     if (existingEmail) {
       return NextResponse.json(
-        { error: "Email này đã tồn tại trong hệ thống ưu đãi. Vui lòng điền email khác!" },
+        { error: "This email is already registered for our welcome offer. Please try a different email!" },
         { status: 409 }
       );
     }
 
-    // 3. Lưu email vào database
+    // 3. Persist email subscriber to database
     const id = randomUUID();
     const discountCode = "PAWFIRST10";
     const now = new Date().toISOString();
@@ -62,14 +62,13 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({
       success: true,
       discountCode,
-      message: "Đăng ký thành công! Sử dụng mã PAWFIRST10 để nhận ưu đãi 10% cho đơn hàng đầu tiên.",
+      message: "Successfully subscribed! Use code PAWFIRST10 for 10% off your first order.",
     });
   } catch (error) {
     console.error("Newsletter subscription error:", error);
     return NextResponse.json(
-      { error: "Không thể lưu thông tin lúc này. Vui lòng thử lại sau." },
+      { error: "Unable to process subscription right now. Please try again later." },
       { status: 500 }
     );
   }
 }
-

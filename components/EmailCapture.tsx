@@ -27,13 +27,13 @@ export default function EmailCapture() {
       const data = await res.json().catch(() => ({}));
 
       if (!res.ok) {
-        setError(data.error || "Không thể đăng ký lúc này. Vui lòng thử lại.");
+        setError(data.error || "Unable to register right now. Please try again.");
         return;
       }
 
       setDiscountCode(data.discountCode || "PAWFIRST10");
     } catch {
-      setError("Không thể kết nối đến máy chủ. Vui lòng kiểm tra lại mạng.");
+      setError("Unable to connect to server. Please check your network connection.");
     } finally {
       setLoading(false);
     }
@@ -49,9 +49,9 @@ export default function EmailCapture() {
   return (
     <section className={styles.wrapper} aria-label="Email newsletter">
       <div className={styles.card}>
-        <h2 className={styles.heading}>Nhận ngay ưu đãi 10% 🐾</h2>
+        <h2 className={styles.heading}>Claim 10% Off Your First Fit 🐾</h2>
         <p className={styles.subtext}>
-          Điền email để nhận mã giảm giá 10% cho đơn hàng đầu tiên của bé cưng, kèm thông tin bộ sưu tập độc quyền mới nhất.
+          Join the Pawshion family to receive 10% off your pet&apos;s first outfit, plus exclusive previews of seasonal collections and sizing masterclasses.
         </p>
 
         {error && (
@@ -62,31 +62,24 @@ export default function EmailCapture() {
 
         {discountCode ? (
           <div className={styles.successMessage} role="status">
-            <p style={{ margin: "0 0 6px" }}>🎉 <strong>Đăng ký thành công!</strong></p>
+            <p style={{ margin: "0 0 6px" }}>🎉 <strong>You&apos;re officially on the VIP list!</strong></p>
             <p style={{ margin: "0 0 10px", fontSize: "14px" }}>
-              Mã giảm giá 10% cho đơn hàng đầu tiên của bạn:
+              Here is your 10% welcome discount code for your first order:
             </p>
             <div>
               <span className={styles.voucherBadge}>{discountCode}</span>
             </div>
-            <button
-              type="button"
-              onClick={copyToClipboard}
-              style={{
-                background: "transparent",
-                border: "none",
-                color: "#087f5b",
-                fontWeight: "700",
-                fontSize: "13px",
-                textDecoration: "underline",
-                cursor: "pointer",
-                marginTop: "4px",
-              }}
-            >
-              {copied ? "✓ Đã sao chép mã!" : "Sao chép mã voucher"}
-            </button>
-            <p style={{ margin: "10px 0 0", fontSize: "12px", opacity: 0.8 }}>
-              Áp dụng trực tiếp tại bước thanh toán. Mỗi tài khoản / email chỉ áp dụng 1 lần.
+            <div>
+              <button
+                type="button"
+                onClick={copyToClipboard}
+                className={styles.secondaryButton}
+              >
+                {copied ? "✓ Copied to clipboard!" : "Copy Voucher Code"}
+              </button>
+            </div>
+            <p style={{ margin: "12px 0 0", fontSize: "12px", opacity: 0.8 }}>
+              Apply at checkout. Limited to 1 redemption per pet parent / email.
             </p>
           </div>
         ) : (
@@ -99,13 +92,13 @@ export default function EmailCapture() {
                 setEmail(e.target.value);
                 if (error) setError("");
               }}
-              placeholder="Nhập email của bạn..."
+              placeholder="Enter your email for 10% off..."
               required
               disabled={loading}
-              aria-label="Địa chỉ email"
+              aria-label="Email address"
             />
             <button className={styles.button} type="submit" disabled={loading}>
-              {loading ? "Đang gửi…" : "Nhận Mã 10%"}
+              {loading ? "Please wait…" : "Get 10% Off →"}
             </button>
           </form>
         )}

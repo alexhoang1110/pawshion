@@ -13,9 +13,8 @@
 .form input, .form select { display: block; width: 100%; min-width: 0; min-height: 48px; margin-top: 6px; background: white; color: #222; border: 1px solid #bbb; border-radius: 10px; padding: 10px 12px; font: inherit; }
 .form select:disabled { background: #f3f3f3; }
 .form label small { color: #666; font-weight: 400; }
-.form input:focus-visible, .form select:focus-visible, .tabs button:focus-visible, .textButton:focus-visible { outline: 3px solid #8db7e8; outline-offset: 3px; }
+.form input:focus-visible, .form select:focus-visible, .tabs button:focus-visible { outline: 3px solid #8db7e8; outline-offset: 3px; }
 .twoColumns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-.textButton:disabled { opacity: .6; cursor: default; }
 .tabs { display: flex; border-bottom: 1px solid #ddd; margin-bottom: 24px; }
 .tabs button { flex: 1; padding: 12px; background: none; border: none; border-bottom: 3px solid transparent; font: inherit; cursor: pointer; }
 .tabs button[aria-pressed=true] { color: #008966; border-color: #00a77f; font-weight: 700; }
@@ -26,14 +25,14 @@
 .accountStrip > div { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; overflow-wrap: anywhere; min-width: 0; }
 .badge { display: inline-block; border-radius: 999px; padding: 5px 12px; background: #e5f3ee; color: #215649; font-size: 12px; font-weight: 700; }
 .sectionHeading { display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; margin-bottom: 18px; }
-.sectionHeading a, .orderList a { text-decoration: underline; }
-.textButton { background: none; border: 0; text-decoration: underline; color: #008966; cursor: pointer; font: inherit; padding: 6px 0; }
+.orderList a { text-decoration: underline; }
+.textButton { composes: secondary from "../../components/Cta.module.css"; }
 .petList { display: grid; gap: 12px; margin-bottom: 24px; }
 .petCard { display: flex; gap: 18px; align-items: center; background: #f3f7fd; border-radius: 16px; padding: 18px; flex-wrap: wrap; }
 .petInitial { flex-shrink: 0; display: grid; place-items: center; background: #c6dbf7; border-radius: 50%; width: 56px; height: 56px; font-family: var(--font-pangolin), cursive; font-size: 30px; }
 .petCard h3 { font-size: 22px; font-weight: 700; overflow-wrap: anywhere; }
 .petCard p { color: #666; font-size: 14px; }
-.petActions { margin-left: auto; display: grid; }
+.petActions { margin-left: auto; display: grid; gap: 12px; }
 .measurements { padding: 12px 0; }
 .measurements summary { cursor: pointer; color: #555; margin-bottom: 12px; }
 .recommendations { padding: 26px 0 34px; }

@@ -80,7 +80,7 @@
 .fitCta h2 { font-family: var(--font-pangolin), cursive; font-size: 34px; margin: 7px 0; line-height: 1.15; }
 .fitCta p:not(.kicker) { font-size: 14px; }
 .ctaLinks { display: flex; flex-direction: column; align-items: center; gap: 14px; }
-.textLink { text-decoration: underline; text-underline-offset: 4px; font-size: 13px; }
+.textLink { composes: secondary from "../../components/Cta.module.css"; }
 
 /* Article pages share the journal's type, paper and navigation. */
 .article { max-width: 1260px; padding: 24px 4.5% 60px; margin: auto; }
