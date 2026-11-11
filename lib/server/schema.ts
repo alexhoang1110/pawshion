@@ -8,4 +8,5 @@ export const ACCOUNT_SCHEMA = `
     CREATE TABLE IF NOT EXISTS secret_boxes (id TEXT PRIMARY KEY, membership_id TEXT NOT NULL REFERENCES gold_memberships(id), pet_id TEXT NOT NULL REFERENCES pets(id), occasion TEXT NOT NULL, due_date TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'scheduled', UNIQUE(membership_id, occasion, due_date));
     CREATE TABLE IF NOT EXISTS auth_attempts (key TEXT PRIMARY KEY, count INTEGER NOT NULL, resets_at BIGINT NOT NULL);
     CREATE TABLE IF NOT EXISTS password_resets (token_hash TEXT PRIMARY KEY, account_id TEXT NOT NULL REFERENCES accounts(id), expires_at BIGINT NOT NULL);
+    CREATE TABLE IF NOT EXISTS newsletter_subscribers (id TEXT PRIMARY KEY, email TEXT NOT NULL UNIQUE, account_id TEXT, created_at TEXT NOT NULL, discount_code TEXT NOT NULL);
 `;

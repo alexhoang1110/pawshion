@@ -38,7 +38,7 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
-  max-width: 460px;
+  max-width: 480px;
   margin: 0 auto;
 }
 
@@ -66,16 +66,68 @@
   box-shadow: 0 0 0 3px rgba(0, 200, 150, 0.2);
 }
 
+.button {
+  background: #00c896;
+  color: #ffffff;
+  font-family: var(--font-baloo2), sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  padding: 14px 28px;
+  border: 2px solid #1e1e1e;
+  border-radius: 999px;
+  box-shadow: 3px 3px 0 #1e1e1e;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+  white-space: nowrap;
+}
+
+.button:hover:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #1e1e1e;
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.errorMessage {
+  background: #ffeded;
+  border: 2px solid #e03131;
+  border-radius: 14px;
+  padding: 12px 18px;
+  color: #c92a2a;
+  font-family: var(--font-baloo2), sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  margin: 0 auto 16px;
+  max-width: 480px;
+  text-align: center;
+}
+
 .successMessage {
   background: #e6fcf5;
   border: 2px solid #00c896;
   border-radius: 16px;
-  padding: 16px 20px;
+  padding: 20px 24px;
   color: #087f5b;
   font-family: var(--font-baloo2), sans-serif;
   font-weight: 600;
   font-size: 15px;
+  max-width: 520px;
+  margin: 0 auto;
 }
 
-
-.button { composes: primary from "./Cta.module.css"; white-space: nowrap; }
+.voucherBadge {
+  display: inline-block;
+  background: #00c896;
+  color: #ffffff;
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-family: monospace;
+  font-size: 18px;
+  letter-spacing: 0.05em;
+  font-weight: 700;
+  margin: 8px 0;
+  border: 1px dashed #ffffff;
+}
