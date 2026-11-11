@@ -4,7 +4,7 @@ import { spawnSync } from 'node:child_process';
 import { database } from '../lib/server/database.ts';
 import { nextBoxDates, annualEndDate } from '../data/account.ts';
 
-const base = 'http://localhost:3000';
+const base = process.env.PAWSHION_TEST_URL || 'http://localhost:3000';
 const run = randomUUID();
 const email = `account-test-${run}@example.com`;
 const secondEmail = `account-other-${run}@example.com`;
@@ -81,16 +81,16 @@ try {
   }
   for(const path of ['/','/about','/shop','/shop/1','/size-finder','/cart','/account','/membership','/checkout']) {
     const page=await fetch(base+path);assert.equal(page.status,200,path);const html=await page.text();
-    assert.equal((html.match(/aria-label="Secret Paw Box membership"/g)||[]).length,1,'one ribbon: '+path);
-    assert.ok(html.includes('href="/account#membership"'),path);
+    assert.equal((html.match(/aria-label="Pawshion Christmas collection"/g)||[]).length,1,'one ribbon: '+path);
+    assert.ok(html.includes('href="/lookbook/christmas"'),path);
   }
   console.log('PASS: authentication, first-order pet persistence, current prices, compatibility, ownership isolation, CSRF, idempotency, relogin, Gold pending/verified activation, annual calendar, birthday lock, and global ribbons.');
 } finally {
   const db=database();
   for(const testEmail of [email,secondEmail]) {
-    const row=db.prepare('SELECT id FROM accounts WHERE email = ?').get(testEmail);if(!row)continue;
-    db.prepare('DELETE FROM secret_boxes WHERE membership_id IN (SELECT id FROM gold_memberships WHERE account_id = ?)').run(row.id);
-    for(const table of ['gold_memberships','gold_requests','orders','sessions','pets'])db.prepare(`DELETE FROM ${table} WHERE account_id = ?`).run(row.id);
-    db.prepare('DELETE FROM accounts WHERE id = ?').run(row.id);
+    const row=(await db.prepare('SELECT id FROM accounts WHERE email = ?').get(testEmail));if(!row)continue;
+    (await db.prepare('DELETE FROM secret_boxes WHERE membership_id IN (SELECT id FROM gold_memberships WHERE account_id = ?)').run(row.id));
+    for(const table of ['gold_memberships','gold_requests','orders','sessions','pets'])(await db.prepare(`DELETE FROM ${table} WHERE account_id = ?`).run(row.id));
+    (await db.prepare('DELETE FROM accounts WHERE id = ?').run(row.id));
   }
 }

@@ -28,11 +28,11 @@ await new Promise(resolve => socket.close(resolve));
 const base = `http://localhost:${port}`;
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
 let server, db;
-async function start(emailConfigured) {
+async function start(emailConfigured, dataDirectory = directory, vercel = '', databaseUrl = '') {
   let logs = '';
   server = spawn(process.execPath, ['--require', preload, 'node_modules/next/dist/bin/next', 'start', '--hostname', 'localhost', '--port', String(port)], {
     windowsHide: true,
-    env: { ...process.env, PAWSHION_DATA_DIR: directory, RESEND_API_KEY: emailConfigured ? 'mock-only-no-real-key' : '', PAWSHION_EMAIL_FROM: 'Pawshion <test@example.com>', PAWSHION_APP_URL: 'https://shop.example.test' },
+    env: { ...process.env, DATABASE_URL: databaseUrl, VERCEL: vercel, PAWSHION_DATA_DIR: dataDirectory, RESEND_API_KEY: emailConfigured ? 'mock-only-no-real-key' : '', PAWSHION_EMAIL_FROM: 'Pawshion <test@example.com>', PAWSHION_APP_URL: 'https://shop.example.test' },
     stdio: ['ignore', 'pipe', 'pipe'],
   });
   server.stdout.on('data', chunk => { logs += chunk; });
@@ -143,7 +143,27 @@ try {
   await start(false);
   await anonymous.call({ action: 'requestPasswordReset', email }, 503);
   await anonymous.call({ action: 'login', email, password: newPassword });
-  console.log('PASS: sign-up, duplicate emails, sign-in/out, cookies, expiry, CSRF, secure recovery, email failures, single-use/expired/concurrent reset tokens, session revocation, rate limits and online-only content. Email delivery was mocked.');
+  await stop();
+  const invalidDirectory = path.join(directory, 'not-a-directory');
+  await writeFile(invalidDirectory, 'Test-only database initialization failure.');
+  await start(false, invalidDirectory, '1');
+  const unavailable = await anonymous.call({ action: 'login', email, password: newPassword }, 503);
+  assert.match(unavailable.error, /Account storage is not configured/);
+  assert.ok(!unavailable.error.includes('Something went wrong'));
+  assert.ok(!unavailable.error.includes(invalidDirectory), 'Do not reveal internal filesystem paths.');
+  const unavailableSession = await anonymous.call(undefined, 503);
+  assert.equal(unavailableSession.error, unavailable.error);
+  await stop();
+  const databaseSocket = createServer();
+  await new Promise(resolve => databaseSocket.listen(0, '127.0.0.1', resolve));
+  const databasePort = databaseSocket.address().port;
+  await new Promise(resolve => databaseSocket.close(resolve));
+  const unreachableUrl = `postgresql://diagnostic:fake-password@127.0.0.1:${databasePort}/missing`;
+  await start(false, directory, '1', unreachableUrl);
+  const unreachable = await anonymous.call({ action: 'login', email, password: newPassword }, 503);
+  assert.match(unreachable.error, /Account storage is unavailable/);
+  assert.ok(!unreachable.error.includes('fake-password') && !unreachable.error.includes(unreachableUrl));
+  console.log('PASS: sign-up, duplicate emails, sign-in/out, cookies, expiry, CSRF, secure recovery, email failures, single-use/expired/concurrent reset tokens, session revocation, rate limits, online-only content and actionable database outage errors. Email delivery was mocked.');
 } finally {
   db?.close();
   await stop();

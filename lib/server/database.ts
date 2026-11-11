@@ -1,36 +1,152 @@
+﻿import { AsyncLocalStorage } from "node:async_hooks";
 import { mkdirSync } from "node:fs";
 import path from "node:path";
+import { Pool, type PoolClient } from "pg";
+import { ACCOUNT_SCHEMA } from "./schema.ts";
 
-// node:sqlite is available in Node 22.13+; kept server-only and outside client bundles.
 type Value = string | number | null;
-type Statement = { run(...values: Value[]): unknown; get(...values: Value[]): unknown; all(...values: Value[]): unknown[] };
-type Database = { exec(sql: string): void; prepare(sql: string): Statement };
-let connection: Database | undefined;
+type Statement = { run(...values: Value[]): Promise<unknown>; get(...values: Value[]): Promise<unknown>; all(...values: Value[]): Promise<unknown[]> };
+type Database = { exec(sql: string): Promise<void>; prepare(sql: string): Statement };
+type SqliteStatement = { run(...values: Value[]): unknown; all(...values: Value[]): unknown[] };
+type Sqlite = { exec(sql: string): void; prepare(sql: string): SqliteStatement };
+const context = new AsyncLocalStorage<PoolClient | "sqlite">();
+let sqlite: Sqlite | undefined;
+let pool: Pool | undefined;
+let initialized: Promise<void> | undefined;
+let queue: Promise<void> = Promise.resolve();
 
-export function database(): Database {
-  if (connection) return connection;
-  const directory = process.env.PAWSHION_DATA_DIR || path.join(process.cwd(), ".data");
-  mkdirSync(directory, { recursive: true });
-  const { DatabaseSync } = process.getBuiltinModule("node:sqlite") as { DatabaseSync: new (file: string) => Database };
-  const db = new DatabaseSync(path.join(directory, "pawshion.sqlite"));
-  db.exec(`PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON; PRAGMA busy_timeout = 5000;
-    CREATE TABLE IF NOT EXISTS accounts (id TEXT PRIMARY KEY, name TEXT NOT NULL, email TEXT NOT NULL UNIQUE, salt TEXT NOT NULL, password_hash TEXT NOT NULL, active_pet_id TEXT);
-    CREATE TABLE IF NOT EXISTS sessions (token_hash TEXT PRIMARY KEY, account_id TEXT NOT NULL REFERENCES accounts(id), expires_at INTEGER NOT NULL);
-    CREATE TABLE IF NOT EXISTS pets (id TEXT PRIMARY KEY, account_id TEXT NOT NULL REFERENCES accounts(id), profile TEXT NOT NULL);
-    CREATE TABLE IF NOT EXISTS orders (id TEXT PRIMARY KEY, account_id TEXT NOT NULL REFERENCES accounts(id), pet_id TEXT NOT NULL REFERENCES pets(id), pet_name TEXT NOT NULL, lines TEXT NOT NULL, total INTEGER NOT NULL, shipping TEXT NOT NULL, status TEXT NOT NULL, created_at TEXT NOT NULL, request_key TEXT NOT NULL, UNIQUE(account_id, request_key));
-    CREATE TABLE IF NOT EXISTS gold_requests (account_id TEXT PRIMARY KEY REFERENCES accounts(id), pet_id TEXT NOT NULL REFERENCES pets(id), price INTEGER NOT NULL, requested_at TEXT NOT NULL);
-    CREATE TABLE IF NOT EXISTS gold_memberships (id TEXT PRIMARY KEY, account_id TEXT NOT NULL REFERENCES accounts(id), pet_id TEXT NOT NULL REFERENCES pets(id), starts_at TEXT NOT NULL, expires_at TEXT NOT NULL, payment_reference TEXT NOT NULL UNIQUE);
-    CREATE TABLE IF NOT EXISTS secret_boxes (id TEXT PRIMARY KEY, membership_id TEXT NOT NULL REFERENCES gold_memberships(id), pet_id TEXT NOT NULL REFERENCES pets(id), occasion TEXT NOT NULL, due_date TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'scheduled', UNIQUE(membership_id, occasion, due_date));
-    CREATE TABLE IF NOT EXISTS auth_attempts (key TEXT PRIMARY KEY, count INTEGER NOT NULL, resets_at INTEGER NOT NULL);
-    CREATE TABLE IF NOT EXISTS password_resets (token_hash TEXT PRIMARY KEY, account_id TEXT NOT NULL REFERENCES accounts(id), expires_at INTEGER NOT NULL);
-  `);
-  connection = db;
-  return db;
+export class AccountStorageError extends Error {
+  constructor() {
+    super(process.env.VERCEL && !process.env.DATABASE_URL
+      ? "Account storage is not configured for this deployment. Sign-in is unavailable. Please contact hello@pawshion.com."
+      : "Account storage is unavailable. Please try again later or contact hello@pawshion.com.");
+    this.name = "AccountStorageError";
+  }
 }
 
-export function transaction<T>(fn: (db: Database) => T): T {
-  const db = database();
-  db.exec("BEGIN IMMEDIATE");
-  try { const result = fn(db); db.exec("COMMIT"); return result; }
-  catch (error) { db.exec("ROLLBACK"); throw error; }
+function storageError(error: unknown): never {
+  const code = typeof error === "object" && error && "code" in error ? String(error.code) : "unknown";
+  // Never log connection strings, credentials or query parameters.
+  console.error("Account database unavailable", { code });
+  throw new AccountStorageError();
+}
+
+async function exclusive<T>(fn: () => T | Promise<T>): Promise<T> {
+  const previous = queue;
+  let release!: () => void;
+  queue = new Promise<void>(resolve => { release = resolve; });
+  await previous;
+  try { return await fn(); } finally { release(); }
+}
+
+function localDatabase(): Sqlite {
+  if (sqlite) return sqlite;
+  try {
+    const directory = process.env.PAWSHION_DATA_DIR || path.join(process.cwd(), ".data");
+    mkdirSync(directory, { recursive: true });
+    const { DatabaseSync } = process.getBuiltinModule("node:sqlite") as { DatabaseSync: new (file: string) => Sqlite };
+    const db = new DatabaseSync(path.join(directory, "pawshion.sqlite"));
+    db.exec("PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON; PRAGMA busy_timeout = 5000;");
+    db.exec(ACCOUNT_SCHEMA);
+    sqlite = db;
+    return db;
+  } catch (error) { return storageError(error); }
+}
+
+function postgres(): Pool {
+  if (!pool) {
+    pool = new Pool({ connectionString: process.env.DATABASE_URL, max: 3, connectionTimeoutMillis: 10000, idleTimeoutMillis: 10000, allowExitOnIdle: true });
+    pool.on("error", () => { console.error("Idle account database connection failed"); });
+  }
+  return pool;
+}
+
+async function ready(): Promise<void> {
+  if (!initialized) {
+    initialized = (async () => {
+      const client = await postgres().connect();
+      try {
+        await client.query("BEGIN");
+        // Serialize first-run schema creation across concurrent Vercel instances.
+        await client.query("SELECT pg_advisory_xact_lock(727412001)");
+        await client.query(ACCOUNT_SCHEMA);
+        await client.query("COMMIT");
+      } catch (error) { await client.query("ROLLBACK"); throw error; }
+      finally { client.release(); }
+    })().catch(error => { initialized = undefined; return storageError(error); });
+  }
+  await initialized;
+}
+
+// Application queries use ? only as parameter placeholders, never in SQL literals.
+function pgSql(sql: string) { let index = 0; return sql.replace(/\?/g, () => `$${++index}`); }
+
+async function query(sql: string, values: Value[], mode: "run" | "all"): Promise<unknown> {
+  if (process.env.DATABASE_URL) {
+    await ready();
+    const active = context.getStore();
+    const client = active && active !== "sqlite" ? active : postgres();
+    try {
+      const result = await client.query(pgSql(sql), values);
+      return mode === "all" ? result.rows : result.rowCount;
+    } catch (error) {
+      const code = typeof error === "object" && error && "code" in error ? String(error.code) : "";
+      if (/^(08|57P|53)/.test(code) || ["ECONNREFUSED", "ECONNRESET", "ETIMEDOUT", "ENOTFOUND", "EHOSTUNREACH"].includes(code)) return storageError(error);
+      throw error;
+    }
+  }
+  if (process.env.VERCEL) throw new AccountStorageError();
+  const execute = () => {
+    const statement = localDatabase().prepare(sql);
+    return mode === "all" ? statement.all(...values) : statement.run(...values);
+  };
+  return context.getStore() === "sqlite" ? execute() : exclusive(execute);
+}
+
+const adapter: Database = {
+  async exec(sql) {
+    if (process.env.DATABASE_URL) {
+      await ready();
+      const active = context.getStore();
+      await (active && active !== "sqlite" ? active : postgres()).query(sql);
+    } else {
+      if (process.env.VERCEL) throw new AccountStorageError();
+      if (context.getStore() === "sqlite") localDatabase().exec(sql);
+      else await exclusive(() => localDatabase().exec(sql));
+    }
+  },
+  prepare(sql) {
+    return {
+      run: (...values) => query(sql, values, "run"),
+      all: async (...values) => await query(sql, values, "all") as unknown[],
+      get: async (...values) => (await query(sql, values, "all") as unknown[])[0],
+    };
+  },
+};
+
+export function database(): Database { return adapter; }
+
+export async function transaction<T>(fn: (db: Database) => T | Promise<T>): Promise<T> {
+  if (context.getStore()) return fn(adapter);
+  if (process.env.DATABASE_URL) {
+    await ready();
+    const client = await postgres().connect();
+    try {
+      await client.query("BEGIN");
+      const result = await context.run(client, () => fn(adapter));
+      await client.query("COMMIT");
+      return result;
+    } catch (error) { await client.query("ROLLBACK"); throw error; }
+    finally { client.release(); }
+  }
+  if (process.env.VERCEL) throw new AccountStorageError();
+  return exclusive(async () => {
+    const db = localDatabase();
+    db.exec("BEGIN IMMEDIATE");
+    try {
+      const result = await context.run("sqlite", () => fn(adapter));
+      db.exec("COMMIT");
+      return result;
+    } catch (error) { db.exec("ROLLBACK"); throw error; }
+  });
 }

@@ -26,15 +26,33 @@ is configured. Never return reset tokens from the account API or log reset email
 
 ## Database and Vercel
 
-The current database layer uses `node:sqlite` in `PAWSHION_DATA_DIR` (default `.data`).
-Use Node 22.13+ and durable writable storage. Local accounts are not uploaded by Git
-or deployment, and local verification does not establish that production accounts work.
+Set `DATABASE_URL` to a managed PostgreSQL connection string in Vercel's Production
+environment. Use the provider's pooled endpoint and its TLS settings (for Neon, the
+connection string includes `sslmode=require`). The application uses the `pg` driver,
+with up to three connections per function instance. Transactions pin all queries to
+one connection. On the first database request, tables are created in a transaction
+under a PostgreSQL advisory lock to handle concurrent cold starts.
 
-Vercel Functions do not provide a shared, persistent writable filesystem for this
-SQLite file. A production Vercel deployment needs a persistent database integration
-and a corresponding database adapter before account creation, sessions, orders,
-and reset tokens can be relied on. Moving SQLite into `/tmp` does not solve persistence.
+Without `DATABASE_URL`, local development uses `node:sqlite` in `PAWSHION_DATA_DIR`
+(default `.data`). Vercel explicitly refuses that fallback and returns a configuration
+error. Local accounts are not uploaded by Git or deployment. Provisioning a new
+database creates an empty account store; existing local users are not migrated.
+
+Vercel Functions do not provide a shared, persistent writable filesystem for a
+SQLite file. Moving SQLite into `/tmp` does not solve persistence.
 See [Vercel's SQLite guidance](https://vercel.com/kb/guide/is-sqlite-supported-in-vercel).
+
+If database initialization fails, the account API returns HTTP 503 with an account
+storage error instead of the generic HTTP 500 message. An error code is logged
+server-side; credentials and database paths are not included in the response. Wrong passwords
+continue to return HTTP 401 with their own message when account storage is available.
+
+After setting `DATABASE_URL`, redeploy and verify account creation, sign-in, reload,
+and sign-out on the production URL. Run `node scripts/check-database.mjs` in a trusted
+environment with the connection configured to check schema setup and connectivity.
+Never paste database credentials into chat or commit them. The supported cloud path
+must still be verified against the provisioned database; local SQLite tests do not
+validate remote connectivity or the provider's permissions.
 
 ## Verification
 

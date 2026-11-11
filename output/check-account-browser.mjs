@@ -61,6 +61,6 @@ try {
   await call('Browser.close');
 } finally {
   socket?.close();browser.kill();
-  const db=database(),account=db.prepare('SELECT id FROM accounts WHERE email = ?').get(email);
-  if(account){for(const table of ['gold_requests','orders','sessions','pets'])db.prepare(`DELETE FROM ${table} WHERE account_id = ?`).run(account.id);db.prepare('DELETE FROM accounts WHERE id = ?').run(account.id);}
+  const db=database(),account=(await db.prepare('SELECT id FROM accounts WHERE email = ?').get(email));
+  if(account){for(const table of ['gold_requests','orders','sessions','pets'])(await db.prepare(`DELETE FROM ${table} WHERE account_id = ?`).run(account.id));(await db.prepare('DELETE FROM accounts WHERE id = ?').run(account.id));}
 }

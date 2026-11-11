@@ -1,6 +1,6 @@
 import { randomBytes, randomUUID } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
-import { database, transaction } from "../../../lib/server/database";
+import { AccountStorageError, database, transaction } from "../../../lib/server/database";
 import { AccountError, SESSION_COOKIE, SESSION_AGE, accountData, checkPassword, createSession, getAccount, hash, object, passwordHash, petInput, rateLimit, savePet, text, today, type AccountRow } from "../../../lib/server/accounts";
 import { GOLD_PRICE, type OrderLine } from "../../../data/account";
 import { products, effectivePrice } from "../../../data/products";
@@ -11,9 +11,10 @@ const json = (value: unknown, status = 200) => NextResponse.json(value, { status
 
 export async function GET(request: NextRequest) {
   try {
-    const account = getAccount(request.cookies.get(SESSION_COOKIE)?.value);
-    return json({ account: account ? accountData(account) : null });
-  } catch {
+    const account = (await getAccount(request.cookies.get(SESSION_COOKIE)?.value));
+    return json({ account: account ? (await accountData(account)) : null });
+  } catch (error) {
+    if (error instanceof AccountStorageError) return json({ error: error.message }, 503);
     return json({ error: "Account services are unavailable. Please try again shortly." }, 503);
   }
 }
@@ -30,7 +31,7 @@ export async function POST(request: NextRequest) {
     const action = text(body.action, "action", 30);
     const token = request.cookies.get(SESSION_COOKIE)?.value;
     const db = database();
-    let account = getAccount(token);
+    let account = (await getAccount(token));
     if (action === "requestPasswordReset") {
       const email = text(body.email, "email address", 254).toLowerCase();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new AccountError("Please enter a valid email address.");
@@ -40,7 +41,7 @@ export async function POST(request: NextRequest) {
     if (action === "resetPassword") {
       await resetPassword(body.token, body.password);
       // Other accounts in this browser retain their own session.
-      if (account && !getAccount(token)) {
+      if (account && !(await getAccount(token))) {
         const response = json({ account: null });
         response.cookies.delete(SESSION_COOKIE);
         return response;
@@ -51,43 +52,43 @@ export async function POST(request: NextRequest) {
       const email = text(body.email, "email address", 254).toLowerCase();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new AccountError("Please enter a valid email address.");
       if (typeof body.password !== "string" || body.password.length < 8 || body.password.length > 128) throw new AccountError("Password must be between 8 and 128 characters.");
-      rateLimit(email);
-      const existing = db.prepare("SELECT * FROM accounts WHERE email = ?").get(email) as AccountRow | undefined;
+      (await rateLimit(email));
+      const existing = (await db.prepare("SELECT * FROM accounts WHERE email = ?").get(email)) as AccountRow | undefined;
       if (action === "register") {
         const name = text(body.name, "name", 80);
         if (existing) throw new AccountError("This email is already registered. Please sign in.", 409);
         const salt = randomBytes(16).toString("hex");
         const password = (await passwordHash(body.password, salt)).toString("hex");
         const id = randomUUID();
-        try { db.prepare("INSERT INTO accounts (id, name, email, salt, password_hash) VALUES (?, ?, ?, ?, ?)").run(id, name, email, salt, password); }
+        try { (await db.prepare("INSERT INTO accounts (id, name, email, salt, password_hash) VALUES (?, ?, ?, ?, ?)").run(id, name, email, salt, password)); }
         catch { throw new AccountError("Unable to create an account right now. Please try again.", 409); }
-        account = db.prepare("SELECT * FROM accounts WHERE id = ?").get(id) as AccountRow;
+        account = (await db.prepare("SELECT * FROM accounts WHERE id = ?").get(id)) as AccountRow;
       } else if (action === "login") {
         if (!existing) throw new AccountError("This account does not exist. Please create an account.", 404);
         if (!(await checkPassword(body.password, existing))) throw new AccountError("Incorrect password. Please try again or select Forgot password.", 401);
         account = existing;
       }
-      db.prepare("DELETE FROM auth_attempts WHERE key = ?").run(hash(email));
-      if (token) db.prepare("DELETE FROM sessions WHERE token_hash = ?").run(hash(token));
-      const response = json({ account: accountData(account!) });
-      response.cookies.set(SESSION_COOKIE, createSession(account!.id), { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax", path: "/", maxAge: SESSION_AGE });
+      (await db.prepare("DELETE FROM auth_attempts WHERE key = ?").run(hash(email)));
+      if (token) (await db.prepare("DELETE FROM sessions WHERE token_hash = ?").run(hash(token)));
+      const response = json({ account: (await accountData(account!)) });
+      response.cookies.set(SESSION_COOKIE, (await createSession(account!.id)), { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax", path: "/", maxAge: SESSION_AGE });
       return response;
     }
     if (action === "logout") {
-      if (token) db.prepare("DELETE FROM sessions WHERE token_hash = ?").run(hash(token));
+      if (token) (await db.prepare("DELETE FROM sessions WHERE token_hash = ?").run(hash(token)));
       const response = json({ account: null }); response.cookies.delete(SESSION_COOKIE); return response;
     }
     if (!account) throw new AccountError("Please sign in first.", 401);
     const owner = account.id;
     let orderId: string | undefined;
-    if (action === "savePet") transaction(() => savePet(owner, petInput(body.pet)));
+    if (action === "savePet") (await transaction(async () => (await savePet(owner, petInput(body.pet)))));
     else if (action === "activePet") {
       const petId = text(body.petId, "pet ID", 60);
-      if (!db.prepare("SELECT id FROM pets WHERE id = ? AND account_id = ?").get(petId, owner)) throw new AccountError("Pet profile not found.", 404);
-      db.prepare("UPDATE accounts SET active_pet_id = ? WHERE id = ?").run(petId, owner);
+      if (!(await db.prepare("SELECT id FROM pets WHERE id = ? AND account_id = ?").get(petId, owner))) throw new AccountError("Pet profile not found.", 404);
+      (await db.prepare("UPDATE accounts SET active_pet_id = ? WHERE id = ?").run(petId, owner));
     } else if (action === "order") {
       const key = text(body.requestKey, "request key", 80);
-      const previous = db.prepare("SELECT id FROM orders WHERE account_id = ? AND request_key = ?").get(owner, key) as { id: string } | undefined;
+      const previous = (await db.prepare("SELECT id FROM orders WHERE account_id = ? AND request_key = ?").get(owner, key)) as { id: string } | undefined;
       if (previous) orderId = previous.id;
       else {
         const pet = petInput(body.pet);
@@ -105,25 +106,26 @@ export async function POST(request: NextRequest) {
           ids.add(product.id);
           return { productId: product.id, name: product.name, quantity: line.quantity, price: effectivePrice(product) };
         });
-        orderId = transaction(() => {
-          const saved = savePet(owner, pet); const id = randomUUID();
-          db.prepare("INSERT INTO orders (id, account_id, pet_id, pet_name, lines, total, shipping, status, created_at, request_key) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)").run(id, owner, saved.id, saved.name, JSON.stringify(lines), lines.reduce((sum, p) => sum + p.price * p.quantity, 0), JSON.stringify({ address, phone }), "Awaiting confirmation", new Date().toISOString(), key);
+        orderId = (await transaction(async () => {
+          const saved = (await savePet(owner, pet)); const id = randomUUID();
+          (await db.prepare("INSERT INTO orders (id, account_id, pet_id, pet_name, lines, total, shipping, status, created_at, request_key) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)").run(id, owner, saved.id, saved.name, JSON.stringify(lines), lines.reduce((sum, p) => sum + p.price * p.quantity, 0), JSON.stringify({ address, phone }), "Awaiting confirmation", new Date().toISOString(), key));
           return id;
-        });
+        }));
       }
     } else if (action === "requestGold") {
       const petId = text(body.petId, "pet ID", 60);
-      const row = db.prepare("SELECT profile FROM pets WHERE id = ? AND account_id = ?").get(petId, owner) as { profile: string } | undefined;
+      const row = (await db.prepare("SELECT profile FROM pets WHERE id = ? AND account_id = ?").get(petId, owner)) as { profile: string } | undefined;
       if (!row) throw new AccountError("Save a pet profile first.");
       const pet = petInput(JSON.parse(row.profile));
       if (!pet.birthday) throw new AccountError("Add your pet's birthday before requesting Gold.");
       if (!recommendProducts(pet).length) throw new AccountError("Gold fashion boxes are not available for this pet type yet.");
-      if (db.prepare("SELECT id FROM gold_memberships WHERE account_id = ? AND expires_at > ?").get(owner, today())) throw new AccountError("Your Gold plan is already active.");
-      db.prepare("INSERT INTO gold_requests (account_id, pet_id, price, requested_at) VALUES (?, ?, ?, ?) ON CONFLICT(account_id) DO UPDATE SET pet_id = excluded.pet_id").run(owner, petId, GOLD_PRICE, new Date().toISOString());
+      if ((await db.prepare("SELECT id FROM gold_memberships WHERE account_id = ? AND expires_at > ?").get(owner, today()))) throw new AccountError("Your Gold plan is already active.");
+      (await db.prepare("INSERT INTO gold_requests (account_id, pet_id, price, requested_at) VALUES (?, ?, ?, ?) ON CONFLICT(account_id) DO UPDATE SET pet_id = excluded.pet_id").run(owner, petId, GOLD_PRICE, new Date().toISOString()));
     } else throw new AccountError("Unknown account action.");
-    account = db.prepare("SELECT * FROM accounts WHERE id = ?").get(owner) as AccountRow;
-    return json({ account: accountData(account), ...(orderId ? { orderId } : {}) });
+    account = (await db.prepare("SELECT * FROM accounts WHERE id = ?").get(owner)) as AccountRow;
+    return json({ account: (await accountData(account)), ...(orderId ? { orderId } : {}) });
   } catch (error) {
+    if (error instanceof AccountStorageError) return json({ error: error.message }, 503);
     if (error instanceof AccountError) return json({ error: error.message }, error.status);
     console.error("Account request failed", error);
     return json({ error: "Something went wrong. Please try again." }, 500);
