@@ -68,7 +68,9 @@
 .imagePlaceholder {
   position: relative;
   overflow: hidden;
-  width: min(100%, 662.4px, 66.24ch);
+  /* On short screens the photo gives up height so the logo, copy and CTAs
+     below it always fit (370px ≈ navigation + copy + buttons). */
+  width: min(100%, 662.4px, 66.24ch, max(200px, calc((100svh - var(--site-ribbon-height, 48px) - 370px) * 1.28)));
   font-family: var(--font-baloo2), sans-serif;
   font-size: 14px;
   margin-top: -20px;
@@ -95,16 +97,21 @@
 }
 
 .logoHeading {
-  margin: 0;
+  margin: 0 0 18px;
 }
 
 .logo {
+  /* The logo file is a 1024px square with the wordmark in a band from y=359
+     to y=674. Crop to that band so the heading takes the wordmark's height,
+     not the transparent padding (which pushed the CTAs out of the hero).
+     Same visual size and position as before (70% of 436.8px, shifted left). */
   display: block;
-  width: min(100%, 436.8px);
+  width: min(100%, 305.76px);
   height: auto;
-  object-fit: contain;
-  transform: translate(-15%, 35%) scale(0.7);
-  transform-origin: left center;
+  aspect-ratio: 1024 / 330;
+  object-fit: cover;
+  object-position: 50% 50.7%;
+  transform: translateX(-65.52px);
 }
 
 .tagline {
@@ -193,6 +200,10 @@
 
   .imagePlaceholder {
     flex-shrink: 0;
+  }
+
+  .logo {
+    transform: none;
   }
 
   .tagline {
