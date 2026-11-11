@@ -1,0 +1,40 @@
+{
+  "tool": "Built-in image_gen",
+  "assets": [
+    {
+      "file": "/products/city-scribble-worn.png",
+      "reference": "/products/pet-shirt.jpg",
+      "prompt": "Use case: compositing / product-mockup. The supplied image is the clothing/accessory reference; create a photorealistic on-animal catalog try-on photograph of that very same item, not a different design. One apricot toy poodle wearing the reference cream-and-black hoodie. Preserve its exact cream fabric, black hood and pocket placement, black expressive lettering pattern and garment cut. Remove the mannequin and pedestal entirely. Show the dog standing in a natural three-quarter rear/side pose with head turned gently toward camera, showing the garment back clearly. Keep animal anatomy realistic and the product recognizable, naturally fitted without hiding it in fur. Full subject visible, square 1:1 composition, centered with comfortable margin, sharp material and fur details. Genuinely transparent alpha background. No room, no floor, no shadows outside subject, no glow or halo, no props, no seller logos, no watermark, no added text. Preserve genuine physical garment prints; do not add branding.",
+      "tool": "Built-in image_gen",
+      "generatedPath": "C:\\Users\\alexh\\.codex\\generated_images\\01a1c412-36e0-7260-b11b-d32e454731d1\\exec-5175149b-0807-4f07-ac85-dd5c9f0877e3.png"
+    },
+    {
+      "file": "/products/honey-bear-worn.png",
+      "reference": "/products/pet-outfit.jpg",
+      "prompt": "Use case: compositing / product-mockup. The supplied image is the clothing/accessory reference; create a photorealistic on-animal catalog try-on photograph of that very same item, not a different design. One small Pembroke Welsh corgi wearing the exact reference honey-yellow bear-face overalls and dark thin-striped underlayer. Preserve the bear face placement on the back, yellow bib overall shape, stripe colors and physical construction. Remove the mannequin and pedestal entirely. The dog stands naturally in a three-quarter side/back view with its face visible; ensure four anatomically correct legs, short legs and long corgi body. Keep animal anatomy realistic and the product recognizable, naturally fitted without hiding it in fur. Full subject visible, square 1:1 composition, centered with comfortable margin, sharp material and fur details. Genuinely transparent alpha background. No room, no floor, no shadows outside subject, no glow or halo, no props, no seller logos, no watermark, no added text. Preserve genuine physical garment prints; do not add branding.",
+      "tool": "Built-in image_gen",
+      "generatedPath": "C:\\Users\\alexh\\.codex\\generated_images\\01a1c412-36e0-7260-b11b-d32e454731d1\\exec-a93b4cf2-0f14-456e-9939-7ea147b99be6.png"
+    },
+    {
+      "file": "/products/little-city-worn.png",
+      "reference": "/products/pet-vest.jpg",
+      "prompt": "Use case: compositing / product-mockup. The supplied image is the clothing/accessory reference; create a photorealistic on-animal catalog try-on photograph of that very same item, not a different design. One silver British Shorthair cat wearing the exact reference light cream sleeveless pet tee. Preserve the miniature black city/Paris illustration print and garment construction. Remove the mannequin and pedestal entirely. Natural standing three-quarter side pose with head looking at camera, show the tee clearly and maintain a comfortable fit. Keep animal anatomy realistic and the product recognizable, naturally fitted without hiding it in fur. Full subject visible, square 1:1 composition, centered with comfortable margin, sharp material and fur details. Genuinely transparent alpha background. No room, no floor, no shadows outside subject, no glow or halo, no props, no seller logos, no watermark, no added text. Preserve genuine physical garment prints; do not add branding.",
+      "tool": "Built-in image_gen",
+      "generatedPath": "C:\\Users\\alexh\\.codex\\generated_images\\01a1c412-36e0-7260-b11b-d32e454731d1\\exec-c99d3ef5-7fbc-4a2b-93c1-d600c8fc0af5.png"
+    },
+    {
+      "file": "/products/blue-picnic-worn.png",
+      "reference": "/products/pawshion-blue-picnic-bandana.png",
+      "prompt": "Use case: compositing / product-mockup. The supplied image is the clothing/accessory reference; create a photorealistic on-animal catalog try-on photograph of that very same item, not a different design. One adult golden retriever wearing the exact blue-and-cream gingham triangular bandana from the reference. Preserve fabric colors, check size, triangular shape, stitched border and fabric tie ends. Bandana is tied loosely around the dog's neck with the triangle hanging centrally over upper chest. Show a natural full-body seated dog, front three-quarter view, friendly face visible. No other clothes, leash, harness or accessories. Keep animal anatomy realistic and the product recognizable, naturally fitted without hiding it in fur. Full subject visible, square 1:1 composition, centered with comfortable margin, sharp material and fur details. Genuinely transparent alpha background. No room, no floor, no shadows outside subject, no glow or halo, no props, no seller logos, no watermark, no added text. Preserve genuine physical garment prints; do not add branding.",
+      "tool": "Built-in image_gen",
+      "generatedPath": "C:\\Users\\alexh\\.codex\\generated_images\\01a1c412-36e0-7260-b11b-d32e454731d1\\exec-9b416927-201f-4ab1-86ce-c94b5605fa9a.png"
+    },
+    {
+      "file": "/products/dapper-dot-worn.png",
+      "reference": "/products/pawshion-dapper-dot-bow-tie.png",
+      "prompt": "Use case: compositing / product-mockup. The supplied image is the clothing/accessory reference; create a photorealistic on-animal catalog try-on photograph of that very same item, not a different design. One silver British Shorthair cat wearing the exact dove-gray bow tie with tiny cream dots and its matching slim neck ribbon from the reference. Preserve bow size relative to the neck, fabric texture, dotted pattern and fastening design. Bow sits naturally at front of neck, comfortable and not tight. Full-body seated cat in a front three-quarter view, face and bow clearly visible. No other clothes, harness, leash or accessories. Keep animal anatomy realistic and the product recognizable, naturally fitted without hiding it in fur. Full subject visible, square 1:1 composition, centered with comfortable margin, sharp material and fur details. Genuinely transparent alpha background. No room, no floor, no shadows outside subject, no glow or halo, no props, no seller logos, no watermark, no added text. Preserve genuine physical garment prints; do not add branding.",
+      "tool": "Built-in image_gen",
+      "generatedPath": "C:\\Users\\alexh\\.codex\\generated_images\\01a1c412-36e0-7260-b11b-d32e454731d1\\exec-8b661df3-e11b-41af-9eac-456d6ba638ab.png"
+    }
+  ]
+}

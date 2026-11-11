@@ -1,0 +1,47 @@
+{
+  "tool": "Built-in image_gen",
+  "assets": [
+    {
+      "id": "snow-day-knit",
+      "model": {
+        "file": "/products/christmas-snow-day-knit-worn.png",
+        "prompt": "Use case: product-mockup. Asset: Pawshion Christmas pet fashion editorial and on-pet catalog photograph. Subject: one happy apricot toy poodle sitting naturally, entire dog including ears and paws visible, wearing a baby-blue cable-knit pet sweater with ivory snowflake motifs, ivory ribbed collar and mint green ribbed cuffs and hem. A tiny soft-yellow embroidered star on the chest. Realistic two front leg openings, canine cut with free hindquarters. Art direction: quiet joyful Christmas, luxury printed fashion lookbook photography, warm ivory seamless studio backdrop and floor, soft daylight, realistic natural anatomy and textile detail. Full subject centered with generous margin all around, portrait 4:5 composition. Palette is exclusively warm ivory #FFFBEB, baby blue #99B7F3, mint #00C896 and soft yellow #FCCA59 plus natural animal fur. Single pet, single outfit, no props, no Christmas tree, no red, no dark green, no human, no accessories beyond the specified garment, no typography, no lettering, no logo, no watermark. This must look like one coherent pet clothing collection.",
+        "generatedPath": "C:\\Users\\alexh\\.codex\\generated_images\\01a1c86a-2d3a-7923-b88c-d822882f6de4\\exec-8e597704-708f-4955-8d3b-c8b6d0579cf9.png"
+      },
+      "product": {
+        "file": "/products/christmas-snow-day-knit-product.png",
+        "prompt": "Use case: product-mockup. Reference image role: exact garment design reference. Create ONE standalone product-only catalog photograph of the exact garment or accessory worn by the pet in this reference: a baby-blue cable-knit pet sweater with ivory snowflake motifs, ivory ribbed collar and mint green ribbed cuffs and hem. A tiny soft-yellow embroidered star on the chest. Realistic two front leg openings, canine cut with free hindquarters. Remove the pet entirely and show the complete EMPTY garment or accessory neatly arranged in a natural three-quarter catalog view. Preserve the exact visible design, colors, texture, embroidered motifs, trim, fastening and proportions. Fabric openings must be hollow with no fur or animal. For the bow tie, show the whole matching adjustable neck ribbon in a natural loop. Square 1:1 canvas, full product centered with comfortable margin. Sharp realistic textile photography, soft studio light. Actual transparent alpha background; no backdrop, ground, shadow, halo, hanger, mannequin, props, text or watermark.",
+        "generatedPath": "C:\\Users\\alexh\\.codex\\generated_images\\01a1c86a-2d3a-7923-b88c-d822882f6de4\\exec-3b46c59e-abc6-47b5-a3a7-ef03955d7b16.png",
+        "reference": "/products/christmas-snow-day-knit-worn.png"
+      }
+    },
+    {
+      "id": "mistletoe-bow",
+      "model": {
+        "file": "/products/christmas-mistletoe-bow-worn.png",
+        "prompt": "Use case: product-mockup. Asset: Pawshion Christmas pet fashion editorial and on-pet catalog photograph. Subject: one elegant silver British Shorthair cat seated naturally, entire cat including ears and paws visible, wearing a mint green fabric bow tie with small ivory embroidered stars and one tiny soft-yellow center star, on a matching slim adjustable fabric neck ribbon. The bow tie is worn at the front of the neck, it is a fashion accessory, no other clothing. Art direction: quiet joyful Christmas, luxury printed fashion lookbook photography, warm ivory seamless studio backdrop and floor, soft daylight, realistic natural anatomy and textile detail. Full subject centered with generous margin all around, portrait 4:5 composition. Palette is exclusively warm ivory #FFFBEB, baby blue #99B7F3, mint #00C896 and soft yellow #FCCA59 plus natural animal fur. Single pet, single outfit, no props, no Christmas tree, no red, no dark green, no human, no accessories beyond the specified garment, no typography, no lettering, no logo, no watermark. This must look like one coherent pet clothing collection.",
+        "generatedPath": "C:\\Users\\alexh\\.codex\\generated_images\\01a1c86a-2d3a-7923-b88c-d822882f6de4\\exec-5586fbc0-d5bd-4abb-a323-acbcc22c5aae.png"
+      },
+      "product": {
+        "file": "/products/christmas-mistletoe-bow-product.png",
+        "prompt": "Use case: product-mockup. Reference image role: exact garment design reference. Create ONE standalone product-only catalog photograph of the exact garment or accessory worn by the pet in this reference: a mint green fabric bow tie with small ivory embroidered stars and one tiny soft-yellow center star, on a matching slim adjustable fabric neck ribbon. The bow tie is worn at the front of the neck, it is a fashion accessory, no other clothing. Remove the pet entirely and show the complete EMPTY garment or accessory neatly arranged in a natural three-quarter catalog view. Preserve the exact visible design, colors, texture, embroidered motifs, trim, fastening and proportions. Fabric openings must be hollow with no fur or animal. For the bow tie, show the whole matching adjustable neck ribbon in a natural loop. Square 1:1 canvas, full product centered with comfortable margin. Sharp realistic textile photography, soft studio light. Actual transparent alpha background; no backdrop, ground, shadow, halo, hanger, mannequin, props, text or watermark.",
+        "generatedPath": "C:\\Users\\alexh\\.codex\\generated_images\\01a1c86a-2d3a-7923-b88c-d822882f6de4\\exec-ff4fc5fa-4507-4eb7-8e45-9a7482eb3ef3.png",
+        "reference": "/products/christmas-mistletoe-bow-worn.png"
+      }
+    },
+    {
+      "id": "starry-night-cape",
+      "model": {
+        "file": "/products/christmas-starry-night-cape-worn.png",
+        "prompt": "Use case: product-mockup. Asset: Pawshion Christmas pet fashion editorial and on-pet catalog photograph. Subject: one fluffy cream Pomeranian standing naturally in a three-quarter view, entire dog including ears and paws visible, wearing a baby-blue velvet short pet shoulder cape with soft cream scalloped edging, a few small embroidered soft-yellow stars, and a mint green ribbon bow fastening at the front of the neck. Short back-length, no hood, no sleeves, front legs and hindquarters free. Art direction: quiet joyful Christmas, luxury printed fashion lookbook photography, warm ivory seamless studio backdrop and floor, soft daylight, realistic natural anatomy and textile detail. Full subject centered with generous margin all around, portrait 4:5 composition. Palette is exclusively warm ivory #FFFBEB, baby blue #99B7F3, mint #00C896 and soft yellow #FCCA59 plus natural animal fur. Single pet, single outfit, no props, no Christmas tree, no red, no dark green, no human, no accessories beyond the specified garment, no typography, no lettering, no logo, no watermark. This must look like one coherent pet clothing collection.",
+        "generatedPath": "C:\\Users\\alexh\\.codex\\generated_images\\01a1c86a-2d3a-7923-b88c-d822882f6de4\\exec-8131ef1a-8a33-4009-9b4b-e57215df6a34.png"
+      },
+      "product": {
+        "file": "/products/christmas-starry-night-cape-product.png",
+        "prompt": "Use case: product-mockup. Reference image role: exact garment design reference. Create ONE standalone product-only catalog photograph of the exact garment or accessory worn by the pet in this reference: a baby-blue velvet short pet shoulder cape with soft cream scalloped edging, a few small embroidered soft-yellow stars, and a mint green ribbon bow fastening at the front of the neck. Short back-length, no hood, no sleeves, front legs and hindquarters free. Remove the pet entirely and show the complete EMPTY garment or accessory neatly arranged in a natural three-quarter catalog view. Preserve the exact visible design, colors, texture, embroidered motifs, trim, fastening and proportions. Fabric openings must be hollow with no fur or animal. For the bow tie, show the whole matching adjustable neck ribbon in a natural loop. Square 1:1 canvas, full product centered with comfortable margin. Sharp realistic textile photography, soft studio light. Actual transparent alpha background; no backdrop, ground, shadow, halo, hanger, mannequin, props, text or watermark.",
+        "generatedPath": "C:\\Users\\alexh\\.codex\\generated_images\\01a1c86a-2d3a-7923-b88c-d822882f6de4\\exec-20565221-9ad3-4511-acf6-c04a5a28d59c.png",
+        "reference": "/products/christmas-starry-night-cape-worn.png"
+      }
+    }
+  ]
+}

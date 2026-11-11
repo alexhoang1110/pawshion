@@ -1,0 +1,73 @@
+.petGroups {
+  display: grid;
+  gap: 10px;
+}
+
+.petGroup {
+  border: 1px solid rgb(30 30 30 / 14%);
+  border-radius: 14px;
+  background: rgb(255 255 255 / 45%);
+}
+
+.petSummary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  list-style: none;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.petSummary::-webkit-details-marker {
+  display: none;
+}
+
+.petSummary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin-left: auto;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.petGroup[open] > .petSummary::after {
+  transform: rotate(225deg);
+}
+
+.petSummary:focus-visible {
+  outline: 2px solid #00a77f;
+  outline-offset: 3px;
+  border-radius: 14px;
+}
+
+.selectionCount {
+  border-radius: 20px;
+  padding: 2px 8px;
+  background: #d8e5ff;
+  font-size: 11px;
+}
+
+.petOptions {
+  display: grid;
+  gap: 12px;
+  padding: 2px 16px 16px;
+}
+
+.option {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgb(30 30 30 / 75%);
+  cursor: pointer;
+}
+
+.option input {
+  flex-shrink: 0;
+  margin-top: 3px;
+  accent-color: #00a77f;
+}

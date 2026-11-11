@@ -1,0 +1,62 @@
+{
+  "tool": "Built-in image_gen",
+  "date": "2026-11-11",
+  "assets": [
+    {
+      "id": "trailblazer-mesh-product",
+      "file": "/products/trailblazer-mesh-product.png",
+      "reference": "/products/large-dog-mesh-clean.png",
+      "prompt": "Use case: product-mockup. Input image: product design reference. Create ONE standalone product-only catalog photograph of the exact white mesh dog tank with turquoise edging and the exact black, turquoise and yellow lightning graphic and lettering visible on the animal in the reference. Remove the animal completely and show only the empty garment/accessory, neatly arranged in a natural three-quarter view with hollow openings. Preserve exact visible design, colors, construction, patterns, embroidery and printed garment text; reconstruct concealed fabric naturally without changing style. No animal, body parts, fur, mannequin, hanger or stand. Square composition, complete product centered with comfortable padding, sharp photorealistic textile detail, soft studio illumination. Actual transparent alpha background, no scene, floor, shadow, halo, advertising or watermark.",
+      "generatedPath": "C:\\Users\\alexh\\.codex\\generated_images\\01a1c86a-2d3a-7923-b88c-d822882f6de4\\exec-df176381-0e87-4a1b-9eaf-1cd8f04aba76.png"
+    },
+    {
+      "id": "sunset-75-product",
+      "file": "/products/sunset-75-product.png",
+      "reference": "/products/large-dog-orange-clean.png",
+      "prompt": "Use case: product-mockup. Input image: product design reference. Create ONE standalone product-only catalog photograph of the exact orange dog hoodie with the exact white WITNESS banner and large 75 print visible on the animal in the reference. Remove the animal completely and show only the empty garment/accessory, neatly arranged in a natural three-quarter view with hollow openings. Preserve exact visible design, colors, construction, patterns, embroidery and printed garment text; reconstruct concealed fabric naturally without changing style. No animal, body parts, fur, mannequin, hanger or stand. Square composition, complete product centered with comfortable padding, sharp photorealistic textile detail, soft studio illumination. Actual transparent alpha background, no scene, floor, shadow, halo, advertising or watermark.",
+      "generatedPath": "C:\\Users\\alexh\\.codex\\generated_images\\01a1c86a-2d3a-7923-b88c-d822882f6de4\\exec-8c35191b-d6c1-43a2-9f15-ffb1958c3142.png"
+    },
+    {
+      "id": "downtown-varsity-product",
+      "file": "/products/downtown-varsity-product.png",
+      "reference": "/products/large-dog-newyork-clean.png",
+      "prompt": "Use case: product-mockup. Input image: product design reference. Create ONE standalone product-only catalog photograph of the exact red dog tank with white trim and the exact white NEW YORK BRONX varsity lettering and small black labels visible on the animal in the reference. Remove the animal completely and show only the empty garment/accessory, neatly arranged in a natural three-quarter view with hollow openings. Preserve exact visible design, colors, construction, patterns, embroidery and printed garment text; reconstruct concealed fabric naturally without changing style. No animal, body parts, fur, mannequin, hanger or stand. Square composition, complete product centered with comfortable padding, sharp photorealistic textile detail, soft studio illumination. Actual transparent alpha background, no scene, floor, shadow, halo, advertising or watermark.",
+      "generatedPath": "C:\\Users\\alexh\\.codex\\generated_images\\01a1c86a-2d3a-7923-b88c-d822882f6de4\\exec-c7ab1b72-059b-4551-9282-63ceed4d3c1c.png"
+    },
+    {
+      "id": "meadow-bloom-product",
+      "file": "/products/meadow-bloom-product.png",
+      "reference": "/products/rabbit-outfit-one-clean-v2.png",
+      "prompt": "Use case: product-mockup. Input image: product design reference. Create ONE standalone product-only catalog photograph of the exact pink rabbit dress with tiny white/yellow flowers, green leaves, large matching bow, gathered skirt and metal attachment ring; omit the separate long lead visible on the animal in the reference. Remove the animal completely and show only the empty garment/accessory, neatly arranged in a natural three-quarter view with hollow openings. Preserve exact visible design, colors, construction, patterns, embroidery and printed garment text; reconstruct concealed fabric naturally without changing style. No animal, body parts, fur, mannequin, hanger or stand. Square composition, complete product centered with comfortable padding, sharp photorealistic textile detail, soft studio illumination. Actual transparent alpha background, no scene, floor, shadow, halo, advertising or watermark.",
+      "generatedPath": "C:\\Users\\alexh\\.codex\\generated_images\\01a1c86a-2d3a-7923-b88c-d822882f6de4\\exec-1a6ab296-57c0-4217-87b6-b63ac08a3ffe.png"
+    },
+    {
+      "id": "little-scholar-product",
+      "file": "/products/little-scholar-product.png",
+      "reference": "/products/rabbit-outfit-two-clean.png",
+      "prompt": "Use case: product-mockup. Input image: product design reference. Create ONE standalone product-only catalog photograph of the exact blue rabbit school dress with white rounded collar, bunny button, pleated skirt and metal attachment ring; omit separate hat, leash, bag and orange rope visible on the animal in the reference. Remove the animal completely and show only the empty garment/accessory, neatly arranged in a natural three-quarter view with hollow openings. Preserve exact visible design, colors, construction, patterns, embroidery and printed garment text; reconstruct concealed fabric naturally without changing style. No animal, body parts, fur, mannequin, hanger or stand. Square composition, complete product centered with comfortable padding, sharp photorealistic textile detail, soft studio illumination. Actual transparent alpha background, no scene, floor, shadow, halo, advertising or watermark.",
+      "generatedPath": "C:\\Users\\alexh\\.codex\\generated_images\\01a1c86a-2d3a-7923-b88c-d822882f6de4\\exec-7fa9cd7e-a18e-4440-afe5-7c7fe0e8bc30.png"
+    },
+    {
+      "id": "blue-petal-product",
+      "file": "/products/blue-petal-product.png",
+      "reference": "/products/rabbit-outfit-three-clean.png",
+      "prompt": "Use case: product-mockup. Input image: product design reference. Create ONE standalone product-only catalog photograph of the exact blue-and-white tweed rabbit dress with white lace neck bow, metal attachment ring and white petal flower skirt visible on the animal in the reference. Remove the animal completely and show only the empty garment/accessory, neatly arranged in a natural three-quarter view with hollow openings. Preserve exact visible design, colors, construction, patterns, embroidery and printed garment text; reconstruct concealed fabric naturally without changing style. No animal, body parts, fur, mannequin, hanger or stand. Square composition, complete product centered with comfortable padding, sharp photorealistic textile detail, soft studio illumination. Actual transparent alpha background, no scene, floor, shadow, halo, advertising or watermark.",
+      "generatedPath": "C:\\Users\\alexh\\.codex\\generated_images\\01a1c86a-2d3a-7923-b88c-d822882f6de4\\exec-1162c093-102a-4439-8dfc-98fa9bda9372.png"
+    },
+    {
+      "id": "green-checker-product",
+      "file": "/products/green-checker-product.png",
+      "reference": "/home-hero-dog-transparent.png",
+      "prompt": "Use case: product-mockup. Input image: product design reference. Create ONE standalone product-only catalog photograph of the exact green and white checkerboard knit dog V-neck vest layered over its white short sleeve tee, green ribbed edging and turquoise oval patch with orange pawshion lettering visible on the animal in the reference. Remove the animal completely and show only the empty garment/accessory, neatly arranged in a natural three-quarter view with hollow openings. Preserve exact visible design, colors, construction, patterns, embroidery and printed garment text; reconstruct concealed fabric naturally without changing style. No animal, body parts, fur, mannequin, hanger or stand. Square composition, complete product centered with comfortable padding, sharp photorealistic textile detail, soft studio illumination. Actual transparent alpha background, no scene, floor, shadow, halo, advertising or watermark.",
+      "generatedPath": "C:\\Users\\alexh\\.codex\\generated_images\\01a1c86a-2d3a-7923-b88c-d822882f6de4\\exec-97af05ac-77f7-4420-85cf-8ca784f689aa.png"
+    },
+    {
+      "id": "sailor-set-product",
+      "file": "/products/sailor-set-product.png",
+      "reference": "/home-cat-transparent.png",
+      "prompt": "Use case: product-mockup. Input image: product design reference. Create ONE standalone product-only catalog photograph of the exact white pet sailor hat with black anchor embroidery together with its white sailor collar with two royal blue stripes and blue bow tie; arrange both pieces neatly in one product photograph visible on the animal in the reference. Remove the animal completely and show only the empty garment/accessory, neatly arranged in a natural three-quarter view with hollow openings. Preserve exact visible design, colors, construction, patterns, embroidery and printed garment text; reconstruct concealed fabric naturally without changing style. No animal, body parts, fur, mannequin, hanger or stand. Square composition, complete product centered with comfortable padding, sharp photorealistic textile detail, soft studio illumination. Actual transparent alpha background, no scene, floor, shadow, halo, advertising or watermark.",
+      "generatedPath": "C:\\Users\\alexh\\.codex\\generated_images\\01a1c86a-2d3a-7923-b88c-d822882f6de4\\exec-16b728bd-e513-4031-b6b5-d49598b239dd.png"
+    }
+  ]
+}

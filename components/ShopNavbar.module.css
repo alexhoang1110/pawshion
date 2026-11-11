@@ -1,0 +1,25 @@
+.navigation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px 28px;
+  padding: 16px 32px;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+}
+
+@media (min-width: 768px) {
+  .navigation {
+    padding-inline: 56px;
+  }
+
+  .links {
+    gap: 20px 32px;
+  }
+}

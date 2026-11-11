@@ -1,0 +1,35 @@
+2026-11-10 15:26:24.954: [INFO] CurrentProfilePath: D:\pawshion\output\cart-browser-profile\Default
+2026-11-10 15:26:24.954: [INFO] Profiles total count: 1
+2026-11-10 15:26:24.954: [INFO] Profile: name=Profile 1 path=D:\pawshion\output\cart-browser-profile\Default lastActive=null
+2026-11-10 15:26:24.954: [INFO] LastUsedProfileDir: D:\pawshion\output\cart-browser-profile\Default
+2026-11-10 15:26:24.954: [INFO] VisibilityChanged: 0
+2026-11-10 15:26:24.983: [INFO] BookmarkNodeAdded, ABU: 0
+2026-11-10 15:26:24.983: [INFO] BookmarkNodeAdded, ABU: 0
+2026-11-10 15:26:24.984: [INFO] BookmarkNodeAdded, ABU: 0
+2026-11-10 15:26:24.984: [INFO] OnDoneLoading sync enabled: 0
+2026-11-10 15:26:24.984: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-11-10 15:26:24.984: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-11-10 15:26:24.984: [INFO] BookmarksSnapshot Startup total=3 bar=3 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-11-10 15:26:25.063: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-11-10 15:26:27.472: [INFO] BookmarkNodeAdded, ABU: 0
+2026-11-10 15:26:27.472: [INFO] BookmarkNodeAdded, ABU: 0
+2026-11-10 15:26:27.472: [INFO] BookmarkNodeAdded, ABU: 0
+2026-11-10 15:27:01.783: [INFO] CurrentProfilePath: D:\pawshion\output\cart-browser-profile\Default
+2026-11-10 15:27:01.783: [INFO] Profiles total count: 1
+2026-11-10 15:27:01.783: [INFO] Profile: name=Profile 1 path=D:\pawshion\output\cart-browser-profile\Default lastActive=null
+2026-11-10 15:27:01.783: [INFO] LastUsedProfileDir: D:\pawshion\output\cart-browser-profile\Default
+2026-11-10 15:27:01.783: [INFO] VisibilityChanged: 0
+2026-11-10 15:27:01.816: [INFO] BookmarkNodeAdded, ABU: 0
+2026-11-10 15:27:01.816: [INFO] BookmarkNodeAdded, ABU: 0
+2026-11-10 15:27:01.817: [INFO] BookmarkNodeAdded, ABU: 0
+2026-11-10 15:27:01.817: [INFO] OnDoneLoading sync enabled: 0
+2026-11-10 15:27:01.817: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-11-10 15:27:01.817: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-11-10 15:27:01.817: [INFO] BookmarksSnapshot Startup total=8 bar=7 other=1 mobile=0 showBar=0 showBarNTP=1
+2026-11-10 15:27:01.819: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-11-10 15:27:03.337: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-11-10 15:27:03.347: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 3
+2026-11-10 15:27:03.352: [INFO] Primary account changed.
+2026-11-10 15:27:03.352: [INFO] OnPrimaryAccountChanged PrimaryAccountChangeEvent::Type::kSet
+2026-11-10 15:27:03.365: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 3
+2026-11-10 15:27:03.382: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 3

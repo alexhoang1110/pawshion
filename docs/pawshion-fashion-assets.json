@@ -1,0 +1,17 @@
+{
+  "tool": "Built-in image_gen",
+  "assets": [
+    {
+      "file": "/products/pawshion-blue-picnic-bandana.png",
+      "prompt": "Photorealistic studio catalog photograph of one triangular pet bandana, soft pale blue and cream gingham plaid fabric, delicate woven texture, clean stitched edging, relaxed folded neck edge and two fabric tie ends. Designed as a simple fashionable neck scarf for dogs and cats, no harness hardware, no leash, no collar, no flowers. Show full triangle and ties, front three-quarter view, neatly arranged as a single product. Genuine fully transparent alpha background, square 1:1 composition, no ground, no shadow, no glow, no logos, no text, no watermarks. Center with transparent padding.",
+      "tool": "Built-in image_gen",
+      "generatedPath": "C:\\Users\\alexh\\.codex\\generated_images\\01a1c412-36e0-7260-b11b-d32e454731d1\\exec-c33434e0-9ba2-44ca-993d-85cdefe55405.png"
+    },
+    {
+      "file": "/products/pawshion-dapper-dot-bow-tie.png",
+      "prompt": "Photorealistic studio catalog photograph of one fashionable pet bow tie made of soft light dove-gray fabric with tiny cream polka dots, clearly visible woven cloth and stitching, center fabric wrap and a slim matching adjustable neck ribbon with a discreet plain side buckle. One elegant bow tie accessory for dogs and cats, no leash, no harness, no dangling tags or medallions, no animal. Front three-quarter view of the full single product with neatly arranged ribbon. Genuine fully transparent alpha background, square 1:1 composition, no ground, no shadow, no glow, no logos, no text, no watermarks. Center with transparent padding.",
+      "tool": "Built-in image_gen",
+      "generatedPath": "C:\\Users\\alexh\\.codex\\generated_images\\01a1c412-36e0-7260-b11b-d32e454731d1\\exec-80caddaa-c449-4acd-937a-6b1b397aea6e.png"
+    }
+  ]
+}

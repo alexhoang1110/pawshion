@@ -1,0 +1,19 @@
+.footer { position: relative; display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 36px; width: 100%; flex-shrink: 0; margin-top: auto; padding: 40px 6% 24px; background: #99b7f3; color: #1e1e1e; font-family: var(--font-baloo2), sans-serif; }
+.footerBrand img { width: 190px; height: auto; margin-top: -30px; margin-left: -12px; margin-bottom: -16px; }
+.footerBrand p { font-size: 13px; line-height: 1.6; }
+.footer h2 { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 12px; }
+.footer > div:not(.footerBrand) > a { display: block; width: fit-content; font-size: 14px; margin: 5px 0; }
+.footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.footer a:focus-visible { outline: 3px solid #1e1e1e; outline-offset: 5px; }
+.footerNote { grid-column: 1 / -1; border-top: 1px solid #1e1e1e50; padding-top: 18px; margin-top: 8px; font-size: 11px; }
+.footerPaw { position: absolute; width: 70px; height: 70px; right: 5%; bottom: 15px; object-fit: contain; transform: rotate(15deg); }
+@media (max-width: 800px) {
+  .footer { gap: 28px; grid-template-columns: 1fr 1fr; }
+  .footerBrand { grid-column: 1 / -1; }
+}
+@media (max-width: 500px) {
+  .footer { padding: 34px 7% 20px; column-gap: 18px; }
+  .footer h2 { font-size: 10px; }
+  .footerNote { padding-right: 50px; font-size: 10px; }
+  .footerPaw { width: 48px; height: 48px; }
+}

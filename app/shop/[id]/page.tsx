@@ -1,0 +1,47 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import ShopNavbar from "../../../components/ShopNavbar";
+import ProductCard from "../../../components/ProductCard";
+import ProductGallery from "../../../components/ProductGallery";
+import ProductPurchase from "../../../components/ProductPurchase";
+import SeasonalBadge from "../../../components/SeasonalBadge";
+import { CHRISTMAS_HREF } from "../../../data/collections";
+import { products, effectivePrice, formatPrice, productPetLabel } from "../../../data/products";
+
+export function generateStaticParams() {
+  return products.map((product) => ({ id: product.id }));
+}
+
+export default async function ProductDetail({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const product = products.find((item) => item.id === id);
+  if (!product) notFound();
+  const related = products.filter((item) => item.id !== product.id && (item.category === product.category || item.petType === product.petType || item.collection && item.collection === product.collection)).sort((a, b) => Number(!!product.collection && b.collection === product.collection) - Number(!!product.collection && a.collection === product.collection)).slice(0, 3);
+  return (
+    <div className="min-h-screen bg-[#FFFBEB] text-[#1e1e1e] font-[family-name:var(--font-baloo2)]">
+      <ShopNavbar />
+      <main className="px-8 md:px-14 pb-24">
+        <nav aria-label="Breadcrumb" className="py-8 text-sm text-[#1e1e1e]/50"><Link href="/" className="hover:underline">Home</Link><span className="mx-2">/</span><Link href="/shop" className="hover:underline">Shop</Link><span className="mx-2">/</span>{product.name}</nav>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-16 items-start">
+          <ProductGallery key={product.id} name={product.name} photos={product.gallery} />
+          <div className="py-3">
+            {product.collection === "christmas" && <Link href={CHRISTMAS_HREF} className="mb-4 inline-flex flex-wrap items-center gap-3 text-xs"><SeasonalBadge /><span className="underline underline-offset-4">Christmas Collection ↗</span></Link>}
+            <p className="text-sm text-[#1e1e1e]/60">{product.category} · {productPetLabel(product)}</p>
+            <h1 className="font-[family-name:var(--font-pangolin)] font-bold text-4xl lg:text-5xl mt-3">{product.name}</h1>
+            {product.reviewCount > 0 ? <p className="mt-4 text-sm"><span className="text-[#FCCA59]">★</span> {product.rating.toFixed(1)} / 5 <span className="text-[#1e1e1e]/50">({product.reviewCount} reviews)</span></p> : <p className="mt-4 text-sm text-[#1e1e1e]/50">No reviews yet</p>}
+            <div className="flex items-center gap-4 mt-6"><span className="text-3xl font-bold text-[#00A77F]">{formatPrice(effectivePrice(product))}</span>{product.discountPrice !== undefined && <span className="line-through text-[#1e1e1e]/40">{formatPrice(product.price)}</span>}</div>
+            <p className="text-xs text-[#1e1e1e]/50 mt-2">Reference price in VND. Shipping not included.</p>
+            <p className="text-[#1e1e1e]/60 mt-6 leading-relaxed">{product.description}</p>
+            <ProductPurchase productId={product.id} />
+            <div className="mt-8 border-t border-[#1e1e1e]/10 pt-6"><h2 className="font-bold">Suitable For</h2><p className="text-sm text-[#1e1e1e]/60 mt-2">{product.supportedBreeds.join(", ")}</p></div>
+            <div className="mt-6"><h2 className="font-bold">Find the Right Fit</h2><p className="text-sm text-[#1e1e1e]/60 mt-2 leading-relaxed">{product.fit}</p></div>
+            <div className="mt-6"><h2 className="font-bold">Wear & Care</h2><p className="text-sm text-[#1e1e1e]/60 mt-2 leading-relaxed">{product.care}</p></div>
+            <Link href="/size-finder" className="mt-8 inline-flex items-center justify-center bg-[#00c896] text-white font-bold text-base px-8 py-3.5 rounded-full shadow-[4px_4px_0_rgba(0,0,0,0.15)] hover:shadow-[2px_2px_0_rgba(0,0,0,0.15)] hover:translate-y-[2px] hover:translate-x-[2px] transition-all">Size Finder →</Link>
+            <p className="text-xs text-[#1e1e1e]/50 mt-5">Comfort and fit come first at Pawshion. Read about our clothing size support on the <Link href="/about" className="underline">About Us</Link> page.</p>
+          </div>
+        </div>
+        {related.length > 0 && <section className="mt-20"><h2 className="font-[family-name:var(--font-pangolin)] text-3xl font-bold mb-8">You May Also Like</h2><div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">{related.map((item) => <ProductCard key={item.id} product={item} />)}</div></section>}
+      </main>
+    </div>
+  );
+}

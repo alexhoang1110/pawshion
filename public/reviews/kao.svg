@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <defs>
+    <linearGradient id="bg-kao" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E8F8F5"/>
+      <stop offset="100%" stop-color="#BCE7D0"/>
+    </linearGradient>
+    <clipPath id="circleClipKao">
+      <circle cx="50" cy="50" r="48"/>
+    </clipPath>
+  </defs>
+  <circle cx="50" cy="50" r="48" fill="url(#bg-kao)" stroke="#ffffff" stroke-width="3"/>
+  <g clip-path="url(#circleClipKao)">
+    <!-- Long dark cascading hair behind -->
+    <path d="M25 45 C20 70, 24 88, 26 98 L74 98 C76 88, 80 70, 75 45 C75 20, 25 20, 25 45 Z" fill="#221E1F"/>
+    <!-- Pastel ribbed top -->
+    <path d="M22 96 C24 76, 34 70, 50 70 C66 70, 76 76, 78 96 Z" fill="#00C896"/>
+    <!-- Neck -->
+    <rect x="44" y="52" width="12" height="18" fill="#FADBC8" rx="6"/>
+    <!-- Face -->
+    <ellipse cx="50" cy="45" rx="15" ry="18" fill="#FCE5D8"/>
+    <!-- Hair framing face -->
+    <path d="M31 38 C32 24, 68 24, 69 38 C68 52, 65 65, 62 76 C60 70, 63 48, 62 42 C56 36, 44 36, 38 42 C37 48, 40 70, 38 76 C35 65, 32 52, 31 38 Z" fill="#2A2426"/>
+    <!-- Soft arched eyebrows -->
+    <path d="M39 40 Q43 38 46 40" stroke="#1C1819" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+    <path d="M54 40 Q57 38 61 40" stroke="#1C1819" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+    <!-- Warm radiant eyes -->
+    <ellipse cx="43" cy="43.5" rx="2" ry="1.6" fill="#1C1819"/>
+    <ellipse cx="57" cy="43.5" rx="2" ry="1.6" fill="#1C1819"/>
+    <circle cx="43.5" cy="43" r="0.6" fill="#FFFFFF"/>
+    <circle cx="57.5" cy="43" r="0.6" fill="#FFFFFF"/>
+    <!-- Warm glowing smile -->
+    <path d="M46 54 Q50 58 54 54" stroke="#E26D5C" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+    <!-- Peach blush -->
+    <circle cx="38" cy="49" r="3.5" fill="#FFAB91" opacity="0.55"/>
+    <circle cx="62" cy="49" r="3.5" fill="#FFAB91" opacity="0.55"/>
+    <!-- Delicate gold dangle earrings -->
+    <circle cx="33" cy="49" r="1.5" fill="#F5C042"/>
+    <circle cx="67" cy="49" r="1.5" fill="#F5C042"/>
+  </g>
+  <!-- Mini Pet Badge (Kaitom the Coton de Tulear) -->
+  <g transform="translate(68, 68)">
+    <circle cx="12" cy="12" r="13" fill="#FFFFFF" stroke="#00C896" stroke-width="2"/>
+    <!-- Fluffy white Coton de Tulear head & ears -->
+    <circle cx="12" cy="12.5" r="7.5" fill="#FAFAFA"/>
+    <ellipse cx="6" cy="11" rx="2.8" ry="4.5" fill="#F0F0F0"/>
+    <ellipse cx="18" cy="11" rx="2.8" ry="4.5" fill="#F0F0F0"/>
+    <!-- Fluffy crown -->
+    <circle cx="12" cy="7.5" r="3" fill="#FFFFFF"/>
+    <!-- Black button eyes & nose -->
+    <circle cx="9.5" cy="11.5" r="1.1" fill="#1e1e1e"/>
+    <circle cx="14.5" cy="11.5" r="1.1" fill="#1e1e1e"/>
+    <ellipse cx="12" cy="13.8" rx="1.4" ry="1" fill="#1e1e1e"/>
+    <!-- Cute pink tongue -->
+    <path d="M11 15 Q12 16.5 13 15" stroke="#FF8A80" stroke-width="1.2" fill="#FF8A80"/>
+  </g>
+</svg>

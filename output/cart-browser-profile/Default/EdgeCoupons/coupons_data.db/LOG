@@ -1,0 +1,6 @@
+2026/11/10-22:27:04.457 574c Reusing MANIFEST D:\pawshion\output\cart-browser-profile\Default\EdgeCoupons/coupons_data.db/MANIFEST-000001
+2026/11/10-22:27:04.459 574c Recovering log #4
+2026/11/10-22:27:04.461 574c Reusing old log D:\pawshion\output\cart-browser-profile\Default\EdgeCoupons/coupons_data.db/000004.log 
+2026/11/10-22:27:04.591 3f94 Level-0 table #8: started
+2026/11/10-22:27:04.594 3f94 Level-0 table #8: 683376 bytes OK
+2026/11/10-22:27:04.597 3f94 Delete type=0 #4

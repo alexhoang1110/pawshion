@@ -1,0 +1,35 @@
+2026-11-10 15:21:13.749: [INFO] CurrentProfilePath: D:\pawshion\output\shop-visual-profile\Default
+2026-11-10 15:21:13.749: [INFO] Profiles total count: 1
+2026-11-10 15:21:13.749: [INFO] Profile: name=Profile 1 path=D:\pawshion\output\shop-visual-profile\Default lastActive=null
+2026-11-10 15:21:13.749: [INFO] LastUsedProfileDir: D:\pawshion\output\shop-visual-profile\Default
+2026-11-10 15:21:13.749: [INFO] VisibilityChanged: 0
+2026-11-10 15:21:13.785: [INFO] BookmarkNodeAdded, ABU: 0
+2026-11-10 15:21:13.785: [INFO] BookmarkNodeAdded, ABU: 0
+2026-11-10 15:21:13.785: [INFO] BookmarkNodeAdded, ABU: 0
+2026-11-10 15:21:13.785: [INFO] OnDoneLoading sync enabled: 0
+2026-11-10 15:21:13.785: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-11-10 15:21:13.785: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-11-10 15:21:13.785: [INFO] BookmarksSnapshot Startup total=6 bar=6 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-11-10 15:21:13.791: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 3
+2026-11-10 15:21:13.810: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 3
+2026-11-10 15:21:13.855: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 3
+2026-11-10 15:21:16.040: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 3
+2026-11-10 15:21:16.044: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 3
+2026-11-10 15:21:16.047: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 3
+2026-11-10 15:21:16.052: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 3
+2026-11-10 15:21:16.053: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 3
+2026-11-10 15:21:16.054: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 3
+2026-11-10 15:21:16.057: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 5
+2026-11-10 15:21:16.059: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 5
+2026-11-10 15:21:16.892: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 5
+2026-11-10 15:21:16.912: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 5
+2026-11-10 15:21:17.111: [INFO] BookmarkNodeAdded, ABU: 0
+2026-11-10 15:21:17.112: [INFO] BookmarkNodeAdded, ABU: 0
+2026-11-10 15:21:17.112: [INFO] BookmarkNodeAdded, ABU: 0
+2026-11-10 15:21:17.695: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 5
+2026-11-10 15:21:18.410: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 5
+2026-11-10 15:21:18.413: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 6
+2026-11-10 15:21:18.417: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 6
+2026-11-10 15:21:20.708: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 6
+2026-11-10 15:21:20.711: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 6
+2026-11-10 15:21:20.914: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 6

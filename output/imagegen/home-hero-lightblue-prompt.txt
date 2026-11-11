@@ -1,0 +1,6 @@
+Mode: built-in image_gen edit
+Source: public/home-hero-pawshion.png
+Saved asset: public/home-hero-lightblue.png (1254 x 1254)
+
+Final prompt:
+Use case: precise-object-edit. Edit target: public/home-hero-pawshion.png. Replace ONLY the dark teal photographic background with a soft light blue studio background, approximately #BDE0FE, with subtle natural tonal variation. Keep the dog, fine fur edges, exact pose, green and white knitted sweater, white shirt, teal oval badge with orange lowercase text "pawshion", shadows on the subject, lighting, square framing and crop unchanged. No added objects or text. Preserve source resolution or higher.

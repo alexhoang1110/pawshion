@@ -1,0 +1,147 @@
+{
+  "tool": "Built-in image_gen",
+  "date": "2026-11-10",
+  "edits": [
+    {
+      "id": "large-dog-mesh",
+      "source": "/products/large-dog-mesh.jpg",
+      "target": "/products/large-dog-mesh-clean.png",
+      "prompt": "Use case: background-extraction. Extract only the golden retriever and its existing shirt; remove room, seller logos, advertising and phone numbers. Preserve pose, fur, garment colors and physical garment printing. Transparent alpha background."
+    },
+    {
+      "id": "large-dog-orange",
+      "source": "/products/large-dog-orange.jpg",
+      "target": "/products/large-dog-orange-clean.png",
+      "prompt": "Use case: background-extraction. Edit target: the supplied product photograph. Keep only the single golden retriever wearing the exact orange hooded 75 shirt. Preserve the dog pose, anatomy, fur, orange garment and physical white print on the garment. Remove ALL seller/shop logos, repeated watermarks, website names, advertising text, phone numbers and corner badges, including any overlays crossing the subject; reconstruct affected small areas naturally. Preserve exact physical product design and colors, do not invent features or new objects. Genuine text printed on the garment itself is not an overlay and must stay. Clean photorealistic product cutout with actual transparent alpha background, no scene, no ground, no border, no new logo, no captions. Center full isolated subject with a little transparent margin.",
+      "generatedPath": "C:\\Users\\alexh\\.codex\\generated_images\\01a1c412-36e0-7260-b11b-d32e454731d1\\exec-50a54b1a-5e76-4c78-8ea3-4f3fa6fa99bf.png"
+    },
+    {
+      "id": "large-dog-newyork",
+      "source": "/products/large-dog-newyork.jpg",
+      "target": "/products/large-dog-newyork-clean.png",
+      "prompt": "Use case: background-extraction. Edit target: the supplied product photograph. Keep only the single golden retriever wearing the exact red NEW YORK shirt. Preserve the dog pose, anatomy, fur, red garment and physical white print on the garment. Remove ALL seller/shop logos, repeated watermarks, website names, advertising text, phone numbers and corner badges, including any overlays crossing the subject; reconstruct affected small areas naturally. Preserve exact physical product design and colors, do not invent features or new objects. Genuine text printed on the garment itself is not an overlay and must stay. Clean photorealistic product cutout with actual transparent alpha background, no scene, no ground, no border, no new logo, no captions. Center full isolated subject with a little transparent margin.",
+      "generatedPath": "C:\\Users\\alexh\\.codex\\generated_images\\01a1c412-36e0-7260-b11b-d32e454731d1\\exec-6175b350-6ac1-4b52-b49a-bc1b25a2b178.png"
+    },
+    {
+      "id": "rabbit-outfit-one",
+      "source": "/products/rabbit-outfit-one.png",
+      "target": "/products/rabbit-outfit-one-clean-v2.png",
+      "prompt": "Use case: background-extraction. Edit target: the supplied product photograph. Keep only the single white rabbit wearing its exact pink floral dress and its attached lead. Remove the lawn, other background, banners and advertising. Preserve the rabbit, its pose, fur, ears, dress floral pattern, and attached straps exactly. Remove ALL seller/shop logos, repeated watermarks, website names, advertising text, phone numbers and corner badges, including any overlays crossing the subject; reconstruct affected small areas naturally. Preserve exact physical product design and colors, do not invent features or new objects. Genuine text printed on the garment itself is not an overlay and must stay. Clean photorealistic product cutout with actual transparent alpha background, no scene, no ground, no border, no new logo, no captions. Center full isolated subject with a little transparent margin.",
+      "generatedPath": "C:\\Users\\alexh\\.codex\\generated_images\\01a1c412-36e0-7260-b11b-d32e454731d1\\exec-fc3bb96b-5136-4a05-b6dc-be4c59828d94.png",
+      "refinement": {
+        "prompt": "Use case: background-extraction. This input is an already extracted catalog subject with an unwanted blurry luminous halo around its boundary. Remove ONLY that soft halo and all residual background pixels. Preserve the subject itself exactly: identical geometry, colors, material, details and pose. Return a SQUARE 1:1 composition with the complete subject centered and comfortable empty margin, on a genuinely fully transparent alpha background. Outside the hard physical silhouette the alpha must be exactly zero except fine antialiased edge pixels. NO glow, NO aura, NO fog, NO vignette, NO blur around edges, NO shadow, NO ground, NO gradient backdrop. This is a precise clean cutout, not a relit scene. Do not restore or add any logo or text.",
+        "input": "D:/pawshion/public/products/rabbit-outfit-one-clean.png",
+        "generatedPath": "C:\\Users\\alexh\\.codex\\generated_images\\01a1c412-36e0-7260-b11b-d32e454731d1\\exec-6036c50a-8a34-4702-9275-398aaea09f23.png"
+      }
+    },
+    {
+      "id": "rabbit-outfit-two",
+      "source": "/products/rabbit-outfit-two.png",
+      "target": "/products/rabbit-outfit-two-clean.png",
+      "prompt": "Use case: background-extraction. Edit target: the supplied product photograph. Keep only the main white rabbit wearing the blue school-style dress with the existing yellow hat, pictured at left. Preserve that single rabbit and the actual clothes and attached lead it is wearing. Remove all smaller inset product photos, collage panels, unattached accessory illustrations, text, advertising, and background. Preserve exact blue dress design, yellow hat and realistic rabbit anatomy. Remove ALL seller/shop logos, repeated watermarks, website names, advertising text, phone numbers and corner badges, including any overlays crossing the subject; reconstruct affected small areas naturally. Preserve exact physical product design and colors, do not invent features or new objects. Genuine text printed on the garment itself is not an overlay and must stay. Clean photorealistic product cutout with actual transparent alpha background, no scene, no ground, no border, no new logo, no captions. Center full isolated subject with a little transparent margin.",
+      "generatedPath": "C:\\Users\\alexh\\.codex\\generated_images\\01a1c412-36e0-7260-b11b-d32e454731d1\\exec-4c2bd965-fbc7-47ff-81e3-bcdefc0d715c.png"
+    },
+    {
+      "id": "rabbit-outfit-three",
+      "source": "/products/rabbit-outfit-three.jpg",
+      "target": "/products/rabbit-outfit-three-clean.png",
+      "prompt": "Use case: background-extraction. Edit target: supplied product photograph. Extract only the single white rabbit wearing the blue tweed-like dress with white petal skirt, as pictured at right. Remove the pink backdrop, small inset clothing variants and all collage objects. Keep that rabbit's face, ears, pose, fur and the exact worn garment design. Remove ALL shop logos, site addresses, phone-number watermarks, repeated advertising overlays and captions, including markings crossing the subject. Preserve exact product design, realistic geometry, original colors and natural texture; restore the small obscured regions naturally. No invented extra parts. Photorealistic isolated catalog cutout centered with a little transparent padding. Actual transparent alpha background, no ground, no frames, no promotional text or new branding.",
+      "generatedPath": "C:\\Users\\alexh\\.codex\\generated_images\\01a1c412-36e0-7260-b11b-d32e454731d1\\exec-09a0ff29-f77b-457d-b206-535f6d5c60e2.png"
+    },
+    {
+      "id": "hay-rack",
+      "source": "/products/hay-rack.jpg",
+      "target": "/products/hay-rack-clean.png",
+      "prompt": "Use case: background-extraction. Edit target: supplied product photograph. Extract only the green hay rack at the lower right. Preserve its exact bear-shaped plastic backplate, metal vertical bars and proportions. Remove the pink and blue alternative racks, all display blocks, props and background. The green rack is the only subject. Remove ALL shop logos, site addresses, phone-number watermarks, repeated advertising overlays and captions, including markings crossing the subject. Preserve exact product design, realistic geometry, original colors and natural texture; restore the small obscured regions naturally. No invented extra parts. Photorealistic isolated catalog cutout centered with a little transparent padding. Actual transparent alpha background, no ground, no frames, no promotional text or new branding.",
+      "generatedPath": "C:\\Users\\alexh\\.codex\\generated_images\\01a1c412-36e0-7260-b11b-d32e454731d1\\exec-0cd43bb4-4e8c-438a-bc23-4077ad907aa6.png"
+    },
+    {
+      "id": "carrot-bowl",
+      "source": "/products/carrot-bowl.jpg",
+      "target": "/products/carrot-bowl-clean.png",
+      "prompt": "Use case: background-extraction. Edit target: supplied product photograph. Extract one single large round white ceramic carrot-pattern food bowl with orange interior at lower right. Preserve that exact round bowl, its perspective, orange glazed interior and the physical carrot motif on its side. Remove all other alternative bowls and background. Reconstruct only areas obscured by seller watermarks. Do not add food or pets. Remove ALL shop logos, site addresses, phone-number watermarks, repeated advertising overlays and captions, including markings crossing the subject. Preserve exact product design, realistic geometry, original colors and natural texture; restore the small obscured regions naturally. No invented extra parts. Photorealistic isolated catalog cutout centered with a little transparent padding. Actual transparent alpha background, no ground, no frames, no promotional text or new branding.",
+      "generatedPath": "C:\\Users\\alexh\\.codex\\generated_images\\01a1c412-36e0-7260-b11b-d32e454731d1\\exec-ae361840-e7a0-40db-9b93-f2da345b6b83.png"
+    },
+    {
+      "id": "small-pet-bottle",
+      "source": "/products/small-pet-bottle.jpg",
+      "target": "/products/small-pet-bottle-clean.png",
+      "prompt": "Use case: background-extraction. Edit target: supplied product photograph. Extract only the single green-capped pet water bottle, second from left, including its transparent cylindrical body, green cap, green mounting bracket and metal drinking nozzle. Keep its exact construction and proportions. Remove the other blue, yellow and pink bottle variants and all background, text and seller logos. No new objects. Remove ALL shop logos, site addresses, phone-number watermarks, repeated advertising overlays and captions, including markings crossing the subject. Preserve exact product design, realistic geometry, original colors and natural texture; restore the small obscured regions naturally. No invented extra parts. Photorealistic isolated catalog cutout centered with a little transparent padding. Actual transparent alpha background, no ground, no frames, no promotional text or new branding.",
+      "generatedPath": "C:\\Users\\alexh\\.codex\\generated_images\\01a1c412-36e0-7260-b11b-d32e454731d1\\exec-74916097-a0e2-4aae-89f4-709a31b8d6c2.png"
+    },
+    {
+      "id": "small-pet-house",
+      "source": "/products/small-pet-house.jpg",
+      "target": "/products/small-pet-house-clean.png",
+      "prompt": "Use case: background-extraction. Edit target: supplied product photograph. Keep only the wooden small-pet house including its bark roof, front opening, wooden front platform, and the single small white-and-black pet visible within its opening. Remove cage bars, room background, website/shop watermarks, logos, and all red dimension arrows, lines and measurement captions from the house. Preserve real wood grain, construction, proportions and the pet's natural appearance. Do not add doors or decoration. Remove all seller logos, repeated watermarks, phone numbers, website names and advertising, reconstructing the small covered areas naturally. Preserve the exact physical product design and proportions; do not change colors or invent features. Photorealistic isolated cutout, actual transparent alpha background, center subject with clean edges and a little transparent padding. No scene, no ground, no frame, no new text or logos.",
+      "generatedPath": "C:\\Users\\alexh\\.codex\\generated_images\\01a1c412-36e0-7260-b11b-d32e454731d1\\exec-801c0ec3-2277-4028-aca0-50cbe79e6f60.png"
+    },
+    {
+      "id": "hamster-bowl",
+      "source": "/products/hamster-bowl.png",
+      "target": "/products/hamster-bowl-clean.png",
+      "prompt": "Use case: background-extraction. Edit target: supplied product photograph. Keep only the single central hamster eating from the green round plastic bowl and that green bowl. Preserve that hamster pose, fur, bowl shape and visible food. Remove all pink and blue alternate bowls, green textured background, small decorative hamster stickers around the edges, shop logo and captions. Do not add more pets. Remove all seller logos, repeated watermarks, phone numbers, website names and advertising, reconstructing the small covered areas naturally. Preserve the exact physical product design and proportions; do not change colors or invent features. Photorealistic isolated cutout, actual transparent alpha background, center subject with clean edges and a little transparent padding. No scene, no ground, no frame, no new text or logos.",
+      "generatedPath": "C:\\Users\\alexh\\.codex\\generated_images\\01a1c412-36e0-7260-b11b-d32e454731d1\\exec-53c471e9-aa9c-48b1-878c-c2c0bef8856c.png"
+    },
+    {
+      "id": "hamster-bottle",
+      "source": "/products/hamster-bottle.png",
+      "target": "/products/hamster-bottle-clean-v2.png",
+      "prompt": "Use case: background-extraction. Edit target: supplied product photograph. Keep only the single blue-capped hamster water bottle at right, including its clear cylinder, blue cap and blue mounting bracket, and metal drinking nozzle. Preserve exact geometry, scale and realistic materials. Remove the hand, other pink/green/yellow bottle variants, all hamster stickers, shop logo and background. Remove any advertising text printed as overlay, but retain functional product parts. Remove all seller logos, repeated watermarks, phone numbers, website names and advertising, reconstructing the small covered areas naturally. Preserve the exact physical product design and proportions; do not change colors or invent features. Photorealistic isolated cutout, actual transparent alpha background, center subject with clean edges and a little transparent padding. No scene, no ground, no frame, no new text or logos.",
+      "generatedPath": "C:\\Users\\alexh\\.codex\\generated_images\\01a1c412-36e0-7260-b11b-d32e454731d1\\exec-aa48caee-ffee-47ba-906c-d41f8ab8a15a.png",
+      "refinement": {
+        "prompt": "Use case: background-extraction. This input is an already extracted catalog subject with an unwanted blurry luminous halo around its boundary. Remove ONLY that soft halo and all residual background pixels. Preserve the subject itself exactly: identical geometry, colors, material, details and pose. Return a SQUARE 1:1 composition with the complete subject centered and comfortable empty margin, on a genuinely fully transparent alpha background. Outside the hard physical silhouette the alpha must be exactly zero except fine antialiased edge pixels. NO glow, NO aura, NO fog, NO vignette, NO blur around edges, NO shadow, NO ground, NO gradient backdrop. This is a precise clean cutout, not a relit scene. Do not restore or add any logo or text.",
+        "input": "D:/pawshion/public/products/hamster-bottle-clean.png",
+        "generatedPath": "C:\\Users\\alexh\\.codex\\generated_images\\01a1c412-36e0-7260-b11b-d32e454731d1\\exec-c5eec1cf-5bb3-4b5f-b3f6-55c8a19216f2.png"
+      }
+    },
+    {
+      "id": "hamster-house",
+      "source": "/products/hamster-house.png",
+      "target": "/products/hamster-house-clean-v2.png",
+      "prompt": "Use case: background-extraction. Edit target: supplied product photograph. Extract only the single natural wood cabin at the upper left of this collage, with its flat small roof and front round doorway and single white hamster inside that doorway. Preserve its actual wood texture and construction and hamster appearance. Remove all other wooden house variants, other hamsters, collage background, shop logos and repeated watermark overlays. Do not invent decoration. Remove all seller logos, repeated watermarks, phone numbers, website names and advertising, reconstructing the small covered areas naturally. Preserve the exact physical product design and proportions; do not change colors or invent features. Photorealistic isolated cutout, actual transparent alpha background, center subject with clean edges and a little transparent padding. No scene, no ground, no frame, no new text or logos.",
+      "generatedPath": "C:\\Users\\alexh\\.codex\\generated_images\\01a1c412-36e0-7260-b11b-d32e454731d1\\exec-40b4402f-beb6-4ec4-a80b-e1598e584663.png",
+      "refinement": {
+        "prompt": "Use case: background-extraction. This input is an already extracted catalog subject with an unwanted blurry luminous halo around its boundary. Remove ONLY that soft halo and all residual background pixels. Preserve the subject itself exactly: identical geometry, colors, material, details and pose. Return a SQUARE 1:1 composition with the complete subject centered and comfortable empty margin, on a genuinely fully transparent alpha background. Outside the hard physical silhouette the alpha must be exactly zero except fine antialiased edge pixels. NO glow, NO aura, NO fog, NO vignette, NO blur around edges, NO shadow, NO ground, NO gradient backdrop. This is a precise clean cutout, not a relit scene. Do not restore or add any logo or text.",
+        "input": "D:/pawshion/public/products/hamster-house-clean.png",
+        "generatedPath": "C:\\Users\\alexh\\.codex\\generated_images\\01a1c412-36e0-7260-b11b-d32e454731d1\\exec-8e801748-6dce-4370-8c08-52d46ba3eb85.png"
+      }
+    },
+    {
+      "id": "bird-bowl",
+      "source": "/products/bird-bowl.jpg",
+      "target": "/products/bird-bowl-clean-v2.png",
+      "prompt": "Use case: background-extraction. Edit target: supplied catalog photograph. Keep only the stainless-steel bird feeding bowl and its metal support ring, mounting plate, screw, washer and nut. Preserve metal shape, reflections and exact construction. Remove the cage bars and scene background, and remove the CAIYA advertising label at the upper left. No birds or added objects. Remove every remaining seller logo, watermark, phone number and promotional caption. Preserve original product design and realistic geometry. Clean photorealistic product extraction, centered with a little transparent padding. Actual transparent alpha background, no scene, no floor, no frame, no new branding, no text.",
+      "generatedPath": "C:\\Users\\alexh\\.codex\\generated_images\\01a1c412-36e0-7260-b11b-d32e454731d1\\exec-47c9a0be-647a-470a-9e73-07ff33f2e1c7.png",
+      "refinement": {
+        "prompt": "Use case: background-extraction. This input is an already extracted catalog subject with an unwanted blurry luminous halo around its boundary. Remove ONLY that soft halo and all residual background pixels. Preserve the subject itself exactly: identical geometry, colors, material, details and pose. Return a SQUARE 1:1 composition with the complete subject centered and comfortable empty margin, on a genuinely fully transparent alpha background. Outside the hard physical silhouette the alpha must be exactly zero except fine antialiased edge pixels. NO glow, NO aura, NO fog, NO vignette, NO blur around edges, NO shadow, NO ground, NO gradient backdrop. This is a precise clean cutout, not a relit scene. Do not restore or add any logo or text.",
+        "input": "D:/pawshion/public/products/bird-bowl-clean.png",
+        "generatedPath": "C:\\Users\\alexh\\.codex\\generated_images\\01a1c412-36e0-7260-b11b-d32e454731d1\\exec-2e7f66a0-ac4a-4658-9583-105c03ad1703.png"
+      }
+    },
+    {
+      "id": "reptile-hide",
+      "source": "/products/reptile-hide.jpg",
+      "target": "/products/reptile-hide-clean-v2.png",
+      "prompt": "Use case: background-extraction. Edit target: supplied catalog photograph. Keep only the black reptile hide with the terracotta-colored rectangular dish seated on top. Remove the hand, street scene, all background and repeated shop/website watermark text crossing the item. Preserve the exact black hide shape, entrance cutout, plastic surface, dish shape and original perspective. Reconstruct only tiny areas covered by watermark text; no reptiles or added props. Remove every remaining seller logo, watermark, phone number and promotional caption. Preserve original product design and realistic geometry. Clean photorealistic product extraction, centered with a little transparent padding. Actual transparent alpha background, no scene, no floor, no frame, no new branding, no text.",
+      "generatedPath": "C:\\Users\\alexh\\.codex\\generated_images\\01a1c412-36e0-7260-b11b-d32e454731d1\\exec-12aa4573-406d-49f2-aad3-4983b6495bf2.png",
+      "refinement": {
+        "prompt": "Use case: background-extraction. This input is an already extracted catalog subject with an unwanted blurry luminous halo around its boundary. Remove ONLY that soft halo and all residual background pixels. Preserve the subject itself exactly: identical geometry, colors, material, details and pose. Return a SQUARE 1:1 composition with the complete subject centered and comfortable empty margin, on a genuinely fully transparent alpha background. Outside the hard physical silhouette the alpha must be exactly zero except fine antialiased edge pixels. NO glow, NO aura, NO fog, NO vignette, NO blur around edges, NO shadow, NO ground, NO gradient backdrop. This is a precise clean cutout, not a relit scene. Do not restore or add any logo or text.",
+        "input": "D:/pawshion/public/products/reptile-hide-clean.png",
+        "generatedPath": "C:\\Users\\alexh\\.codex\\generated_images\\01a1c412-36e0-7260-b11b-d32e454731d1\\exec-9af31770-09f0-45ed-a11d-fb206e5361df.png"
+      }
+    },
+    {
+      "id": "reptile-rock-hide",
+      "source": "/products/reptile-rock-hide.jpg",
+      "target": "/products/reptile-rock-hide-clean-v2.png",
+      "prompt": "Use case: background-extraction. Edit target: supplied catalog photograph. Keep only the single dark green and gray artificial rock hide with its arched front doorway. Remove the terrarium, loose leaves, branches, plants, ground and background. Remove the shop logo and watermark crossing the rock. Preserve the exact rock cave silhouette, texture, opening and colors. The cave interior stays naturally dark; the area around the rock must be transparent. No reptiles or added objects. Remove every remaining seller logo, watermark, phone number and promotional caption. Preserve original product design and realistic geometry. Clean photorealistic product extraction, centered with a little transparent padding. Actual transparent alpha background, no scene, no floor, no frame, no new branding, no text.",
+      "generatedPath": "C:\\Users\\alexh\\.codex\\generated_images\\01a1c412-36e0-7260-b11b-d32e454731d1\\exec-7c4addca-792c-4881-9e93-d15bf105613e.png",
+      "refinement": {
+        "prompt": "Use case: background-extraction. This input is an already extracted catalog subject with an unwanted blurry luminous halo around its boundary. Remove ONLY that soft halo and all residual background pixels. Preserve the subject itself exactly: identical geometry, colors, material, details and pose. Return a SQUARE 1:1 composition with the complete subject centered and comfortable empty margin, on a genuinely fully transparent alpha background. Outside the hard physical silhouette the alpha must be exactly zero except fine antialiased edge pixels. NO glow, NO aura, NO fog, NO vignette, NO blur around edges, NO shadow, NO ground, NO gradient backdrop. This is a precise clean cutout, not a relit scene. Do not restore or add any logo or text.",
+        "input": "D:/pawshion/public/products/reptile-rock-hide-clean.png",
+        "generatedPath": "C:\\Users\\alexh\\.codex\\generated_images\\01a1c412-36e0-7260-b11b-d32e454731d1\\exec-61dac029-9515-4a3b-96cc-80b72864e187.png"
+      }
+    }
+  ]
+}

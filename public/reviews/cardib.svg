@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <defs>
+    <linearGradient id="bg-cardi" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E1F5FE"/>
+      <stop offset="100%" stop-color="#A8DADC"/>
+    </linearGradient>
+    <clipPath id="circleClipCardi">
+      <circle cx="50" cy="50" r="48"/>
+    </clipPath>
+  </defs>
+  <circle cx="50" cy="50" r="48" fill="url(#bg-cardi)" stroke="#ffffff" stroke-width="3"/>
+  <g clip-path="url(#circleClipCardi)">
+    <!-- High Glam Hair Updo -->
+    <circle cx="50" cy="24" r="18" fill="#1F1B24"/>
+    <!-- Outfit: Luxury faux fur / metallic jacket -->
+    <path d="M18 96 C20 74, 30 68, 50 68 C70 68, 80 74, 82 96 Z" fill="#6A0572"/>
+    <!-- Neck -->
+    <rect x="43" y="50" width="14" height="20" fill="#BA805E" rx="6"/>
+    <!-- Face -->
+    <ellipse cx="50" cy="44" rx="16" ry="18" fill="#CD916E"/>
+    <!-- Front Hair line & contour -->
+    <path d="M33 36 C34 24, 66 24, 67 36 C66 45, 64 55, 64 55 C63 42, 58 35, 50 35 C42 35, 37 42, 36 55 C36 55, 34 45, 33 36 Z" fill="#292330"/>
+    <!-- Bold Glam Eyebrows -->
+    <path d="M38 39 Q43 36 46 39" stroke="#120E16" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+    <path d="M54 39 Q57 36 62 39" stroke="#120E16" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+    <!-- Iconic Winged Lashes & Eyes -->
+    <path d="M37 42 Q42 40 46 43" stroke="#120E16" stroke-width="2.2" fill="none"/>
+    <path d="M54 43 Q58 40 63 42" stroke="#120E16" stroke-width="2.2" fill="none"/>
+    <ellipse cx="42" cy="43" rx="1.8" ry="1.5" fill="#3D2619"/>
+    <ellipse cx="58" cy="43" rx="1.8" ry="1.5" fill="#3D2619"/>
+    <!-- Statement Glossy Glam Lips -->
+    <ellipse cx="50" cy="54" rx="5" ry="2.5" fill="#C2185B"/>
+    <path d="M46 54 Q50 56 54 54" stroke="#880E4F" stroke-width="1.2" fill="none"/>
+    <!-- Oversized Gold Hoops -->
+    <ellipse cx="31" cy="49" rx="3" ry="5" fill="none" stroke="#F5C042" stroke-width="2"/>
+    <ellipse cx="69" cy="49" rx="3" ry="5" fill="none" stroke="#F5C042" stroke-width="2"/>
+    <!-- Diamond necklace -->
+    <path d="M43 65 Q50 70 57 65" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="1 2" fill="none"/>
+  </g>
+  <!-- Mini Pet Badge (Fluffy Pomeranian) -->
+  <g transform="translate(68, 68)">
+    <circle cx="12" cy="12" r="13" fill="#FFFFFF" stroke="#6A0572" stroke-width="2"/>
+    <!-- Extra fluffy white pom face -->
+    <circle cx="12" cy="12" r="8" fill="#F8F9FA"/>
+    <circle cx="6" cy="8" r="3.5" fill="#F8F9FA"/>
+    <circle cx="18" cy="8" r="3.5" fill="#F8F9FA"/>
+    <circle cx="10" cy="11" r="1.2" fill="#1e1e1e"/>
+    <circle cx="14" cy="11" r="1.2" fill="#1e1e1e"/>
+    <ellipse cx="12" cy="13.5" rx="1.5" ry="1" fill="#1e1e1e"/>
+    <!-- Tiny pink bow on pet -->
+    <polygon points="9,6 15,6 12,8" fill="#FF4081"/>
+  </g>
+</svg>

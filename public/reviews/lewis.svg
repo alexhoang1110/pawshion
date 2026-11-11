@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <defs>
+    <linearGradient id="bg-lewis" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E0F7FA"/>
+      <stop offset="100%" stop-color="#80DEEA"/>
+    </linearGradient>
+    <clipPath id="circleClipLewis">
+      <circle cx="50" cy="50" r="48"/>
+    </clipPath>
+  </defs>
+  <circle cx="50" cy="50" r="48" fill="url(#bg-lewis)" stroke="#ffffff" stroke-width="3"/>
+  <g clip-path="url(#circleClipLewis)">
+    <!-- Racing paddock jacket / polo -->
+    <path d="M18 96 C20 76, 30 68, 50 68 C70 68, 80 76, 82 96 Z" fill="#1e1e1e"/>
+    <path d="M42 68 L50 82 L58 68 Z" fill="#00A19B"/>
+    <!-- Neck -->
+    <rect x="43" y="50" width="14" height="20" fill="#B27A56" rx="5"/>
+    <!-- Face -->
+    <ellipse cx="50" cy="44" rx="16" ry="18" fill="#C68962"/>
+    <!-- Braided hair / braids detail -->
+    <path d="M30 38 C30 22, 42 16, 50 16 C58 16, 70 22, 70 38 C70 42, 68 46, 68 46 C67 30, 60 22, 50 22 C40 22, 33 30, 32 46 C32 46, 30 42, 30 38 Z" fill="#1A1817"/>
+    <!-- Braids hanging down -->
+    <path d="M32 36 L30 54 M35 34 L33 56 M65 34 L67 56 M68 36 L70 54" stroke="#1A1817" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- Neat stylish beard / goatee -->
+    <path d="M40 52 C42 62, 58 62, 60 52 C58 56, 42 56, 40 52 Z" fill="#1A1817"/>
+    <!-- Tinted Cool Sunglasses / Eyes -->
+    <rect x="36" y="38" width="12" height="7" rx="2" fill="#1e1e1e"/>
+    <rect x="52" y="38" width="12" height="7" rx="2" fill="#1e1e1e"/>
+    <line x1="47" y1="41" x2="53" y2="41" stroke="#F5C042" stroke-width="1.8"/>
+    <!-- Diamond stud earring -->
+    <polygon points="32,48 33.5,49.5 32,51 30.5,49.5" fill="#FFFFFF"/>
+    <!-- Confident warm grin -->
+    <path d="M46 54 Q50 57 54 54" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+  <!-- Mini Pet Badge (Roscoe Bulldog) -->
+  <g transform="translate(68, 68)">
+    <circle cx="12" cy="12" r="13" fill="#FFFFFF" stroke="#1e1e1e" stroke-width="2"/>
+    <!-- Bulldog face -->
+    <ellipse cx="12" cy="13" rx="8" ry="7" fill="#C59B76"/>
+    <path d="M6 9 C5 7, 7 6, 8 7 Z" fill="#8D5B4C"/>
+    <path d="M18 9 C19 7, 17 6, 16 7 Z" fill="#8D5B4C"/>
+    <!-- Jowls / Wrinkles -->
+    <ellipse cx="10" cy="15" rx="2.5" ry="2" fill="#FFFFFF"/>
+    <ellipse cx="14" cy="15" rx="2.5" ry="2" fill="#FFFFFF"/>
+    <ellipse cx="12" cy="13.5" rx="2" ry="1.5" fill="#1e1e1e"/>
+    <circle cx="9" cy="11.5" r="1" fill="#1e1e1e"/>
+    <circle cx="15" cy="11.5" r="1" fill="#1e1e1e"/>
+  </g>
+</svg>

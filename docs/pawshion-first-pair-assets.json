@@ -1,0 +1,33 @@
+{
+  "tool": "Built-in image_gen",
+  "assets": [
+    {
+      "file": "/products/rainbow-knit-product.png",
+      "reference": "D:/pawshion/public/PET HAMPTON SWEATER _ CABANA STRIPE MULTI - L.jpg",
+      "prompt": "Use case: product-mockup. Create an isolated product-only photograph of the exact dog knitted sweater in the reference, with no dog. Show the complete empty sweater neatly arranged in a natural three-quarter catalog view. Preserve its exact multicolor stripe layout, cyan/red torso and left sleeve, green/black alternate sleeve, orange ribbed high collar with green button placket, ribbed cuffs, fine knit texture and pet-garment cut. Openings are hollow fabric openings with no animal, mannequin, hanger or stand. Do not redesign the clothing. Photorealistic sharp catalog image. SQUARE 1:1 canvas, full subject centered with a little empty margin. Genuinely transparent alpha background: zero-alpha outside silhouette except fine antialiasing. NO floor, scene, vignette, glow, halo or surrounding shadow. No added text, brand logo, advertising or watermark.",
+      "tool": "Built-in image_gen",
+      "generatedPath": "C:\\Users\\alexh\\.codex\\generated_images\\01a1c412-36e0-7260-b11b-d32e454731d1\\exec-6be81a72-480d-4c99-bd26-5b17fa9bfbac.png"
+    },
+    {
+      "file": "/products/rainbow-knit-worn.png",
+      "reference": "D:/pawshion/public/PET HAMPTON SWEATER _ CABANA STRIPE MULTI - L.jpg",
+      "prompt": "Use case: background-extraction. Extract only the exact gray-and-white sighthound wearing its exact colorful knitted sweater from the reference. Preserve the animal identity, seated pose, anatomy, fur, ears, paws, and sweater stripe colors, knit texture, orange high collar, sleeve construction and buttons exactly. Remove the entire cream studio background and floor; do not add anything. Photorealistic sharp catalog image. SQUARE 1:1 canvas, full subject centered with a little empty margin. Genuinely transparent alpha background: zero-alpha outside silhouette except fine antialiasing. NO floor, scene, vignette, glow, halo or surrounding shadow. No added text, brand logo, advertising or watermark.",
+      "tool": "Built-in image_gen",
+      "generatedPath": "C:\\Users\\alexh\\.codex\\generated_images\\01a1c412-36e0-7260-b11b-d32e454731d1\\exec-7e75c266-1570-4e49-9d96-323091436bbe.png"
+    },
+    {
+      "file": "/products/colorpop-hoodie-product.png",
+      "reference": "D:/pawshion/public/PETSIN Moletom Colorblock para Cachorros - Moletom Ousado e Quente para Cachorros; Projetado para Aventuras de Outono e Inverno, Passeios Festivos, Reuniões Familiares, Exercícios Diários e Conforto Estiloso_.jpg",
+      "prompt": "Use case: product-mockup. Create an isolated product-only photograph of the exact pet hoodie in the reference, with no cat. Show the complete empty hoodie neatly arranged in a natural three-quarter catalog view. Preserve the exact blue body, yellow foreleg sleeves, red hood, ribbed cuffs and hem, stitching and pet-garment cut. Openings are hollow fabric openings with no animal, mannequin, hanger or stand. No redesign or extra accessories. Photorealistic sharp catalog image. SQUARE 1:1 canvas, full subject centered with a little empty margin. Genuinely transparent alpha background: zero-alpha outside silhouette except fine antialiasing. NO floor, scene, vignette, glow, halo or surrounding shadow. No added text, brand logo, advertising or watermark.",
+      "tool": "Built-in image_gen",
+      "generatedPath": "C:\\Users\\alexh\\.codex\\generated_images\\01a1c412-36e0-7260-b11b-d32e454731d1\\exec-94dd4e50-021b-46b5-ad8e-32593380b419.png"
+    },
+    {
+      "file": "/products/colorpop-hoodie-worn.png",
+      "reference": "D:/pawshion/public/PETSIN Moletom Colorblock para Cachorros - Moletom Ousado e Quente para Cachorros; Projetado para Aventuras de Outono e Inverno, Passeios Festivos, Reuniões Familiares, Exercícios Diários e Conforto Estiloso_.jpg",
+      "prompt": "Use case: background-extraction. Extract only the exact white-and-silver fluffy cat wearing its exact red/blue/yellow hoodie from the reference. Preserve the animal identity, seated pose, anatomy, fur, whiskers and the exact garment fit, yellow sleeve, blue body, red hood and ribbed hem. Remove the entire beige studio background and floor; do not add anything. Photorealistic sharp catalog image. SQUARE 1:1 canvas, full subject centered with a little empty margin. Genuinely transparent alpha background: zero-alpha outside silhouette except fine antialiasing. NO floor, scene, vignette, glow, halo or surrounding shadow. No added text, brand logo, advertising or watermark.",
+      "tool": "Built-in image_gen",
+      "generatedPath": "C:\\Users\\alexh\\.codex\\generated_images\\01a1c412-36e0-7260-b11b-d32e454731d1\\exec-05a59ef5-c6c3-474d-9cc0-bc1beb50325f.png"
+    }
+  ]
+}

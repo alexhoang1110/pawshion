@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <defs>
+    <linearGradient id="bg-taylor" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF8E1"/>
+      <stop offset="100%" stop-color="#FED9B7"/>
+    </linearGradient>
+    <clipPath id="circleClipTaylor">
+      <circle cx="50" cy="50" r="48"/>
+    </clipPath>
+  </defs>
+  <circle cx="50" cy="50" r="48" fill="url(#bg-taylor)" stroke="#ffffff" stroke-width="3"/>
+  <g clip-path="url(#circleClipTaylor)">
+    <!-- Cozy cardigan sweater -->
+    <path d="M18 96 C20 74, 30 68, 50 68 C70 68, 80 74, 82 96 Z" fill="#E9D8A6"/>
+    <path d="M44 68 L50 82 L56 68 Z" fill="#1e1e1e"/>
+    <!-- Neck -->
+    <rect x="44" y="52" width="12" height="18" fill="#FDE2D6" rx="6"/>
+    <!-- Face -->
+    <ellipse cx="50" cy="44" rx="15" ry="18" fill="#FFF0E8"/>
+    <!-- Honey blonde hair with bangs -->
+    <path d="M26 42 C24 20, 42 16, 50 16 C58 16, 76 20, 74 42 C74 62, 70 76, 66 82 C64 74, 66 52, 64 42 C58 34, 42 34, 36 42 C34 52, 36 74, 34 82 C30 76, 26 62, 26 42 Z" fill="#E8B86D"/>
+    <!-- Signature eye-skimming bangs -->
+    <path d="M33 32 Q50 38 67 32 L66 38 Q50 43 34 38 Z" fill="#DDA15E"/>
+    <!-- Blue eyes & cat eyeliner -->
+    <path d="M38 41 Q42 39 46 41" stroke="#283618" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+    <path d="M54 41 Q58 39 62 41" stroke="#283618" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+    <ellipse cx="43" cy="42.5" rx="1.8" ry="1.4" fill="#3A86FF"/>
+    <ellipse cx="57" cy="42.5" rx="1.8" ry="1.4" fill="#3A86FF"/>
+    <!-- Signature Classic Red Lip -->
+    <ellipse cx="50" cy="53" rx="4.5" ry="2.2" fill="#D90429"/>
+    <path d="M46 53 Q50 55 54 53" stroke="#9B0014" stroke-width="1" fill="none"/>
+  </g>
+  <!-- Mini Pet Badge (Benjamin Cat) -->
+  <g transform="translate(68, 68)">
+    <circle cx="12" cy="12" r="13" fill="#FFFFFF" stroke="#E8B86D" stroke-width="2"/>
+    <!-- Cat face & ears -->
+    <ellipse cx="12" cy="13" rx="7" ry="6" fill="#F4F1DE"/>
+    <polygon points="5,10 7,4 10,8" fill="#3D405B"/>
+    <polygon points="19,10 17,4 14,8" fill="#3D405B"/>
+    <!-- Cat mask (Ragdoll blue eyes) -->
+    <circle cx="9.5" cy="12" r="1.2" fill="#0077B6"/>
+    <circle cx="14.5" cy="12" r="1.2" fill="#0077B6"/>
+    <polygon points="11,14 13,14 12,15" fill="#E5989B"/>
+    <line x1="6" y1="13" x2="8" y2="13.5" stroke="#3D405B" stroke-width="0.8"/>
+    <line x1="18" y1="13" x2="16" y2="13.5" stroke="#3D405B" stroke-width="0.8"/>
+  </g>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <defs>
+    <linearGradient id="bg-billie" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE4EC"/>
+      <stop offset="100%" stop-color="#FFC6D9"/>
+    </linearGradient>
+    <clipPath id="circleClipBillie">
+      <circle cx="50" cy="50" r="48"/>
+    </clipPath>
+  </defs>
+  <circle cx="50" cy="50" r="48" fill="url(#bg-billie)" stroke="#ffffff" stroke-width="3"/>
+  <g clip-path="url(#circleClipBillie)">
+    <!-- Oversized streetwear hoodie -->
+    <path d="M16 96 C18 72, 30 66, 50 66 C70 66, 82 72, 84 96 Z" fill="#1e1e1e"/>
+    <!-- Neck -->
+    <rect x="44" y="52" width="12" height="18" fill="#F8D7C8" rx="6"/>
+    <!-- Face -->
+    <ellipse cx="50" cy="45" rx="15" ry="18" fill="#FFE5D9"/>
+    <!-- Dark layered shaggy hair -->
+    <path d="M28 42 C26 22, 42 18, 50 18 C58 18, 74 22, 72 42 C72 58, 68 70, 65 74 C62 68, 65 52, 64 44 C58 36, 42 36, 36 44 C35 52, 38 68, 35 74 C32 70, 28 58, 28 42 Z" fill="#1B1E23"/>
+    <!-- Shaggy bangs -->
+    <path d="M33 34 Q50 42 67 34 L66 40 Q50 46 34 40 Z" fill="#252A30"/>
+    <!-- Expressive calm eyes -->
+    <path d="M39 42 Q43 40 46 42" stroke="#1B1E23" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+    <path d="M54 42 Q57 40 61 42" stroke="#1B1E23" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+    <ellipse cx="43" cy="44" rx="2" ry="1.5" fill="#588157"/>
+    <ellipse cx="57" cy="44" rx="2" ry="1.5" fill="#588157"/>
+    <!-- Silver chains necklace -->
+    <path d="M43 68 Q50 74 57 68" stroke="#D3D3D3" stroke-width="2" fill="none"/>
+    <!-- Nude glossy lips -->
+    <ellipse cx="50" cy="54" rx="4.5" ry="2" fill="#E5989B"/>
+  </g>
+  <!-- Mini Pet Badge (Shark Pitbull) -->
+  <g transform="translate(68, 68)">
+    <circle cx="12" cy="12" r="13" fill="#FFFFFF" stroke="#1e1e1e" stroke-width="2"/>
+    <ellipse cx="12" cy="13" rx="8" ry="7" fill="#6C757D"/>
+    <!-- Natural floppy velvet ears -->
+    <path d="M5 9 Q4 14 7 14 Q8 11 7 9 Z" fill="#495057"/>
+    <path d="M19 9 Q20 14 17 14 Q16 11 17 9 Z" fill="#495057"/>
+    <circle cx="9" cy="12" r="1.2" fill="#1e1e1e"/>
+    <circle cx="15" cy="12" r="1.2" fill="#1e1e1e"/>
+    <ellipse cx="12" cy="14" rx="2.5" ry="1.8" fill="#343A40"/>
+  </g>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <defs>
+    <linearGradient id="bg-nico" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EDE7F6"/>
+      <stop offset="100%" stop-color="#E2CFF4"/>
+    </linearGradient>
+    <clipPath id="circleClipNico">
+      <circle cx="50" cy="50" r="48"/>
+    </clipPath>
+  </defs>
+  <circle cx="50" cy="50" r="48" fill="url(#bg-nico)" stroke="#ffffff" stroke-width="3"/>
+  <g clip-path="url(#circleClipNico)">
+    <!-- Racing team zip polo -->
+    <path d="M18 96 C20 76, 30 68, 50 68 C70 68, 80 76, 82 96 Z" fill="#2B2D42"/>
+    <path d="M47 68 L50 84 L53 68 Z" fill="#EF233C"/>
+    <!-- Neck -->
+    <rect x="43" y="50" width="14" height="20" fill="#E8B298" rx="5"/>
+    <!-- Face / Strong jawline -->
+    <path d="M34 38 C34 54, 40 62, 50 62 C60 62, 66 54, 66 38 C66 28, 34 28, 34 38 Z" fill="#F7C59F"/>
+    <!-- Nico's signature swept blonde haircut -->
+    <path d="M32 36 C30 22, 45 15, 60 16 C68 17, 72 26, 68 36 C65 32, 64 28, 56 24 C46 20, 36 26, 33 34 Z" fill="#E3B23C"/>
+    <path d="M32 36 Q45 28 65 30 L66 36 Q48 32 32 36 Z" fill="#F4D06F"/>
+    <!-- Strong brows -->
+    <path d="M39 39 Q43 37 46 39" stroke="#9A7B38" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+    <path d="M54 39 Q57 37 61 39" stroke="#9A7B38" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+    <!-- Blue eyes -->
+    <circle cx="43" cy="43" r="1.8" fill="#457B9D"/>
+    <circle cx="57" cy="43" r="1.8" fill="#457B9D"/>
+    <circle cx="43.5" cy="42.5" r="0.6" fill="#FFFFFF"/>
+    <circle cx="57.5" cy="42.5" r="0.6" fill="#FFFFFF"/>
+    <!-- Charismatic grin -->
+    <path d="M45 53 Q50 57 55 53" stroke="#C86D51" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+    <!-- Light sports stubble -->
+    <path d="M42 56 Q50 61 58 56" stroke="#C8966E" stroke-width="1.5" stroke-dasharray="1 2" fill="none"/>
+  </g>
+  <!-- Mini Pet Badge (Zeus Pomeranian) -->
+  <g transform="translate(68, 68)">
+    <circle cx="12" cy="12" r="13" fill="#FFFFFF" stroke="#2B2D42" stroke-width="2"/>
+    <ellipse cx="12" cy="13" rx="7.5" ry="6.5" fill="#E07A5F"/>
+    <path d="M6 8 L8 5 L10 8 Z" fill="#E07A5F"/>
+    <path d="M14 8 L16 5 L18 8 Z" fill="#E07A5F"/>
+    <circle cx="10" cy="12" r="1.2" fill="#1e1e1e"/>
+    <circle cx="14" cy="12" r="1.2" fill="#1e1e1e"/>
+    <polygon points="11,14 13,14 12,15.5" fill="#1e1e1e"/>
+  </g>
+</svg>

@@ -1,0 +1,66 @@
+import { spawn } from 'node:child_process';
+import { writeFile } from 'node:fs/promises';
+import { randomUUID } from 'node:crypto';
+import assert from 'node:assert/strict';
+import { database } from '../lib/server/database.ts';
+const email = `browser-account-${randomUUID()}@example.com`;
+const browser = spawn('C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', ['--headless=new','--disable-gpu','--no-first-run','--remote-debugging-port=9226','--user-data-dir=D:/pawshion/output/account-browser-profile','about:blank'], {windowsHide:true,stdio:'ignore'});
+const pause = ms => new Promise(r=>setTimeout(r,ms));
+let socket;
+try {
+  let pages;for(let i=0;i<60;i++){try{pages=await(await fetch('http://127.0.0.1:9226/json')).json();if(pages.length)break;}catch{}await pause(200);}
+  socket=new WebSocket(pages.find(p=>p.type==='page').webSocketDebuggerUrl);
+  await new Promise(r=>socket.addEventListener('open',r,{once:true}));
+  let id=0;const pending=new Map();
+  socket.addEventListener('message',e=>{const m=JSON.parse(e.data);if(pending.has(m.id)){const {resolve,reject,timer}=pending.get(m.id);clearTimeout(timer);pending.delete(m.id);m.error?reject(m.error):resolve(m.result);}});
+  const call=(method,params={})=>new Promise((resolve,reject)=>{const n=++id,timer=setTimeout(()=>{pending.delete(n);reject(Error(method+' timeout'));},25000);pending.set(n,{resolve,reject,timer});socket.send(JSON.stringify({id:n,method,params}));});
+  const js=async expression=>{const r=await call('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(JSON.stringify(r.exceptionDetails));return r.result.value;};
+  const wait=async expression=>{for(let i=0;i<120;i++){if(await js(expression))return;await pause(150);}throw Error('Not ready: '+expression);};
+  const go=async path=>{await call('Page.navigate',{url:'http://localhost:3000'+path});await wait('document.readyState === "complete"');await pause(600);};
+  const field=async(name,value,select=false)=>{await js(`(()=>{const input=document.querySelector('[name="${name}"]');Object.getOwnPropertyDescriptor(${select?'HTMLSelectElement':'HTMLInputElement'}.prototype,'value').set.call(input,${JSON.stringify(value)});input.dispatchEvent(new Event('${select?'change':'input'}',{bubbles:true}));})()`);await pause(100);};
+  const button=async text=>{await js(`Array.from(document.querySelectorAll('button')).find(b=>b.textContent.trim()===${JSON.stringify(text)}).click()`);};
+  await call('Emulation.setDeviceMetricsOverride',{width:1440,height:1100,deviceScaleFactor:1,mobile:false});
+  await go('/account');
+  await wait('!!document.querySelector("input[name=email]")');
+  assert.equal(await js('document.querySelectorAll("aside[aria-label]").length'),1);
+  await field('name','Customer A');await field('email',email);await field('password','Browser-test-only-8274');
+  await button('Create Free Member Account');
+  await wait('document.body.innerText.includes("Hello, Customer A.")');
+  await js('localStorage.setItem("pawshion-cart-v1",JSON.stringify([{productId:"8",quantity:1}]));window.dispatchEvent(new Event("pawshion-cart-change"))');
+  await go('/checkout');
+  await wait('!!document.querySelector("select[name=animal]")');
+  await field('animal','Dog',true);await field('breed','Beagle',true);await field('petName','Annie');await field('birthday','2021-05-17');
+  await field('phone','0901234567');await field('address','Test-only address, no real shipment');
+  await button('Send Order Request & Save Pet');
+  await wait('document.body.innerText.includes("Order request received.")');
+  assert.deepEqual(await js('JSON.parse(localStorage.getItem("pawshion-cart-v1"))'),[]);
+  await go('/account');
+  await wait('document.body.innerText.includes("Annie’s wardrobe") || document.body.innerText.includes("Annie\u0027s wardrobe")');
+  assert.ok((await js('document.body.innerText')).includes('Beagle'));
+  assert.equal(await js('Array.from(document.querySelectorAll("section[aria-label]")).find(s=>s.getAttribute("aria-label")==="Recommended for Annie").querySelectorAll("a").length > 1'),true);
+  await button('Request Gold Membership');
+  await wait('document.body.innerText.includes("Awaiting fee confirmation")');
+  assert.equal(await js('document.querySelectorAll("[role=alert]").length'),0);
+  await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:true}).then(r=>writeFile('D:/pawshion/output/account-desktop.png',Buffer.from(r.data,'base64')));
+  await button('Sign out');
+  await wait('!!document.querySelector("input[name=email]")');
+  await button('Sign in');
+  await field('email',email);await field('password','Browser-test-only-8274');await button('Sign In');
+  await wait('document.body.innerText.includes("Annie\u0027s wardrobe")');
+  await go('/shop');
+  await wait('document.body.innerText.includes("Annie\u0027s wardrobe")');
+  assert.equal(await js('document.querySelectorAll("aside[aria-label]").length'),1);
+  await go('/');
+  await wait('document.body.innerText.includes("Annie\u0027s wardrobe")');
+  await go('/account');
+  await wait('document.body.innerText.includes("Annie\u0027s wardrobe")');
+  await call('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});await pause(400);
+  assert.equal(await js('document.documentElement.scrollWidth<=innerWidth'),true);
+  await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:true}).then(r=>writeFile('D:/pawshion/output/account-mobile.png',Buffer.from(r.data,'base64')));
+  console.log('PASS: browser registration, first order saves Annie, relogin recommendations, Gold request, home/shop personalization, single global ribbon, mobile layout.');
+  await call('Browser.close');
+} finally {
+  socket?.close();browser.kill();
+  const db=database(),account=db.prepare('SELECT id FROM accounts WHERE email = ?').get(email);
+  if(account){for(const table of ['gold_requests','orders','sessions','pets'])db.prepare(`DELETE FROM ${table} WHERE account_id = ?`).run(account.id);db.prepare('DELETE FROM accounts WHERE id = ?').run(account.id);}
+}

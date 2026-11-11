@@ -1,0 +1,196 @@
+.heroSection {
+  height: calc(100vh - 80px);
+  min-height: 600px;
+  flex-shrink: 0;
+}
+
+.yellowPanel {
+  height: 100vh;
+  height: 100svh;
+}
+
+.storySection {
+  padding-block: 80px 42px;
+}
+
+.storyFirstRow {
+  margin-bottom: 56px;
+  row-gap: 28px;
+}
+
+.storyRow {
+  row-gap: 28px;
+}
+
+.storySection h2 {
+  margin-bottom: 21px;
+}
+
+.storySection p {
+  line-height: 1.5;
+}
+
+.storySection p:not(:last-child) {
+  margin-bottom: 14px;
+}
+
+.storyFirstRow > svg:last-child {
+  bottom: -48px;
+  width: 64px;
+}
+
+.commitmentsSection {
+  padding-block: 42px;
+}
+
+.commitmentsTitle {
+  margin-bottom: 35px;
+}
+
+.commitmentsSection > div > div > div {
+  padding-block: 28px;
+}
+
+.commitmentsSection > div > div > div > div {
+  margin-bottom: 21px;
+}
+
+.ctaSection {
+  padding-block: 28px;
+  margin-bottom: 35px;
+}
+
+.ctaSection > div {
+  padding-block: 42px;
+}
+
+.ctaSection h2 {
+  margin-bottom: 28px;
+}
+
+@media (min-width: 768px) {
+  .ctaSection > div {
+    padding-block: 70px;
+  }
+}
+
+@media (max-width: 767px) {
+  .storyFirstRow > svg:nth-last-child(2),
+  .storyRow > svg:last-child {
+    bottom: -28px;
+  }
+}
+
+.heroPhotoPosition {
+  position: absolute;
+  bottom: 5%;
+  left: 25%;
+  z-index: 50;
+  width: 29%;
+  max-width: min(336px, 39vh);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.heroPhotoFrame {
+  position: relative;
+  transform: rotate(10deg);
+  border: 1px solid rgb(30 30 30 / 10%);
+  border-radius: 24px;
+  background: #fff;
+  padding: 8px 8px 28px;
+  box-shadow: 0 8px 16px rgb(30 30 30 / 12%);
+}
+
+.heroPhotoImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  filter: url("#about-image-sharpen");
+}
+
+.sharpImage {
+  filter: url("#about-image-sharpen");
+}
+
+.companionPhotoPosition {
+  position: absolute;
+  bottom: 2%;
+  left: 15%;
+  z-index: 60;
+  width: 24%;
+  max-width: min(280px, 33vh);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.companionPhotoFrame {
+  transform: rotate(-8deg);
+}
+
+.heroDecoration {
+  position: absolute;
+  z-index: 70;
+  height: auto;
+  pointer-events: none;
+}
+
+.heroPaw {
+  left: 8%;
+  top: 31%;
+  width: clamp(30px, 4vw, 68px);
+  transform: rotate(18deg);
+}
+
+.heroBlingBottom {
+  left: 35%;
+  bottom: 7%;
+  width: clamp(18px, 2vw, 34px);
+  transform: rotate(24deg);
+}
+
+@media (min-width: 768px) {
+  .heroPhotoPosition {
+    left: 24%;
+  }
+
+  .heroPhotoFrame {
+    padding: 12px 12px 32px;
+  }
+
+  .companionPhotoPosition {
+    left: 14%;
+  }
+}
+
+.tape {
+  position: absolute;
+  z-index: 1;
+  width: 32%;
+  height: clamp(24px, 3.5vw, 42px);
+  opacity: 0.85;
+  background-color: #7da4dc;
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent 0 3px,
+    rgb(255 255 255 / 12%) 3px 4px
+  );
+  clip-path: polygon(
+    2% 0, 98% 0, 96% 12%, 100% 24%, 97% 38%, 100% 52%,
+    96% 65%, 100% 80%, 98% 100%, 2% 100%, 4% 86%, 0 72%,
+    3% 58%, 0 43%, 4% 28%, 0 14%
+  );
+}
+
+.blueTape {
+  top: 2%;
+  left: -9%;
+  rotate: -38deg;
+}
+
+.bottomTape {
+  right: -9%;
+  bottom: 3%;
+  rotate: -38deg;
+}
