@@ -116,7 +116,98 @@ export default function AccountDashboard() {
         <div className={styles.calendar}>{(account.boxes.length ? account.boxes : preview.map((event, index) => ({ ...event, id: String(index), petName: activePet!.name, status: "Preview · requires active Gold" }))).map(event => <article key={event.id}><span className={styles.gift} aria-hidden="true">✦</span><h3>{event.occasion}</h3><p>{event.petName}</p><strong>{event.date}</strong><small>{event.status}</small></article>)}</div>
         <p className={styles.muted}>Birthday, December 25 and January 1. Each occasion keeps its own box, even when dates coincide. Preview dates are estimates until activation; scheduled boxes still need preparation and dispatch.</p>
       </section>
-      <section className={styles.card}><h2>Your orders</h2>{account.orders.length ? <ul className={styles.orderList}>{account.orders.map(order => <li key={order.id}><div><strong>For {order.petName}</strong><p>{new Date(order.createdAt).toLocaleDateString("en-GB")} · #{order.id.slice(0, 8)}</p><p>{order.lines.map(line => `${line.quantity} × ${line.name}`).join(", ")}</p></div><div><strong>{formatPrice(order.total)}</strong><p>{order.status}</p></div></li>)}</ul> : <p>Your first outfit is waiting. <Link href="/shop">Explore the shop →</Link></p>}</section>
+      <section className={styles.card}>
+        <div className={styles.sectionHeading}>
+          <div>
+            <p className={styles.eyebrow}>Lịch sử mua sắm</p>
+            <h2>Đơn hàng của bạn ({account.orders.length})</h2>
+          </div>
+          <Link href="/shop" className={styles.secondary} style={{ fontSize: "14px", minHeight: "40px", padding: "8px 18px" }}>
+            Tiếp tục mua sắm →
+          </Link>
+        </div>
+
+        {account.orders.length ? (
+          <div>
+            {account.orders.map((order) => {
+              const isPaid = order.paymentStatus?.includes("Đã thanh toán");
+              return (
+                <article key={order.id} className={styles.orderCard}>
+                  <div className={styles.orderHeader}>
+                    <div>
+                      <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap", marginBottom: "4px" }}>
+                        <strong style={{ fontSize: "16px" }}>Đơn hàng #{order.id.slice(0, 8).toUpperCase()}</strong>
+                        <span style={{ fontSize: "13px", color: "#666" }}>
+                          · {new Date(order.createdAt).toLocaleDateString("vi-VN", { year: "numeric", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}
+                        </span>
+                      </div>
+                      <p style={{ margin: 0, fontSize: "14px", color: "#444" }}>
+                        🐾 Dành cho bé: <strong>{order.petName}</strong>
+                      </p>
+                    </div>
+
+                    <div className={styles.orderBadges}>
+                      <span className={styles.orderStatusBadge}>
+                        📦 {order.status}
+                      </span>
+                      <span className={`${styles.paymentStatusBadge} ${isPaid ? styles.paymentStatusPaid : ""}`}>
+                        💳 {order.paymentStatus || "Chờ thanh toán"}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className={styles.orderLines}>
+                    {order.lines.map((line, idx) => (
+                      <div key={idx} className={styles.orderLineItem}>
+                        <span>
+                          <strong>{line.quantity}×</strong> {line.name}
+                        </span>
+                        <span>{formatPrice(line.price * line.quantity)}</span>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className={styles.orderMeta}>
+                    <div>
+                      <strong>Hình thức thanh toán:</strong> {order.paymentMethod || "COD (Thanh toán khi nhận hàng)"}
+                    </div>
+                    {order.shippingAddress && (
+                      <div>
+                        <strong>Địa chỉ giao hàng:</strong> {order.shippingAddress} {order.phone ? `· SĐT: ${order.phone}` : ""}
+                      </div>
+                    )}
+                  </div>
+
+                  <div className={styles.orderFooter}>
+                    <div>
+                      <Link
+                        href={`/contact?topic=order&ref=${order.id.slice(0, 8)}`}
+                        className={styles.textButton}
+                        style={{ fontSize: "13px" }}
+                      >
+                        Hỗ trợ hoặc đổi size cho đơn này ↗
+                      </Link>
+                    </div>
+                    <div style={{ textAlign: "right" }}>
+                      <span style={{ fontSize: "13px", color: "#666", marginRight: "8px" }}>Tổng thanh toán:</span>
+                      <strong style={{ fontSize: "18px", color: "#00a77f" }}>{formatPrice(order.total)}</strong>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        ) : (
+          <div style={{ textAlign: "center", padding: "32px 16px" }}>
+            <p style={{ fontSize: "16px", color: "#666", marginBottom: "16px" }}>
+              Bạn chưa có đơn hàng nào. Hãy chọn bộ outfit vừa vặn đầu tiên cho bé nhé!
+            </p>
+            <Link href="/shop" className={styles.primary}>
+              Khám phá cửa hàng Pawshion →
+            </Link>
+          </div>
+        )}
+      </section>
     </>}
     <MembershipPlans onGold={() => {
       if (!account) { document.getElementById("account-access")?.scrollIntoView({ behavior: "smooth" }); return; }

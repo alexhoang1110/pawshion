@@ -84,14 +84,52 @@ export async function getAccount(token: string | undefined) {
 export async function accountData(account: AccountRow): Promise<AccountData> {
   const db = database(); const now = today();
   const pets = ((await db.prepare("SELECT profile FROM pets WHERE account_id = ? ORDER BY id").all(account.id)) as { profile: string }[]).map(p => JSON.parse(p.profile) as SavedPet);
-  const orderRows = (await db.prepare("SELECT * FROM orders WHERE account_id = ? ORDER BY created_at DESC").all(account.id)) as { id: string; pet_name: string; total: number; created_at: string; status: string; lines: string }[];
+  const orderRows = (await db.prepare("SELECT * FROM orders WHERE account_id = ? ORDER BY created_at DESC").all(account.id)) as { id: string; pet_name: string; total: number; created_at: string; status: string; lines: string; shipping: string }[];
   const gold = (await db.prepare("SELECT * FROM gold_memberships WHERE account_id = ? ORDER BY expires_at DESC LIMIT 1").get(account.id)) as { id: string; expires_at: string; pet_id: string } | undefined;
   const request = (await db.prepare("SELECT pet_id FROM gold_requests WHERE account_id = ?").get(account.id)) as { pet_id: string } | undefined;
   const active = !!gold && gold.expires_at > now;
   const rows = (await db.prepare("SELECT secret_boxes.* FROM secret_boxes JOIN gold_memberships ON gold_memberships.id = secret_boxes.membership_id WHERE gold_memberships.account_id = ? ORDER BY due_date").all(account.id)) as { id: string; pet_id: string; occasion: string; due_date: string; status: string }[];
+
+  const orders = orderRows.map(o => {
+    let shippingObj: { address?: string; phone?: string; paymentMethod?: string } = {};
+    try { shippingObj = JSON.parse(o.shipping || "{}"); } catch {}
+
+    const methodKey = shippingObj.paymentMethod || "cod";
+    const paymentMethod = 
+      methodKey === "cod" ? "Thanh toán khi nhận hàng (COD)" :
+      methodKey === "ewallet" ? "Ví điện tử (MoMo / ZaloPay)" :
+      methodKey === "transfer" ? "Chuyển khoản VietQR" :
+      "Thanh toán khi nhận hàng (COD)";
+
+    const paymentStatus = 
+      methodKey === "cod" ? "Chờ thu tiền khi giao hàng" :
+      methodKey === "ewallet" ? "Đã thanh toán" :
+      "Chờ kiểm tra giao dịch";
+
+    const statusLabel = 
+      o.status === "Awaiting confirmation" ? "Chờ xác nhận số đo" :
+      o.status === "Processing" ? "Đang chuẩn bị hàng" :
+      o.status === "Shipping" ? "Đang giao hàng" :
+      o.status === "Delivered" ? "Đã giao thành công" :
+      o.status;
+
+    return {
+      id: o.id,
+      petName: o.pet_name,
+      total: o.total,
+      createdAt: o.created_at,
+      status: statusLabel,
+      paymentMethod,
+      paymentStatus,
+      shippingAddress: shippingObj.address || "Địa chỉ mặc định",
+      phone: shippingObj.phone || "",
+      lines: JSON.parse(o.lines)
+    };
+  });
+
   return {
     id: account.id, name: account.name, email: account.email, activePetId: account.active_pet_id,
-    pets, orders: orderRows.map(o => ({ id: o.id, petName: o.pet_name, total: o.total, createdAt: o.created_at, status: o.status, lines: JSON.parse(o.lines) })),
+    pets, orders,
     membership: { tier: active ? "gold" : "member", status: active ? "active" : request ? "pending" : gold ? "expired" : "free", expiresAt: gold?.expires_at ?? null, petId: active ? gold!.pet_id : request?.pet_id ?? gold?.pet_id ?? null },
     boxes: rows.map(row => ({ id: row.id, occasion: row.occasion, date: row.due_date, petName: pets.find(p => p.id === row.pet_id)?.name ?? "Your pet", status: row.status === "scheduled" && row.due_date <= now ? "Ready to prepare" : row.status === "scheduled" ? "Scheduled" : row.status })),
   };

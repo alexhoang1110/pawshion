@@ -4,7 +4,18 @@ export const GOLD_PRICE = 699000;
 export const GOLD_PLAN = "1 year · 1 pet · 3 Secret Paw Boxes";
 export type SavedPet = PetProfile & { id: string; birthday: string };
 export type OrderLine = { productId: string; name: string; quantity: number; price: number };
-export type AccountOrder = { id: string; petName: string; total: number; createdAt: string; status: string; lines: OrderLine[] };
+export type AccountOrder = {
+  id: string;
+  petName: string;
+  total: number;
+  createdAt: string;
+  status: string;
+  lines: OrderLine[];
+  paymentMethod?: string;
+  paymentStatus?: string;
+  shippingAddress?: string;
+  phone?: string;
+};
 export type BoxEvent = { id: string; occasion: string; date: string; petName: string; status: string };
 export type AccountData = {
   id: string; name: string; email: string; activePetId: string | null;
