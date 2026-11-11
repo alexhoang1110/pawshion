@@ -9,6 +9,7 @@ import PersonalizedProducts from "./PersonalizedProducts";
 import { GOLD_PLAN, GOLD_PRICE, nextBoxDates, annualEndDate } from "../data/account";
 import { formatPrice } from "../data/products";
 import styles from "../app/account/account.module.css";
+import PasswordResetForm from "./PasswordResetForm";
 
 export function MembershipPlans({ onGold, goldDisabled = false, goldActive = false }: { onGold?: () => void; goldDisabled?: boolean; goldActive?: boolean }) {
   return <section id="membership" className={styles.plans} aria-label="Membership plans">
@@ -22,9 +23,21 @@ export default function AccountDashboard() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const continueToCheckout = searchParams.get("next") === "/checkout";
+  const [resetToken, setResetToken] = useState("");
   useEffect(() => {
-    if (!loading && account && continueToCheckout) router.replace("/checkout");
-  }, [account, loading, continueToCheckout, router]);
+    const readResetLink = () => {
+      const token = new URLSearchParams(window.location.hash.slice(1)).get("reset");
+      if (!token) return;
+      queueMicrotask(() => setResetToken(token));
+      window.history.replaceState(null, "", window.location.pathname + window.location.search + "#account-access");
+    };
+    readResetLink();
+    window.addEventListener("hashchange", readResetLink);
+    return () => window.removeEventListener("hashchange", readResetLink);
+  }, []);
+  useEffect(() => {
+    if (!loading && account && continueToCheckout && !resetToken && !window.location.hash.startsWith("#reset=")) router.replace("/checkout");
+  }, [account, loading, continueToCheckout, resetToken, router]);
   const [mode, setMode] = useState<"login" | "register" | "forgot">("register");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -39,26 +52,18 @@ export default function AccountDashboard() {
   }
   async function authenticate(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); 
+    if (busy) return;
     const fields = new FormData(event.currentTarget);
-    const password = fields.get("password") as string;
-    const confirmPassword = fields.get("confirmPassword") as string | null;
-
-    if (mode === "forgot" && confirmPassword && password !== confirmPassword) {
-      setError("Passwords do not match. Please try again.");
+    if (mode === "forgot") {
+      await perform({ action: "requestPasswordReset", email: fields.get("email") }, "If an account exists for this email, a password reset link will arrive shortly. Check your spam folder too.");
       return;
     }
-
-    const successMsg = 
-      mode === "register" ? "Welcome to Pawshion! Your free Member account is ready." :
-      mode === "login" ? "Welcome back! Your pet profiles are ready." :
-      "Password updated! You are now signed in.";
-
     await perform({ 
-      action: mode === "forgot" ? "resetPassword" : mode, 
+      action: mode,
       name: fields.get("name"), 
       email: fields.get("email"), 
-      password 
-    }, successMsg);
+      password: fields.get("password")
+    }, mode === "register" ? "Welcome to Pawshion! Your free Member account is ready." : "Welcome back! Your pet profiles are ready.");
   }
   const activePet = account?.pets.find(p => p.id === account.activePetId) ?? account?.pets[0];
   const today = activePet ? new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Ho_Chi_Minh" }).format(new Date()) : "";
@@ -69,7 +74,7 @@ export default function AccountDashboard() {
     {unavailable && <p role="alert" className={styles.notice}>Account services are unavailable. Please try again shortly.</p>}
     {error && <p role="alert" className={styles.error}>{error}</p>}
     {message && <p role="status" className={styles.notice}>{message}</p>}
-    {loading ? <p role="status">Loading your account…</p> : !account ? <section className={styles.authCard} id="account-access">
+    {resetToken ? <PasswordResetForm token={resetToken} onComplete={() => { setResetToken(""); setMode("login"); setError(""); setMessage("Password updated. Please sign in with your new password."); }} onCancel={() => { setResetToken(""); setMode("forgot"); setError(""); setMessage(""); }} /> : loading ? <p role="status">Loading your account…</p> : !account ? <section className={styles.authCard} id="account-access">
       {continueToCheckout && <p className={styles.notice}>Create an account or sign in to continue to checkout. Your selected items are saved.</p>}
       <div className={styles.tabs}>
         <button type="button" aria-pressed={mode === "register"} onClick={() => { setMode("register"); setError(""); setMessage(""); }}>Create account</button>
@@ -77,12 +82,11 @@ export default function AccountDashboard() {
         {mode === "forgot" && <button type="button" aria-pressed={true}>Forgot password</button>}
       </div>
       <form className={styles.form} onSubmit={authenticate} key={mode}>
-        <h2>{mode === "register" ? "Join the Pawshion family" : mode === "login" ? "Good to see you again" : "Create a new password"}</h2>
-        {mode === "forgot" && <p style={{ fontSize: "14px", color: "#666", margin: "0 0 8px" }}>Enter your account email and set a new password to keep shopping for your pet.</p>}
+        <h2>{mode === "register" ? "Join the Pawshion family" : mode === "login" ? "Good to see you again" : "Reset your password"}</h2>
+        {mode === "forgot" && <p className={styles.muted}>Enter your account email to request a reset link. Need help? <a href="mailto:hello@pawshion.com">Contact our online support.</a></p>}
         {mode === "register" && <label>Your name<input name="name" autoComplete="name" required maxLength={80} placeholder="e.g. Alex Hoang" /></label>}
         <label>Email<input name="email" type="email" autoComplete="email" required maxLength={254} placeholder="you@example.com" /></label>
-        <label>{mode === "forgot" ? "New password" : "Password"}<input name="password" type="password" autoComplete={mode === "register" ? "new-password" : mode === "forgot" ? "new-password" : "current-password"} required minLength={8} maxLength={128} placeholder="At least 8 characters" /><small>At least 8 characters.</small></label>
-        {mode === "forgot" && <label>Confirm new password<input name="confirmPassword" type="password" autoComplete="new-password" required minLength={8} maxLength={128} placeholder="Re-enter your new password" /></label>}
+        {mode !== "forgot" && <label>Password<input name="password" type="password" autoComplete={mode === "register" ? "new-password" : "current-password"} required minLength={8} maxLength={128} placeholder="At least 8 characters" /><small>At least 8 characters.</small></label>}
         {mode === "login" && (
           <div style={{ textAlign: "right", marginTop: "-6px" }}>
             <button type="button" className={styles.textButton} style={{ fontSize: "13px", fontWeight: "600", color: "#00a77f" }} onClick={() => { setMode("forgot"); setError(""); setMessage(""); }}>
@@ -90,7 +94,7 @@ export default function AccountDashboard() {
             </button>
           </div>
         )}
-        <button className={styles.primary} disabled={busy} type="submit">{busy ? "Please wait…" : mode === "register" ? "Create Free Member Account" : mode === "login" ? "Sign In" : "Update Password & Sign In"}</button>
+        <button className={styles.primary} disabled={busy} type="submit">{busy ? "Please wait…" : mode === "register" ? "Create Free Member Account" : mode === "login" ? "Sign In" : "Send Reset Link"}</button>
         {mode === "forgot" && (
           <div style={{ textAlign: "center", marginTop: "8px" }}>
             <button type="button" className={styles.textButton} style={{ fontSize: "14px" }} onClick={() => { setMode("login"); setError(""); setMessage(""); }}>

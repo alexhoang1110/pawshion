@@ -22,6 +22,7 @@ export function database(): Database {
     CREATE TABLE IF NOT EXISTS gold_memberships (id TEXT PRIMARY KEY, account_id TEXT NOT NULL REFERENCES accounts(id), pet_id TEXT NOT NULL REFERENCES pets(id), starts_at TEXT NOT NULL, expires_at TEXT NOT NULL, payment_reference TEXT NOT NULL UNIQUE);
     CREATE TABLE IF NOT EXISTS secret_boxes (id TEXT PRIMARY KEY, membership_id TEXT NOT NULL REFERENCES gold_memberships(id), pet_id TEXT NOT NULL REFERENCES pets(id), occasion TEXT NOT NULL, due_date TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'scheduled', UNIQUE(membership_id, occasion, due_date));
     CREATE TABLE IF NOT EXISTS auth_attempts (key TEXT PRIMARY KEY, count INTEGER NOT NULL, resets_at INTEGER NOT NULL);
+    CREATE TABLE IF NOT EXISTS password_resets (token_hash TEXT PRIMARY KEY, account_id TEXT NOT NULL REFERENCES accounts(id), expires_at INTEGER NOT NULL);
   `);
   connection = db;
   return db;

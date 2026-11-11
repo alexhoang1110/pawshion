@@ -5,12 +5,17 @@ import { AccountError, SESSION_COOKIE, SESSION_AGE, accountData, checkPassword, 
 import { GOLD_PRICE, type OrderLine } from "../../../data/account";
 import { products, effectivePrice } from "../../../data/products";
 import { recommendProducts } from "../../../data/size-finder";
+import { requestPasswordReset, resetPassword, RESET_MESSAGE } from "../../../lib/server/password-reset";
 
 const json = (value: unknown, status = 200) => NextResponse.json(value, { status, headers: { "Cache-Control": "no-store" } });
 
 export async function GET(request: NextRequest) {
-  const account = getAccount(request.cookies.get(SESSION_COOKIE)?.value);
-  return json({ account: account ? accountData(account) : null });
+  try {
+    const account = getAccount(request.cookies.get(SESSION_COOKIE)?.value);
+    return json({ account: account ? accountData(account) : null });
+  } catch {
+    return json({ error: "Account services are unavailable. Please try again shortly." }, 503);
+  }
 }
 
 export async function POST(request: NextRequest) {
@@ -26,7 +31,23 @@ export async function POST(request: NextRequest) {
     const token = request.cookies.get(SESSION_COOKIE)?.value;
     const db = database();
     let account = getAccount(token);
-    if (action === "register" || action === "login" || action === "resetPassword") {
+    if (action === "requestPasswordReset") {
+      const email = text(body.email, "email address", 254).toLowerCase();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new AccountError("Please enter a valid email address.");
+      await requestPasswordReset(email);
+      return json({ message: RESET_MESSAGE }, 202);
+    }
+    if (action === "resetPassword") {
+      await resetPassword(body.token, body.password);
+      // Other accounts in this browser retain their own session.
+      if (account && !getAccount(token)) {
+        const response = json({ account: null });
+        response.cookies.delete(SESSION_COOKIE);
+        return response;
+      }
+      return json({ message: "Password updated. Please sign in with your new password." });
+    }
+    if (action === "register" || action === "login") {
       const email = text(body.email, "email address", 254).toLowerCase();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new AccountError("Please enter a valid email address.");
       if (typeof body.password !== "string" || body.password.length < 8 || body.password.length > 128) throw new AccountError("Password must be between 8 and 128 characters.");
@@ -45,12 +66,6 @@ export async function POST(request: NextRequest) {
         if (!existing) throw new AccountError("This account does not exist. Please create an account.", 404);
         if (!(await checkPassword(body.password, existing))) throw new AccountError("Incorrect password. Please try again or select Forgot password.", 401);
         account = existing;
-      } else if (action === "resetPassword") {
-        if (!existing) throw new AccountError("No account found with this email. Please check it or create an account.", 404);
-        const salt = randomBytes(16).toString("hex");
-        const password = (await passwordHash(body.password, salt)).toString("hex");
-        db.prepare("UPDATE accounts SET salt = ?, password_hash = ? WHERE id = ?").run(salt, password, existing.id);
-        account = db.prepare("SELECT * FROM accounts WHERE id = ?").get(existing.id) as AccountRow;
       }
       db.prepare("DELETE FROM auth_attempts WHERE key = ?").run(hash(email));
       if (token) db.prepare("DELETE FROM sessions WHERE token_hash = ?").run(hash(token));
@@ -58,11 +73,11 @@ export async function POST(request: NextRequest) {
       response.cookies.set(SESSION_COOKIE, createSession(account!.id), { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax", path: "/", maxAge: SESSION_AGE });
       return response;
     }
-    if (!account) throw new AccountError("Please sign in first.", 401);
     if (action === "logout") {
-      db.prepare("DELETE FROM sessions WHERE token_hash = ?").run(hash(token!));
+      if (token) db.prepare("DELETE FROM sessions WHERE token_hash = ?").run(hash(token));
       const response = json({ account: null }); response.cookies.delete(SESSION_COOKIE); return response;
     }
+    if (!account) throw new AccountError("Please sign in first.", 401);
     const owner = account.id;
     let orderId: string | undefined;
     if (action === "savePet") transaction(() => savePet(owner, petInput(body.pet)));

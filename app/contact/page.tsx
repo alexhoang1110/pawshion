@@ -83,11 +83,11 @@ export default function ContactPage() {
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <span className="text-xl">📍</span>
+                  <span className="text-xl">🌐</span>
                   <div>
-                    <strong>Pawshion Fitting Studio</strong>
-                    <p>District 1, Ho Chi Minh City &amp; Tay Ho, Hanoi</p>
-                    <small className="text-[#1e1e1e]/50">Pet fitting by appointment</small>
+                    <strong>Online Store</strong>
+                    <p>Shop Pawshion exclusively online.</p>
+                    <small className="text-[#1e1e1e]/50">We have no physical store. Contact us online for sizing advice.</small>
                   </div>
                 </div>
               </div>

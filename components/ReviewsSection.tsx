@@ -16,7 +16,7 @@ const ROW_ONE_REVIEWS: ReviewItem[] = [
     quote:
       "“Finding designer clothes that fit a Doberman's deep chest without restricting movement used to be impossible. Pawshion's custom sizing nailed Love's measurements on the first try! The fabric is so soft and chic.”",
     author: "Lisa & Love",
-    role: "Dog mom to Love the Doberman · Seoul",
+    role: "Dog mom to Love the Doberman",
     avatar: "/reviews/lisa.svg",
     bgColor: "#FFAAA6", // Soft Coral / Peach (matching reference photo top-left)
   },
@@ -25,7 +25,7 @@ const ROW_ONE_REVIEWS: ReviewItem[] = [
     quote:
       "“As a pet parent to a rescue with sensitive skin, I appreciate the organic, breathable fabrics. Hank's Blue Picnic Bandana and knit jumper are our go-to for daily walks. Plus, the packaging is beautiful—perfect for gifting too!”",
     author: "Rosé & Hank",
-    role: "Pet parent to Hank · Seoul & Paris",
+    role: "Pet parent to Hank",
     avatar: "/reviews/rose.svg",
     bgColor: "#FED5B7", // Warm Apricot (matching reference photo top-center)
   },
@@ -34,7 +34,7 @@ const ROW_ONE_REVIEWS: ReviewItem[] = [
     quote:
       "“Roscoe travels everywhere with me in the F1 paddock. Pawshion's breathable mesh harness and varsity jackets keep him looking legendary and cool even under the summer track heat. Vegan materials too—unbeatable!”",
     author: "Lewis Hamilton & Roscoe",
-    role: "Dad to Roscoe the Bulldog · Monaco",
+    role: "Dad to Roscoe the Bulldog",
     avatar: "/reviews/lewis.svg",
     bgColor: "#FEF08A", // Buttercup Yellow (matching reference photo top-right)
   },
@@ -43,7 +43,7 @@ const ROW_ONE_REVIEWS: ReviewItem[] = [
     quote:
       "“The holiday Starry Night cape and Christmas knitwear are pure magic! Kaitom loves wearing them and moves so freely. Super fast international shipping and customer care that genuinely adores pets.”",
     author: "Kao Supassra & Kaitom",
-    role: "Actress & Mom to Kaitom the Coton de Tulear · Bangkok",
+    role: "Actress & Mom to Kaitom the Coton de Tulear",
     avatar: "/reviews/kao.svg",
     bgColor: "#BCE7D0", // Soft Mint Green (matching reference photo bottom-left)
   },
@@ -55,7 +55,7 @@ const ROW_TWO_REVIEWS: ReviewItem[] = [
     quote:
       "“Okurrr! Fluffy refuses to walk outside unless she's rocking her Pawshion Colorpop hoodie. The plush lining, durable stitching, and custom embroidery are unreal quality. My fur baby is the boss!”",
     author: "Cardi B & Fluffy",
-    role: "Mom to Fluffy the Pomeranian · New York",
+    role: "Mom to Fluffy the Pomeranian",
     avatar: "/reviews/cardib.svg",
     bgColor: "#A8DADC", // Soft Sky Blue (matching reference photo bottom-second)
   },
@@ -64,7 +64,7 @@ const ROW_TWO_REVIEWS: ReviewItem[] = [
     quote:
       "“Precision engineering, but made for our pets! The interactive Size Finder nailed Zeus's neck-to-girth ratio with zero guesswork. No slippage, zero chafing on long walks. German-approved attention to detail.”",
     author: "Nico Hülkenberg & Zeus",
-    role: "F1 Driver & Dad to Zeus · Monaco",
+    role: "F1 Driver & Dad to Zeus",
     avatar: "/reviews/nico.svg",
     bgColor: "#E2CFF4", // Pastel Lavender (matching reference photo bottom-third)
   },
@@ -73,7 +73,7 @@ const ROW_TWO_REVIEWS: ReviewItem[] = [
     quote:
       "“I'm obsessed with their sustainable fabrics and zero-waste packaging. Shark normally shreds dog jumpers within hours, but Pawshion's ribbed knits are durable, soft, and sustainably crafted. Big dogs deserve cute style too!”",
     author: "Billie Eilish & Shark",
-    role: "Rescued Pit Bull mom · Los Angeles",
+    role: "Rescued Pit Bull mom",
     avatar: "/reviews/billie.svg",
     bgColor: "#FFC6D9", // Rosy Pink (matching reference photo bottom-fourth)
   },
@@ -82,7 +82,7 @@ const ROW_TWO_REVIEWS: ReviewItem[] = [
     quote:
       "“Finding comfortable sweaters that cats actually tolerate without freezing or backing out was a miracle. Benjamin snuggles right into his Pawshion knit and purrs all evening. Enchanting craftsmanship down to every seam.”",
     author: "Taylor Swift & Benjamin",
-    role: "Cat Mom to Benjamin Button · New York",
+    role: "Cat Mom to Benjamin Button",
     avatar: "/reviews/taylor.svg",
     bgColor: "#FFE5B4", // Warm Honey Glow
   },
