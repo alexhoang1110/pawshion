@@ -323,7 +323,7 @@ export const products: Product[] = [
     category: "Clothing",
     petType: "Dog",
     compatiblePetTypes: ["Dog", "Cat"],
-    supportedBreeds: smallPets,
+    supportedBreeds: [...smallPets, ...largeDogs],
     image: "/products/christmas-snow-day-knit-product.png",
     modelImage: "/products/christmas-snow-day-knit-worn.png",
     collection: "christmas",

@@ -48,13 +48,6 @@ export default function CheckoutForm() {
         </div>
       </div>
 
-      {/* Review Request */}
-      <div style={{ margin: "20px 0", padding: "16px", background: "rgb(0 200 150 / 12%)", borderRadius: "12px", border: "1px solid #00c896" }}>
-        <p style={{ margin: 0, fontSize: "14px", color: "#1e1e1e" }}>
-          📸 <strong>Review &amp; Share Request:</strong> Snap a photo of {value.name} in their new fit when delivered! Tag <strong>@pawshion</strong> or leave a review to receive <strong>50,000 VND</strong> off your next order.
-        </p>
-      </div>
-
       <p className={styles.muted}>Our team will contact your phone to confirm size availability and schedule delivery. No charge before confirmation.</p>
       <Link className={styles.primary} href="/account">See My Pet &amp; Orders →</Link>
     </section>
