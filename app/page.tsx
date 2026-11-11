@@ -4,6 +4,8 @@ import styles from "./home.module.css";
 import PersonalizedProducts from "../components/PersonalizedProducts";
 import ChristmasCollectionBanner from "../components/ChristmasCollectionBanner";
 import ReviewsSection from "../components/ReviewsSection";
+import GruntValueProps from "../components/GruntValueProps";
+import EmailCapture from "../components/EmailCapture";
 
 export default function Home() {
   return (
@@ -171,7 +173,9 @@ export default function Home() {
       </div>
       <div className={styles.personalized}><PersonalizedProducts compact /></div>
       <ChristmasCollectionBanner />
+      <GruntValueProps />
       <ReviewsSection />
+      <EmailCapture />
     </div>
   );
 }
