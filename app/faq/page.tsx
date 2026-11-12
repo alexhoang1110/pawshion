@@ -9,6 +9,10 @@ export const metadata = {
 
 const faqs = [
   {
+    q: "Can I cancel my Gold membership?",
+    a: "Yes. In Your Account, open your Secret Paw Box calendar. You can cancel an unpaid Gold request immediately. For an active Gold plan, submit a cancellation request for review; your benefits and scheduled boxes stay active until reviewed. The request itself does not issue a refund. Gold has no automatic renewal, and your free Member account and pet profiles remain available.",
+  },
+  {
     q: "How does Pawshion guarantee the right fit for my pet?",
     a: "Each product only comes in the sizes that suit the breeds it is made for. Pieces for small dogs and cats come in S and M, pieces for larger dogs in L and XL, and rabbit dresses in XS and S. Every product page has its own size chart, and our Size Finder suggests a size from your pet's chest, neck or weight, or from their breed when no measurements are given.",
   },

@@ -9,6 +9,7 @@ import { isProductSize } from "../../../data/sizes";
 import { cancelOrder, type CancellationResult } from "../../../lib/server/order-cancellation";
 import { isPaymentMethod } from "../../../data/order-policy";
 import { requestPasswordReset, resetPassword, RESET_MESSAGE } from "../../../lib/server/password-reset";
+import { cancelGoldRequest, requestGoldCancellation } from "../../../lib/server/membership-cancellation";
 
 const json = (value: unknown, status = 200) => NextResponse.json(value, { status, headers: { "Cache-Control": "no-store" } });
 
@@ -131,6 +132,10 @@ export async function POST(request: NextRequest) {
       if (!recommendProducts(pet).length) throw new AccountError("Gold fashion boxes are not available for this pet type yet.");
       if ((await db.prepare("SELECT id FROM gold_memberships WHERE account_id = ? AND expires_at > ?").get(owner, today()))) throw new AccountError("Your Gold plan is already active.");
       (await db.prepare("INSERT INTO gold_requests (account_id, pet_id, price, requested_at) VALUES (?, ?, ?, ?) ON CONFLICT(account_id) DO UPDATE SET pet_id = excluded.pet_id").run(owner, petId, GOLD_PRICE, new Date().toISOString()));
+    } else if (action === "cancelGoldRequest") {
+      await cancelGoldRequest(owner);
+    } else if (action === "requestGoldCancellation") {
+      await requestGoldCancellation(owner, text(body.membershipId, "membership ID", 60));
     } else if (action === "cancelOrder") {
       cancellation = await cancelOrder(account, text(body.orderId, "order ID", 60));
     } else throw new AccountError("Unknown account action.");

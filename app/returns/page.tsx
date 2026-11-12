@@ -93,6 +93,13 @@ export default function ReturnsPage() {
           </ul>
         </section>
 
+        <section id="gold-cancellation" className="bg-[#FFFBEF] border-2 border-[#1e1e1e] rounded-2xl p-8 mb-12 space-y-4">
+          <h2 className="font-[family-name:var(--font-pangolin)] text-2xl font-bold">Cancelling Gold Membership</h2>
+          <p>From <Link href="/account" className="underline">Your Account → Secret Paw Box calendar</Link>, cancel an unpaid Gold request immediately, or submit a cancellation request for an active Gold plan.</p>
+          <p>Active Gold cancellation requests are reviewed by Pawshion. Your benefits and scheduled boxes stay active until reviewed. Submitting a request does not issue a refund. Contact Pawshion to discuss any payment or refund questions.</p>
+          <p>Gold has no automatic renewal. Your free Member account, pet profiles and order history remain available.</p>
+        </section>
+
         <div className="flex flex-wrap justify-center gap-4">
           <Link
             href="/contact"

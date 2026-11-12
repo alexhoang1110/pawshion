@@ -11,6 +11,7 @@ import { formatPrice } from "../data/products";
 import styles from "../app/account/account.module.css";
 import PasswordResetForm from "./PasswordResetForm";
 import OrderCancellation from "./OrderCancellation";
+import MembershipCancellation from "./MembershipCancellation";
 
 export function MembershipPlans({ onGold, goldDisabled = false, goldActive = false }: { onGold?: () => void; goldDisabled?: boolean; goldActive?: boolean }) {
   return <section id="membership" className={styles.plans} aria-label="Membership plans">
@@ -114,6 +115,7 @@ export default function AccountDashboard() {
       <PersonalizedProducts compact />
       <section className={styles.card}><div className={styles.sectionHeading}><div><p className={styles.eyebrow}>Little surprises, big tail wags</p><h2>Your Secret Paw Box calendar</h2></div><span className={styles.badge}>{account.membership.status === "active" ? "Gold active" : account.membership.status === "pending" ? "Awaiting fee confirmation" : "Gold preview"}</span></div>
         <p>{account.membership.status === "active" ? `Your Gold membership runs until ${account.membership.expiresAt}.` : account.membership.status === "pending" ? "Your request is saved. Pawshion must confirm the annual fee before Gold is activated. You have not been charged." : "Add a birthday to preview the three occasions included in Gold."}</p>
+        <MembershipCancellation membership={account.membership} />
         <div className={styles.calendar}>{(account.boxes.length ? account.boxes : preview.map((event, index) => ({ ...event, id: String(index), petName: activePet!.name, status: "Preview · requires active Gold" }))).map(event => <article key={event.id}><span className={styles.gift} aria-hidden="true">✦</span><h3>{event.occasion}</h3><p>{event.petName}</p><strong>{event.date}</strong><small>{event.status}</small></article>)}</div>
         <p className={styles.muted}>Birthday, December 25 and January 1. Each occasion keeps its own box, even when dates coincide. Preview dates are estimates until activation; scheduled boxes still need preparation and dispatch.</p>
       </section>

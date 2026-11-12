@@ -26,7 +26,7 @@ export type BoxEvent = { id: string; occasion: string; date: string; petName: st
 export type AccountData = {
   id: string; name: string; email: string; activePetId: string | null;
   pets: SavedPet[]; orders: AccountOrder[];
-  membership: { tier: "member" | "gold"; status: "free" | "pending" | "active" | "expired"; expiresAt: string | null; petId: string | null };
+  membership: { tier: "member" | "gold"; status: "free" | "pending" | "active" | "expired"; expiresAt: string | null; petId: string | null; id: string | null; cancellationRequestedAt: string | null };
   boxes: BoxEvent[];
 };
 

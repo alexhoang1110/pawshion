@@ -89,6 +89,7 @@ export async function accountData(account: AccountRow): Promise<AccountData> {
   const gold = (await db.prepare("SELECT * FROM gold_memberships WHERE account_id = ? ORDER BY expires_at DESC LIMIT 1").get(account.id)) as { id: string; expires_at: string; pet_id: string } | undefined;
   const request = (await db.prepare("SELECT pet_id FROM gold_requests WHERE account_id = ?").get(account.id)) as { pet_id: string } | undefined;
   const active = !!gold && gold.expires_at > now;
+  const goldCancellation = gold ? await db.prepare("SELECT requested_at FROM gold_cancellation_requests WHERE membership_id = ?").get(gold.id) as { requested_at: string } | undefined : undefined;
   const rows = (await db.prepare("SELECT secret_boxes.* FROM secret_boxes JOIN gold_memberships ON gold_memberships.id = secret_boxes.membership_id WHERE gold_memberships.account_id = ? ORDER BY due_date").all(account.id)) as { id: string; pet_id: string; occasion: string; due_date: string; status: string }[];
 
   const cancellations = new Map(((await db.prepare("SELECT order_id, cancelled_at, refund_status, refund_amount FROM order_cancellations WHERE account_id = ?").all(account.id)) as { order_id: string; cancelled_at: string; refund_status: string; refund_amount: number }[]).map(row => [row.order_id, row]));
@@ -126,7 +127,7 @@ export async function accountData(account: AccountRow): Promise<AccountData> {
   return {
     id: account.id, name: account.name, email: account.email, activePetId: account.active_pet_id,
     pets, orders,
-    membership: { tier: active ? "gold" : "member", status: active ? "active" : request ? "pending" : gold ? "expired" : "free", expiresAt: gold?.expires_at ?? null, petId: active ? gold!.pet_id : request?.pet_id ?? gold?.pet_id ?? null },
+    membership: { tier: active ? "gold" : "member", status: active ? "active" : request ? "pending" : gold ? "expired" : "free", expiresAt: gold?.expires_at ?? null, petId: active ? gold!.pet_id : request?.pet_id ?? gold?.pet_id ?? null, id: gold?.id ?? null, cancellationRequestedAt: goldCancellation?.requested_at ?? null },
     boxes: rows.map(row => ({ id: row.id, occasion: row.occasion, date: row.due_date, petName: pets.find(p => p.id === row.pet_id)?.name ?? "Your pet", status: row.status === "scheduled" && row.due_date <= now ? "Ready to prepare" : row.status === "scheduled" ? "Scheduled" : row.status })),
   };
 }

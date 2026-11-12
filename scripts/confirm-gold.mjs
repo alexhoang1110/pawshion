@@ -17,7 +17,9 @@ try {
     const account = (await db.prepare('SELECT id FROM accounts WHERE email = ?').get(email.toLowerCase()));
     if (!account) throw new Error('Account not found.');
     if ((await db.prepare('SELECT id FROM gold_memberships WHERE account_id = ? AND expires_at > ?').get(account.id, start))) throw new Error('Gold is already active.');
-    const request = (await db.prepare('SELECT * FROM gold_requests WHERE account_id = ?').get(account.id));
+    // Claim the request atomically so a simultaneous customer withdrawal cannot also succeed.
+    // The surrounding transaction restores it if any activation step fails.
+    const request = (await db.prepare('DELETE FROM gold_requests WHERE account_id = ? RETURNING *').get(account.id));
     if (!request || request.price !== GOLD_PRICE) throw new Error('No matching pending Gold request.');
     const pet = JSON.parse((await db.prepare('SELECT profile FROM pets WHERE id = ? AND account_id = ?').get(request.pet_id, account.id)).profile);
     if (!pet.birthday) throw new Error('A birthday is required.');
@@ -26,7 +28,6 @@ try {
     const id = randomUUID();
     (await db.prepare('INSERT INTO gold_memberships (id, account_id, pet_id, starts_at, expires_at, payment_reference) VALUES (?, ?, ?, ?, ?, ?)').run(id, account.id, pet.id, start, end, reference));
     for (const event of dates) (await db.prepare('INSERT INTO secret_boxes (id, membership_id, pet_id, occasion, due_date) VALUES (?, ?, ?, ?, ?)').run(randomUUID(), id, pet.id, event.occasion, event.date));
-    (await db.prepare('DELETE FROM gold_requests WHERE account_id = ?').run(account.id));
     return { pet: pet.name, starts: start, expires: end, boxes: dates };
   }));
   console.log(JSON.stringify(result, null, 2));
